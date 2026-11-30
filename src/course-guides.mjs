@@ -29,7 +29,7 @@ export const courseGuides = {
       ["탄손넛 18홀 예약은 A·B·C·D를 모두 도나요?", "아닙니다. 공식 구성은 A·B·C·D 각 9홀, 총 36홀입니다. 시설 전체 규모와 예약한 라운드는 다릅니다. 18홀 견적을 받을 때 실제 배정할 두 코스와 티오프 시간을 함께 확인하세요."],
       ["탄손넛 야간 골프를 비행 당일에 넣어도 되나요?", "공식 안내에 코스 조명이 있지만 모든 날짜의 야간 티타임을 보장하지는 않습니다. 항공편 시간, 마지막 출발 시간, 완료 가능한 홀 수와 공항 이동을 함께 확인하세요. 공항 인근이라는 이유만으로 탑승 가능 일정을 확정하지 않습니다."]
     ],
-    related: ["tan-son-nhat-golf-course-a-b-c-d-selection.html", "hochiminh-airport-fasttrack-golfbag-guide.html"]
+    related: ["tan-son-nhat-golf-course-a-b-c-d-selection.html", "hochiminh-airport-fasttrack-golfbag-guide.html", "tan-son-nhat-night-golf-last-tee-time.html"]
   },
   "twin-doves-golf-club": {
     checkedAt: "2026-09-26",
@@ -38,7 +38,7 @@ export const courseGuides = {
       ["트윈도브의 루나·스텔라·솔레는 각각 몇 홀인가요?", "공식 안내는 Luna·Stella·Sole를 각 9홀, 전체 27홀로 구분합니다. 18홀을 원한다면 희망하는 코스 조합을 적고, 배정 가능 여부는 확정서에서 확인하세요."],
       ["트윈도브 회원 요금을 여행객 견적으로 사용해도 되나요?", "회원과 비회원 조건을 구분해야 합니다. 공식 사이트도 회원 예약과 방문객 예약을 나눕니다. 방문객 여부·날짜·인원·홀 수를 먼저 맞추고 캐디·공동 카트·식사·팁의 포함 범위를 대조하세요."]
     ],
-    related: ["hochiminh-golf-course-price-guide.html", "hochiminh-golf-weekend-booking.html"]
+    related: ["hochiminh-golf-course-price-guide.html", "hochiminh-golf-weekend-booking.html", "twin-doves-guest-tee-time-request-confirmation.html"]
   },
   "leman-golf-club": {
     checkedAt: "2026-09-26",
@@ -47,7 +47,7 @@ export const courseGuides = {
       ["레만 골프장의 36홀 소개가 예약 당일 36홀 운영을 뜻하나요?", "아닙니다. 공식 소개의 36홀 전체 규모와 단계별 개장은 구분해야 합니다. 북코스 18홀 소개 외에 2026년 3월 8일 남코스 9홀 개장 공지가 있습니다. 이 자료만으로 예약일에 모든 코스가 열려 있다고 확정하지 않습니다."],
       ["레만 북코스와 남코스를 어떻게 요청하나요?", "Vinpearl Golf Léman이라는 상호, 희망 날짜와 이용 홀 수, 북·남코스 선호를 함께 전달하세요. 꾸찌 방면의 정확한 집결지와 배정 코스·티타임을 확인한 뒤 차량을 맞추는 순서가 좋습니다."]
     ],
-    related: ["hochiminh-golf-36-hole-guide.html", "hochiminh-golf-rental-car-guide.html"]
+    related: ["hochiminh-golf-36-hole-guide.html", "hochiminh-golf-rental-car-guide.html", "vinpearl-leman-south-nine-waste-bunker-course-check.html"]
   },
   "vung-tau-paradise-golf": {
     checkedAt: "2026-09-26",
@@ -74,7 +74,7 @@ export const courseGuides = {
       ["태광정산과 에메랄드는 서로 다른 골프장인가요?", "공식 Emerald Country Club 소개는 이전 이름이 Jeongsan이었다고 명시합니다. 구 태광정산과 에메랄드를 서로 다른 두 골프장으로 예약하지 마세요. 예전 일정표를 사용할 때는 현재 상호와 동나이 목적지를 함께 대조하세요."],
       ["에메랄드 코스와 이동 조건은 무엇을 확인하나요?", "공식 코스도는 SUN 9홀과 MOON 9홀, 총 18홀·파72입니다. 섬에 있는 코스이므로 이용일의 실제 진입 경로·집결지·차량 포함 여부를 확인해야 합니다. 구 자료의 보트 이동편이나 요금을 현재 조건으로 그대로 사용하지 않습니다."]
     ],
-    related: ["hochiminh-golf-voucher-final-check.html", "hochiminh-golf-rental-car-guide.html"]
+    related: ["hochiminh-golf-voucher-final-check.html", "hochiminh-golf-rental-car-guide.html", "emerald-country-club-jeongsan-name-access-confirmation.html"]
   },
   "long-thanh-golf-club": {
     checkedAt: "2026-09-26",
@@ -84,7 +84,7 @@ export const courseGuides = {
       ["롱탄 힐과 레이크는 각각 몇 홀인가요?", "공식 코스 소개는 Hill 18홀과 Lake 18홀을 구분합니다. 전체 36홀 시설이라는 설명과 한 번 예약하는 라운드는 다릅니다. 희망 코스와 이용 홀 수를 지정해 견적을 요청하세요."],
       ["롱탄 18홀과 36홀 일정을 어떻게 비교하나요?", "같은 날짜·인원을 기준으로 배정 코스, 두 번째 티타임, 라운드 사이 휴식과 차량 대기 조건을 나눠 확인하세요. 첫 18홀 예약이 가능하다고 해서 당일 연속 36홀이 자동 확정되는 것은 아닙니다."]
     ],
-    related: ["long-thanh-golf-booking-tee-time-transfer.html", "long-thanh-golf-practice-range-locker-guide.html"]
+    related: ["long-thanh-golf-booking-tee-time-transfer.html", "long-thanh-golf-practice-range-locker-guide.html", "long-thanh-weekend-booking-open-thursday.html"]
   },
   "song-be-golf-resort": {
     checkedAt: "2026-09-26",
@@ -93,7 +93,7 @@ export const courseGuides = {
       ["송베 로터스·팜·데저트는 어떤 구분인가요?", "공식 코스 안내는 Lotus·Palm·Desert의 세 코스, 총 27홀을 소개합니다. 골프장 이름만 같다고 같은 라운드는 아니므로, 원하는 코스 조합과 이용 홀 수를 함께 확인하세요."],
       ["송베 코스를 지정하면 그대로 확정되나요?", "희망 코스 요청과 배정 확정은 다릅니다. 이용 날짜·인원·티타임과 코스 조합을 확정서에서 대조하고, 변경될 경우 안내받을 연락 방법도 정하세요. 이 홈페이지에서는 코스 재고를 실시간 조회하지 않습니다."]
     ],
-    related: ["hochiminh-golf-voucher-final-check.html", "hochiminh-golf-tee-time-change-request.html"]
+    related: ["hochiminh-golf-voucher-final-check.html", "hochiminh-golf-tee-time-change-request.html", "song-be-golf-18-hole-course-selection.html"]
   },
   "dong-nai-golf-resort": {
     checkedAt: "2026-09-26",
