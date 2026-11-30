@@ -83,8 +83,8 @@ const legacyBlogPosts = [
   },
   {
     file: "ho-chi-minh-lexington-apartment-guide.html",
-    title: "호치민 렉싱턴 아파트 안내",
-    description: "호치민 2군 렉싱턴 아파트의 1룸·2룸 객실 구성과 편의시설, 예약 전 꼭 확인할 임시 거주자 등록, 골프장 이동을 함께 생각한 숙소 선택 기준을 정리했습니다. 골프·차량과 함께 카카오톡으로 상담하세요.",
+    title: "호치민 2군 렉싱턴 레지던스(Lexington Residence) 1룸·2룸 아파트",
+    description: "호치민 2군 렉싱턴 레지던스(Lexington Residence) 아파트의 1룸·2룸 객실 구성과 편의시설, 예약 전 꼭 확인할 임시 거주자 등록, 골프장 이동을 함께 생각한 숙소 선택 기준을 정리했습니다. 골프·차량과 함께 카카오톡으로 상담하세요.",
     category: "아파트",
     date: "2025-12-18",
     cover: "19_12_2/p1 (1).webp",
