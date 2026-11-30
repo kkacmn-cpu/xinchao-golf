@@ -84,7 +84,7 @@ const legacyBlogPosts = [
   {
     file: "ho-chi-minh-lexington-apartment-guide.html",
     title: "호치민 렉싱턴 아파트 안내",
-    description: "호치민 2군 렉싱턴 아파트의 객실 구성과 체류 전 확인사항, 골프장 이동을 함께 생각한 숙소 선택 기준을 정리했습니다.",
+    description: "호치민 2군 렉싱턴 아파트의 1룸·2룸 객실 구성과 편의시설, 예약 전 꼭 확인할 임시 거주자 등록, 골프장 이동을 함께 생각한 숙소 선택 기준을 정리했습니다. 골프·차량과 함께 카카오톡으로 상담하세요.",
     category: "아파트",
     date: "2025-12-18",
     cover: "19_12_2/p1 (1).webp",
@@ -93,7 +93,7 @@ const legacyBlogPosts = [
   {
     file: "ho-chi-minh-the-sun-avenue-q2-apartment-guide.html",
     title: "호치민 더 썬 에비뉴 Q2 아파트 안내",
-    description: "호치민 2군 더 썬 에비뉴 아파트의 객실 유형과 체류 전 확인사항, 골프 일정에 맞춘 숙소 선택 기준을 정리했습니다.",
+    description: "호치민 2군 더 썬 에비뉴 아파트의 1룸·2룸·3룸 객실 유형과 예약 전 꼭 확인할 임시 거주자 등록, 골프 일정에 맞춘 숙소 선택 기준을 정리했습니다. 골프·차량과 함께 카카오톡으로 상담하세요.",
     category: "아파트",
     date: "2025-12-18",
     cover: "19_12_1/tn (1).webp",
@@ -102,7 +102,7 @@ const legacyBlogPosts = [
   {
     file: "ho-chi-minh-y4-6-room-pool-villa.html",
     title: "호치민 Y4 6룸 풀빌라 안내",
-    description: "타오디엔 Y4 6룸 풀빌라의 객실과 수영장, 단체 골프여행 일행이 예약 전에 확인할 방 배정과 상담 방법을 안내합니다.",
+    description: "타오디엔 Y4 6룸 풀빌라의 객실과 수영장, 예약 전 꼭 확인할 임시 거주자 등록, 단체 골프여행 일행의 방 배정 기준을 안내합니다. 골프·차량과 함께 카카오톡으로 상담하세요.",
     category: "풀빌라",
     date: "2025-12-18",
     cover: "18_12_3/z7300994846764_e68cccb1267513b8c1f894d22df62f5d.webp",
@@ -948,11 +948,11 @@ function lodgingIntroPage({ eyebrow, heading, kind, listUrl, title, description,
 }
 
 function apartmentsPage() {
-  return lodgingIntroPage({ eyebrow: "아파트", heading: "호치민 아파트 안내", kind: "아파트", listUrl: poolvilla.apartmentList, title: "호치민 골프 아파트 안내", description: `호치민 골프여행 아파트 목록은 자매 사이트 ${poolvilla.name}에서 안내합니다. 골프장·차량과 함께 잡을 숙소는 카카오톡으로 상담합니다.`, pathname: "/services/apartments.html" });
+  return lodgingIntroPage({ eyebrow: "아파트", heading: "호치민 아파트 안내", kind: "아파트", listUrl: poolvilla.apartmentList, title: "호치민 골프 아파트 안내", description: `호치민 골프여행 아파트는 자매 사이트 ${poolvilla.name}에서 사진·객실 구성과 함께 안내합니다. 골프장·차량과 함께 잡을 날짜와 인원을 카카오톡으로 보내 주시면 가능 여부와 조건을 확인해 드립니다.`, pathname: "/services/apartments.html" });
 }
 
 function villasPage() {
-  return lodgingIntroPage({ eyebrow: "풀빌라", heading: "호치민 풀빌라 안내", kind: "풀빌라", listUrl: poolvilla.villaList, title: "호치민 골프 풀빌라 안내", description: `호치민 단체 골프여행 풀빌라 목록은 자매 사이트 ${poolvilla.name}에서 안내합니다. 골프장·차량과 함께 잡을 숙소는 카카오톡으로 상담합니다.`, pathname: "/services/villas.html", topLink: `<p class="villa-site-cta"><a class="button button-lg" href="${poolvilla.villaList}?from=xg-services" data-cta="villa-site">풀빌라 37채 전용 사이트 →</a></p>` });
+  return lodgingIntroPage({ eyebrow: "풀빌라", heading: "호치민 풀빌라 안내", kind: "풀빌라", listUrl: poolvilla.villaList, title: "호치민 골프 풀빌라 안내", description: `호치민 단체 골프여행 풀빌라는 자매 사이트 ${poolvilla.name}에서 사진·객실 구성과 함께 안내합니다. 골프장·차량과 함께 잡을 날짜와 인원을 카카오톡으로 보내 주시면 가능 여부와 조건을 확인해 드립니다.`, pathname: "/services/villas.html", topLink: `<p class="villa-site-cta"><a class="button button-lg" href="${poolvilla.villaList}?from=xg-services" data-cta="villa-site">풀빌라 37채 전용 사이트 →</a></p>` });
 }
 
 // ── 요청서 카드(2026-11-23 총괄: 공항 픽업·패스트트랙 / 묶음 견적) ───────────────────
