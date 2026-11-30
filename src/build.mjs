@@ -938,7 +938,7 @@ function servicesPage() {
     vehicle: `<a class="button" href="/rent">상황별 차량 렌트 보기</a><a class="button button-outline" href="/services/vehicle.html">차량 종류 보기</a>`,
   };
   const content = `<section class="page-hero"><div class="shell"><p class="eyebrow">숙소·차량</p><h1>골프 숙소·차량 상담</h1><p>골프 일정에 맞는 숙소와 차량을 함께 잡아 드립니다. 라운드 시간과 인원을 알려 주시면 이동까지 한 번에 맞춰 드립니다. 아파트·풀빌라 목록은 자매 사이트 ${poolvilla.name}에서 안내합니다.</p></div></section><section class="section shell"><div class="service-list">${services.map((service) => `<article id="${service.slug}"><img src="/assets/images/${service.image}" width="1200" height="700" loading="lazy" decoding="async" alt="${service.name} 상담"><div><p class="eyebrow">연계 서비스</p><h2>${service.name}</h2><p>${service.text}</p><p class="muted">인원, 이용 날짜와 골프 일정을 알려주시면 적합한 조건을 함께 확인합니다.</p><div class="inline-actions">${links[service.slug]}<button class="button button-outline js-consult" type="button" data-interest="${service.name} 상담">상담하기</button></div></div></article>`).join("")}</div></section>`;
-  return layout({ title: "호치민 골프 숙소와 차량 상담", description: "호치민 골프여행에 필요한 아파트, 풀빌라, 차량을 라운드 일정과 인원에 맞춰 한국어로 함께 상담하세요. 숙소와 이동을 한 번에 정리합니다.", pathname: "/services", active: "services", content });
+  return layout({ title: "호치민 골프 숙소와 차량 상담", description: "호치민 골프여행에 필요한 아파트·풀빌라 숙소와 골프장 왕복·공항 픽업 차량을 라운드 일정과 인원에 맞춰 한국어로 함께 상담합니다. 숙소·차량·골프 부킹을 한 번에 견적으로 받아 보세요.", pathname: "/services", active: "services", content });
 }
 
 // 숙소 목록 2쪽은 짧은 소개 + 자매 사이트 호치민풀빌라 목록 연결만 남긴다(2026-11-20). 상세 19쪽은 풀빌라 사이트로 308.
@@ -1108,7 +1108,7 @@ function vehiclePage() {
     ["시외·장거리", "호치민에서 붕따우·호트람·무이네 등 장거리 이동을 확인합니다.", "/rent/vungtau-day-trip.html", "붕따우 당일 차량 보기"],
   ];
   const content = `<section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/service-vehicle.webp')"><div class="shell"><p class="eyebrow">골프 차량</p><h1>호치민 골프 차량 상담</h1><p>2명은 7인승, 3명 이상은 16인승이 기본이고, 고급 차량을 원하면 카니발 7인승·9인승 리무진 밴도 상담합니다. 인승별·골프장별·당일 여행별 안내는 상황별 차량 렌트에 모았습니다.</p><div class="hero-x-actions"><button class="button js-consult" type="button" data-interest="호치민 골프 차량 상담">차량 상담하기</button><a class="button button-glass" href="/rent">상황별 차량 보기</a></div></div></section><section class="section shell"><div class="option-grid">${options.map(([name, text, href, label]) => `<article><span>차량 서비스</span><h2>${name}</h2><p>${text}</p><a class="text-link" href="${href}">${label} →</a></article>`).join("")}</div></section><section class="section section-tint"><div class="shell"><div class="section-heading"><div><p class="eyebrow">차량 종류</p><h2>인원과 골프백에 맞춰 고르세요</h2></div><a class="text-link" href="/rent">상황별 차량 전체 →</a></div><div class="vehicle-grid">${vehicleTypes.map((type) => `<article class="vehicle-card"><a href="${type.page}"><img src="/assets/images/${type.image}" width="1200" height="900" loading="lazy" decoding="async" alt="${type.alt}"></a><div><h3><a href="${type.page}">${type.name}</a></h3><p>${type.text}</p></div></article>`).join("")}</div><p class="vehicle-note">사진은 차량 종류 예시입니다. 실제 배정 차량은 날짜와 인원에 따라 달라질 수 있습니다.</p></div></section><section class="section"><div class="shell compact-copy"><p class="eyebrow">상담 전에 확인</p><h2>인원뿐 아니라 골프백 수량도 중요합니다</h2><p>이용 날짜, 탑승 인원, 골프백과 캐리어 수량, 출발지와 도착지를 알려주시면 차량 확인이 빨라집니다.</p></div></section>`;
-  return layout({ title: "호치민 골프 차량 상담", description: "호치민 골프장 왕복, 공항 픽업, 당일 전용, 시외 이동 차량을 인원과 골프백 수에 맞춰 한국어로 상담합니다.", pathname: "/services/vehicle.html", active: "services", image: "service-vehicle.webp", content });
+  return layout({ title: "호치민 골프 차량 상담", description: "호치민 골프장 왕복·공항 픽업·샌딩·당일 전용·시외 이동 차량을 상담합니다. 2명은 7인승, 3명 이상은 16인승이 기본이고 골프백·캐리어 수에 맞춰 고릅니다. 날짜·인원·출발지를 보내 주시면 한국어로 확인해 드립니다.", pathname: "/services/vehicle.html", active: "services", image: "service-vehicle.webp", content });
 }
 
 // ── 차량 렌트 상황별 페이지(/rent) ──────────────────────────────────────────
@@ -1211,7 +1211,7 @@ function guideIndexPage() {
     return `<section class="guide-group" id="guide-${guideCategories.indexOf(category) + 1}"><h2>${category} <span>${items.length}</span></h2><ul class="guide-list">${items.map((guide) => `<li><a href="/guide/${guide.slug}.html"><strong>${escapeHtml(guide.title)}</strong><span>${escapeHtml(guide.sub)}</span></a></li>`).join("")}</ul></section>`;
   }).join("");
   const content = `<section class="page-hero"><div class="shell"><p class="eyebrow">예약 가이드</p><h1>베트남 골프 예약 가이드</h1><p>예약 준비, 일정 짜기, 비용 확인까지 상담 전에 알아두면 좋은 내용을 모았습니다.</p><div class="guide-jump">${guideCategories.map((category, index) => `<a class="button button-quiet" href="#guide-${index + 1}">${category}</a>`).join("")}</div></div></section><section class="section shell"><section class="guide-group"><h2>주제별로 모아 보기</h2><ul class="guide-list">${topicHubs.map((hub) => `<li><a href="${hub.path}"><em>${hub.category} ${guides.filter((guide) => guide.category === hub.category).length}개 글</em><strong>${escapeHtml(hub.title)}</strong><span>${escapeHtml(hub.lead)}</span></a></li>`).join("")}</ul></section>${sections}</section><section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">찾는 내용이 없나요?</p><h2>날짜와 인원만 알려주세요</h2><p>골프장과 차량·숙소를 함께 확인합니다.</p></div><button class="button button-light js-consult" type="button" data-interest="골프 예약 가이드 상담">상담하기</button></div></section>`;
-  return layout({ title: "베트남 골프 예약 가이드", description: "베트남 골프 예약 준비, 항공·라운드 일정 짜기, 견적 포함 항목 확인까지 상담 전에 알아둘 내용을 정리했습니다.", pathname: "/guide", active: "guide", content });
+  return layout({ title: "베트남 골프 예약 가이드", description: "베트남 골프 예약 가이드: 예약 준비(영문명·티오프·바우처), 일정 짜기(항공·도착일·출국일 라운드), 비용 확인(그린피 포함 항목·취소수수료)을 주제별로 모았습니다. 상담 전에 확인할 순서대로 읽어 보세요.", pathname: "/guide", active: "guide", content });
 }
 
 // 골프채 대여 쪽(/club-rental)으로 가는 링크(11-30 총괄 SEO 3번: 들어오는 링크 17→30 이상). 호치민 골프 글의 옆 칸에만 붙인다.
@@ -1279,7 +1279,7 @@ ${courseRows.length ? `<section class="guide-group"><h2>${escapeHtml(hub.courseT
 function blogPage() {
   const cards = blogPosts.map((post) => `<article class="post-card"><a href="/blog/${post.file}"><img src="/assets/blog/${post.cover}" width="1200" height="800" loading="lazy" decoding="async" alt="${escapeHtml(post.title)}"></a><div><span>${post.category}</span><h2><a href="/blog/${post.file}">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.description)}</p><a class="text-link" href="/blog/${post.file}">내용 보기 →</a></div></article>`).join("");
   const content = `<section class="page-hero"><div class="shell"><p class="eyebrow">골프·숙소 정보</p><h1>베트남 골프·숙소 정보</h1><p>골프장 고르기, 숙소 이용, 이동과 일정 준비까지 베트남 골프여행 전에 알아 두면 좋은 정보를 모았습니다.</p></div></section><section class="section shell"><div class="post-grid">${cards}</div></section><section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">찾는 정보가 없나요?</p><h2>날짜와 인원만 알려주세요</h2><p>골프장과 숙소·차량을 함께 확인합니다.</p></div><button class="button button-light js-consult" type="button" data-interest="골프 및 숙소 상담">상담하기</button></div></section>`;
-  return layout({ title: "베트남 골프·숙소 정보", description: "호치민을 중심으로 베트남 골프장 선택, 풀빌라와 아파트 이용, 이동과 일정 짜기에 필요한 정보를 한국어로 정리했습니다.", pathname: "/blog", active: "blog", content });
+  return layout({ title: "베트남 골프·숙소 정보", description: "호치민을 중심으로 베트남 골프장 고르기·예약, 공항과 골프장 차량, 풀빌라·아파트 숙소, 우천·복장까지 상담 전에 알아둘 정보를 한국어로 정리한 글 모음입니다. 날짜·인원을 보내 주시면 카카오톡으로 확인해 드립니다.", pathname: "/blog", active: "blog", content });
 }
 
 async function blogPostPage(post) {
@@ -1436,7 +1436,7 @@ async function build() {
   for (const post of blogPosts) await write(`blog/${post.file}`, await blogPostPage(post));
   await write("about.html", trustPage({
     title: "신짜오골프 소개: 베트남 골프장 예약·차량·숙소 한국어 상담",
-    description: "신짜오골프가 제공하는 베트남 골프장·차량·숙소 한국어 상담 범위와 운영 원칙을 안내합니다.",
+    description: "신짜오골프는 호치민을 중심으로 베트남 골프장 예약과 차량·숙소를 한국어로 상담하는 여행 부킹 서비스입니다. 요금 구성(그린피+예약대행 수수료), 선입금·현장결제 구분, 변경·취소 기준과 카카오톡으로 견적 받는 법을 안내합니다.",
     pathname: "/about.html",
     content: `<h2>한국어로 확인하는 베트남 골프 일정</h2><p>신짜오골프는 호치민을 중심으로 베트남 골프장 정보와 차량·숙소 준비 정보를 정리하고 한국어 상담으로 연결합니다.</p><h2>서비스 범위</h2><p>사이트의 정보는 후보를 비교하고 문의를 준비하기 위한 안내입니다. 티오프, 포함 항목과 이용 가능 여부는 날짜와 인원에 따라 달라질 수 있어 상담 시점에 다시 확인합니다.</p><h2 id="payment">결제 안내</h2><p>이 홈페이지 안에서는 상품을 판매하거나 결제를 받지 않습니다. 상담과 결제 안내는 공식 카카오톡 연결을 통해 진행합니다.</p>${pricingGuideHtml({ kakaoUrl: site.kakaoUrl })}`,
   }));
