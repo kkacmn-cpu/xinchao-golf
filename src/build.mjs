@@ -470,7 +470,7 @@ function homePage() {
     <section class="cta-section cta-photo" style="--hero-img:url('/assets/images/courses/golf-hoiana-shores-golf-club.webp')"><div class="shell cta-inner"><div><p class="eyebrow">날짜와 인원만 알려주세요</p><h2>베트남 어디든,<br>골프 일정부터 카톡으로 상담하세요</h2><p>골프장·티타임·공항 차량·숙소까지 한국어로 한 번에 맞춰 드립니다. 홈페이지에서는 결제하지 않습니다.</p></div><button class="button button-kakao button-lg js-consult" type="button" data-interest="베트남 골프 빠른 상담">카카오톡 예약 문의</button></div></section>`;
   return layout({
     title: "호치민 골프 예약 — 베트남 골프장 66곳 티타임·공항 픽업·숙소 | 신짜오골프",
-    description: "호치민 골프 예약을 카톡 한 번에. 롱탄·트윈도브·탄손녓 등 베트남 골프장 66곳 티타임과 공항 픽업, 골프장 왕복 차량, 풀빌라·아파트를 한국어로 묶어 견적 드립니다. 12월 연말 티타임은 먼저 찹니다.",
+    description: "호치민 골프 예약을 카톡 한 번에. 롱탄·트윈도브·탄손넛 등 베트남 골프장 66곳 티타임과 공항 픽업, 골프장 왕복 차량, 풀빌라·아파트를 한국어로 묶어 견적 드립니다. 12월 연말 티타임은 먼저 찹니다.",
     pathname: "/",
     content: deferHomeBackgrounds(content),
     schema: [{ "@context": "https://schema.org", "@type": "FAQPage", "@id": `${site.siteUrl}/#faq`, mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }],
@@ -555,7 +555,7 @@ function courseGuideContent(course, guide) {
 // 후기 섹션은 실제 후기가 없어 만들지 않는다. 금액 숫자와 요금 안내 문장(pricing-guide)은 위 요금 요약과 겹치지 않게 쓴다.
 // 키워드 쪽 제목을 따로 정하는 곳(11-21 골프 키워드 맞춤표): 손님 검색어("탄손녓 골프장 가는 법")를 제목 앞에 둔다.
 const keywordTitles = {
-  "tan-son-nhat-golf-course": "탄손녓 골프장 가는 법·가격·예약 (탄손넛 골프코스, 공항에서 10~20분)",
+  "tan-son-nhat-golf-course": "탄손넛 골프장 가는 법·가격·예약 (탄손녓 골프코스, 공항에서 10~20분)",
   // 11-28 서치콘솔: 'at-1200'·'at 1200' 검색에 6위로 노출되는데 클릭 0 → 손님이 치는 영문 표기를 제목 앞에 둔다.
   "dalat-at-1200": "달랏 AT 1200 골프장 예약 — 리엔크엉 공항에서 가장 가까운 18홀 (The Dalat at 1200)",
   // 11-29 서치콘솔: '레전드힐 골프장'(10위)·'하노이 레전드힐 골프장'(5위) 노출인데 클릭 0 → 손님 검색어를 제목 앞에 둔다.
@@ -563,6 +563,7 @@ const keywordTitles = {
 };
 // 같은 이유로 설명도 따로 정하는 곳(검색 결과에 굵게 뜨는 표기·손님이 얻는 것 먼저).
 const keywordDescriptions = {
+  "tan-son-nhat-golf-course": "탄손넛 골프장(탄손녓 골프코스, Tan Son Nhat Golf Course) 위치·규모(36홀)와 떤선녓 국제공항에서 약 10~20분 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.",
   "dalat-at-1200": "더 달랏 앳 1200(The Dalat at 1200, AT1200) 골프장을 한국어로 예약합니다. 리엔크엉 공항에서 가장 가까운 해발 1,200m 18홀이라 도착일·출국일 라운드에 맞추기 좋습니다. 카톡으로 날짜·인원만 보내면 가능한 티타임과 견적서를 드립니다.",
   "legend-hill-country-club": "하노이 레전드힐 골프장(Legend Hill Country Club)을 한국어로 예약합니다. 노이바이 공항에서 차량 25~40분, 2015년 문을 연 베트남 첫 니클라우스 디자인 18홀이라 도착일·출국일 라운드에 맞추기 좋습니다. 카톡으로 날짜·인원만 보내면 가능한 티타임과 견적서를 드립니다.",
 };
@@ -573,7 +574,7 @@ const keywordCourses = {
   "ba-na-hills-golf-club": "바나힐 골프장",
   "sam-tuyen-lam-golf": "삼투엔람 골프장",
   "song-be-golf-resort": "송베 골프장",
-  "tan-son-nhat-golf-course": "탄손녓 골프장", // 11-21: 손님은 "탄손녓"으로 검색(사이트 표기 탄손넛)
+  "tan-son-nhat-golf-course": "탄손넛 골프장", // 11-30 총괄 SEO 4번: 서치콘솔 28일 검색어는 "탄손넛 골프장"(탄손녓 0)·사이트 표기도 탄손넛 → 탄손넛으로 통일, 탄손녓은 제목 괄호에 한 번만
   "thu-duc-country-club": "투득 골프장",
   "twin-doves-golf-club": "트윈도브 골프장", // 11-21: 손님 검색어는 "트윈도브"(스 없음)
   "leman-golf-club": "빈펄 레만 골프장",
@@ -651,7 +652,7 @@ function courseBookingSteps(course) {
 
 // 라운드 전 체크 4가지(2026-11-27 총괄 42차: 1위 '골프장 체크 사항'·'여권/비자' 따라잡기). 조인·우천은 site-faq.json 답과 같은 사실, 비자는 공식 사이트 재확인 문구.
 const DAY_CHECKS = [
-  ["👥 조인 라운드", "한 팀이 4명이라 2~3명이면 빈자리에 다른 분이 함께 칠 수 있고, 조인 상대는 골프장이 그날 배정합니다. 둘이서만 치고 싶으면 첫 문의에 \"2인 단독 희망\"이라고 적어 주세요.", "/blog/hochiminh-golf-two-player-booking.html", "2명 예약 안내"],
+  ["👥 조인 라운드", "한 팀이 4명이라 2~3명이면 빈자리에 다른 분이 함께 칠 수 있고, 조인 상대는 골프장이 그날 배정합니다. 둘이서만 치고 싶으면 첫 문의에 \"2인 단독 희망\"이라고 적어 주세요.", "/blog/hochiminh-golf-solo-booking.html", "호치민 골프 조인 규정"],
   ["👕 복장", "카라 있는 셔츠가 무난합니다. 반바지 길이·벨트, 골프화 스파이크 기준은 골프장마다 달라 예약이 정해지면 그 골프장 기준으로 함께 확인해 드립니다.", "/blog/hochiminh-golf-clothing-guide.html", "복장·골프화 확인법"],
   ["🌧 비 오는 날", "비가 와도 자동 취소로 단정할 수 없고 골프장의 운영 판단을 따릅니다. 중단되면 마친 홀 수와 중단 시각을 현장 안내와 함께 기록해 두세요.", "/blog/vietnam-golf-rain-delay-resume-condition-check.html", "우천 중단·재개 기준"],
   ["🛂 입국 서류", "한국 여권은 무비자로 최대 45일 머물 수 있고, 입국 때 여권 남은 기간이 6개월 이상이어야 합니다. 더 머물면 전자비자(최대 90일)를 베트남 정부 공식 사이트에서만 신청하세요. 규정은 바뀔 수 있어 출발 전 공식 안내를 다시 확인하세요.", "https://evisa.gov.vn/", "전자비자 공식 사이트"],
@@ -837,7 +838,7 @@ function regionKeywordSections(board) {
 const hcmDecFaq = JSON.parse(readFileSync(new URL("./hcm-dec-faq.json", import.meta.url), "utf8")).items;
 // 11-26 1위 비교(조사/2026-11-26_골프_차이표): 1위는 지역 쪽에 일정 유형 묶음과 자주 묻는 질문 메뉴가 있음 → 호치민 쪽에 12월 질문 10개(FAQPage)·일정 유형 묶음·골프장 ItemList를 추가. 금액 약속 없음.
 function hcmDecSections() {
-  return `<section class="guide-group course-guide" id="region-types"><h2>호치민 골프, 이렇게 골라 보세요</h2><ul class="guide-list"><li><a href="/golf-booking"><strong>골프장만 부킹하기</strong><span>날짜·인원·티타임만 보내면 가능한 골프장을 확인합니다.</span></a></li><li><a href="/#combo"><strong>골프·숙소·차량 한 번에 견적</strong><span>골프장과 풀빌라·차량을 견적서 한 장으로 받습니다.</span></a></li><li><a href="/airport"><strong>공항 픽업·패스트트랙</strong><span>탄손녓 공항 도착부터 골프장·숙소까지 이어서 잡습니다.</span></a></li><li><a href="/club-rental"><strong>골프채 대여</strong><span>골프백 없이 라운드할 수 있게 클럽 세트를 준비합니다.</span></a></li></ul></section>
+  return `<section class="guide-group course-guide" id="region-types"><h2>호치민 골프, 이렇게 골라 보세요</h2><ul class="guide-list"><li><a href="/golf-booking"><strong>골프장만 부킹하기</strong><span>날짜·인원·티타임만 보내면 가능한 골프장을 확인합니다.</span></a></li><li><a href="/#combo"><strong>골프·숙소·차량 한 번에 견적</strong><span>골프장과 풀빌라·차량을 견적서 한 장으로 받습니다.</span></a></li><li><a href="/airport"><strong>공항 픽업·패스트트랙</strong><span>탄손넛 공항 도착부터 골프장·숙소까지 이어서 잡습니다.</span></a></li><li><a href="/club-rental"><strong>골프채 대여</strong><span>골프백 없이 라운드할 수 있게 클럽 세트를 준비합니다.</span></a></li></ul></section>
     ${hcmPlanSection()}
     <section class="guide-group course-guide" id="region-dec-faq"><h2>12월 호치민 골프 자주 묻는 질문</h2><dl class="home-faq-list">${hcmDecFaq.map(([q, a]) => `<div><dt>${escapeHtml(q)}</dt><dd>${escapeHtml(a)}</dd></div>`).join("")}</dl></section>`;
 }
@@ -865,7 +866,8 @@ function regionBoardPage(board) {
   const others = regionBoards.filter((item) => item.key !== board.key).map((item) => `<a class="button button-quiet" href="/regions/${item.key}.html">${item.name}</a>`).join("");
   const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/regions">지역별 골프</a><span>›</span><span aria-current="page">${board.name}</span></nav><section class="page-hero"><div class="shell"><p class="eyebrow">지역별 골프 게시판</p><h1>${board.sections ? `${board.name} 골프장 ${courseCount}곳 가격·예약·이동시간 안내` : `${board.name} 골프 예약·일정 안내`}</h1><p>${board.lead}</p>${board.key === "hochiminh" ? `<div class="dec-hot-box">${xmasWeekendLine}<button class="button button-kakao js-consult" type="button" data-interest="호치민 12월 주말 티타임 문의">12월 날짜 카톡으로 먼저 묻기</button></div>` : ""}<div class="guide-jump">${board.key === "hochiminh" ? `<a class="button button-quiet" href="#region-plans">일정 예시 2박4일·3박5일·4박6일</a>` : ""}${others}</div></div></section><section class="section shell">${regionKeywordSections(board)}${board.key === "hochiminh" ? hcmDecSections() : ""}<section class="guide-group"><h2>${board.name} 골프 글 <span>${items.length}</span></h2>${items.length ? `<ul class="guide-list">${items.map((item) => `<li><a href="${item.href}"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.text || "")}</span></a></li>`).join("")}</ul>` : `<p>아직 이 지역 글을 준비 중입니다. 원하는 골프장과 날짜를 알려주시면 상담으로 먼저 안내해 드립니다.</p>`}</section></section><section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">${board.name} 골프 상담</p><h2>날짜·인원·희망 골프장을 알려주세요</h2><p>골프장 예약과 숙소·차량까지 일정에 맞춰 한 번에 안내해 드립니다.</p></div><button class="button js-consult" type="button" data-interest="${board.name} 골프 상담">${board.name} 골프 상담하기</button></div></section>`;
   // 11-21 검색 맞춤: 제목은 "<지역> 골프"로 시작(손님 검색어 "호치민 골프"), H1은 "<지역> 골프장 N곳"
-  const title = board.sections ? `${board.name} 골프 — 골프장 ${courseCount}곳 가격·예약·이동시간${board.key === "hochiminh" ? " · 12월 티타임" : ""}` : `${board.name} 골프 예약·일정 안내`;
+  // 11-30 총괄 SEO 1번: 서치콘솔 28일 "호치민 골프장 예약" 검색은 이 쪽이 1위(노출 6, 홈 2) → 호치민은 "골프장 예약"을 맨 앞에, 홈은 "호치민 골프 예약".
+  const title = board.key === "hochiminh" ? `호치민 골프장 예약 — ${courseCount}곳 가격·공항 이동시간 비교 · 12월 티타임` : board.sections ? `${board.name} 골프 — 골프장 ${courseCount}곳 가격·예약·이동시간` : `${board.name} 골프 예약·일정 안내`;
   const description = board.sections
     ? `${board.name} 골프장 ${courseCount}곳의 공항 이동시간과 요금 구성·예약 방법${board.key === "hochiminh" ? ", 12월 성수기 티타임·단체·결제 질문 10가지" : ""}, ${board.name} 골프 글을 모았습니다. 날짜·인원·희망 골프장을 알려주시면 숙소·차량까지 한국어로 상담합니다.`
     : `${board.lead} 날짜·인원·희망 골프장을 알려주시면 골프장 예약과 숙소·차량까지 한국어로 상담합니다.`;
@@ -1021,7 +1023,7 @@ function airportPage() {
     ["출국 패스트트랙", "출국", "체크인 뒤 출국 심사·보안 검색을 전용 줄로 안내합니다.", "여권 영문 이름, 출국 편명, 인원"],
   ];
   const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><span aria-current="page">공항 픽업·패스트트랙</span></nav>
-    <section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/service-vehicle.webp')"><div class="shell"><p class="eyebrow">공항 픽업·샌딩 · 패스트트랙</p><h1>호치민 공항 픽업·패스트트랙,<br>카톡 한 번에 예약</h1><p>탄손녓(떤선녓) 공항 도착부터 숙소·골프장까지. 편명·인원·짐만 보내 주시면 차량과 패스트트랙을 함께 잡아 드립니다.</p><div class="hero-x-actions"><a class="button button-kakao" href="#req">1분 요청서 쓰기</a><a class="button button-glass" href="${airportGo}">카톡 바로 문의</a></div></div></section>
+    <section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/service-vehicle.webp')"><div class="shell"><p class="eyebrow">공항 픽업·샌딩 · 패스트트랙</p><h1>호치민 공항 픽업·패스트트랙,<br>카톡 한 번에 예약</h1><p>탄손넛(떤선녓) 공항 도착부터 숙소·골프장까지. 편명·인원·짐만 보내 주시면 차량과 패스트트랙을 함께 잡아 드립니다.</p><div class="hero-x-actions"><a class="button button-kakao" href="#req">1분 요청서 쓰기</a><a class="button button-glass" href="${airportGo}">카톡 바로 문의</a></div></div></section>
     ${airportReqCard()}
     <section class="section shell"><div class="section-heading"><div><p class="eyebrow">도착하는 날</p><h2>비행기에서 숙소까지 이렇게 진행됩니다</h2></div></div>
       <ol class="airport-steps"><li><strong>예약 확정</strong><span>편명·인원·짐을 보내 주시면 차량과 패스트트랙을 확정하고 기사 정보를 카톡으로 보내 드립니다.</span></li><li><strong>입국 패스트트랙 <small>(신청 시)</small></strong><span>공항 직원이 이름 피켓으로 맞이해 입국 심사를 전용 줄로 안내합니다.</span></li><li><strong>짐 찾기</strong><span>골프백·캐리어를 모두 받은 뒤 출구로 나옵니다.</span></li><li><strong>기사 미팅</strong><span>출구에서 이름 피켓을 든 기사를 만납니다. 손님 단톡방에서 기사가 실시간 위치를 알려 드립니다.</span></li><li><strong>숙소·골프장 도착</strong><span>시내 숙소, 풀빌라, 또는 바로 골프장으로 이동합니다.</span></li></ol>
@@ -1040,7 +1042,7 @@ function airportPage() {
     <section class="section shell">${cancelPolicyFull}</section>
     <section class="section shell"><div class="section-heading"><div><p class="eyebrow">자주 묻는 질문</p><h2>공항 픽업·패스트트랙 FAQ</h2></div></div><dl class="home-faq-list">${faqs.map(([q, a]) => `<div><dt>${escapeHtml(q)}</dt><dd>${escapeHtml(a)}</dd></div>`).join("")}</dl></section>
     <section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">편명·인원·짐만</p><h2>공항부터 숙소까지,<br>카톡 한 번으로 맡기세요</h2><p>요금은 날짜·차량·시간대에 따라 달라 견적으로 안내합니다. 홈페이지에서는 결제하지 않습니다.</p></div><a class="button button-kakao button-lg" href="#req">1분 요청서 쓰기</a></div></section>`;
-  return layout({ title: "호치민 공항 픽업·샌딩·패스트트랙 예약 | 골프백 차량·탄손녓 공항", description: "호치민 탄손녓 공항 픽업·샌딩 차량과 입국·출국 패스트트랙을 카카오톡 한 번에 요청하세요. 편명·인원·골프백 수에 맞춰 7인승·16인승 차량과 패스트트랙을 함께 잡아 드립니다.", pathname: "/airport", active: "airport", image: "service-vehicle.webp", keywords: ["호치민 공항 픽업", "탄손녓 공항 픽업", "호치민 패스트트랙", "탄손녓 패스트트랙", "호치민 공항 샌딩", "호치민 골프 공항 픽업"], schema: [faqSchema(faqs), breadcrumbSchema([["홈", "/"], ["공항 픽업·패스트트랙", "/airport"]])], content });
+  return layout({ title: "호치민 공항 픽업·샌딩·패스트트랙 예약 | 골프백 차량·탄손넛 공항", description: "호치민 탄손넛 공항 픽업·샌딩 차량과 입국·출국 패스트트랙을 카카오톡 한 번에 요청하세요. 편명·인원·골프백 수에 맞춰 7인승·16인승 차량과 패스트트랙을 함께 잡아 드립니다.", pathname: "/airport", active: "airport", image: "service-vehicle.webp", keywords: ["호치민 공항 픽업", "탄손넛 공항 픽업", "호치민 패스트트랙", "탄손넛 패스트트랙", "호치민 공항 샌딩", "호치민 골프 공항 픽업"], schema: [faqSchema(faqs), breadcrumbSchema([["홈", "/"], ["공항 픽업·패스트트랙", "/airport"]])], content });
 }
 
 // 호치민 골프채 대여(2026-11-25 대표님 새 상품, 총괄 지시): 호치민 라운드 전용·남성용 4세트. 금액 숫자·타사 비교 없음.
@@ -1095,7 +1097,7 @@ function clubRentalPage() {
     </section>
     <section class="section shell"><div class="section-heading"><div><p class="eyebrow">자주 묻는 질문</p><h2>골프채 대여 FAQ</h2></div></div><dl class="home-faq-list">${faqs.map(([q, a]) => `<div><dt>${escapeHtml(q)}</dt><dd>${escapeHtml(a)}</dd></div>`).join("")}</dl></section>
     <section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">골프백 없이 가볍게</p><h2>세트 번호만 고르면,<br>카톡 한 번이면 끝</h2><p>요금은 골프 예약 견적서에 항목으로 함께 넣어 드립니다. 홈페이지에서는 결제하지 않습니다.</p></div><a class="button button-kakao button-lg" href="#req">1분 요청서 쓰기</a></div></section>`;
-  return layout({ title: "호치민 골프채 대여 | 남성용 브랜드 클럽 4세트·볼·티 서비스", description: "호치민 라운드 전용 골프채 대여. 테일러메이드·캘러웨이·핑 등 남성용 4세트 중 번호만 알려 주세요. 1세트 × 1라운드 1,100,000동(약 59,000원), 볼 5개·티 무료. 새 장갑은 별도 판매(원하시면 사이즈 맞춰 준비).", pathname: "/club-rental", active: "services", image: "hero-golf-longthanh.webp", keywords: ["호치민 골프채 대여", "호치민 골프채 렌탈", "호치민 골프 클럽 렌탈", "베트남 골프채 대여", "호치민 골프 예약"], schema: [faqSchema(faqs), breadcrumbSchema([["홈", "/"], ["골프채 대여", "/club-rental"]])], content });
+  return layout({ title: "호치민 골프채 대여·렌탈 — 남성용 브랜드 클럽 4세트·볼·티 서비스", description: "호치민 라운드 전용 골프채 대여. 테일러메이드·캘러웨이·핑 등 남성용 4세트 중 번호만 알려 주세요. 1세트 × 1라운드 1,100,000동(약 59,000원), 볼 5개·티 무료. 새 장갑은 별도 판매(원하시면 사이즈 맞춰 준비).", pathname: "/club-rental", active: "services", image: "hero-golf-longthanh.webp", keywords: ["호치민 골프채 대여", "호치민 골프채 렌탈", "호치민 골프 클럽 렌탈", "베트남 골프채 대여", "호치민 골프 예약"], schema: [faqSchema(faqs), breadcrumbSchema([["홈", "/"], ["골프채 대여", "/club-rental"]])], content });
 }
 
 function vehiclePage() {
@@ -1211,10 +1213,14 @@ function guideIndexPage() {
   return layout({ title: "베트남 골프 예약 가이드", description: "베트남 골프 예약 준비, 항공·라운드 일정 짜기, 견적 포함 항목 확인까지 상담 전에 알아둘 내용을 정리했습니다.", pathname: "/guide", active: "guide", content });
 }
 
+// 골프채 대여 쪽(/club-rental)으로 가는 링크(11-30 총괄 SEO 3번: 들어오는 링크 17→30 이상). 호치민 골프 글의 옆 칸에만 붙인다.
+const clubRentalSideLink = '<a class="side-link" href="/club-rental">호치민 골프채 대여·렌탈 예약 →</a>';
+const hcmGolfGuide = (guide) => (guide.title.includes("호치민") || guide.slug.includes("hochiminh")) && guide.slug !== "hochiminh-golf-club-rental-available";
+const hcmGolfPost = (post) => String(post.region || "").startsWith("호치민") && String(post.category || "").includes("골프");
 function guidePage(guide) {
   const related = guides.filter((item) => item.category === guide.category && item.slug !== guide.slug).slice(0, 4);
   const hub = hubForCategory(guide.category);
-  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/guide">예약 가이드</a><span>›</span>${hub ? `<a href="${hub.path}">${escapeHtml(hub.label)}</a><span>›</span>` : ""}<span aria-current="page">${escapeHtml(guide.title)}</span></nav><section class="article-hero shell"><p class="eyebrow">${guide.category}</p><h1>${escapeHtml(guide.title)}</h1><p>${escapeHtml(guide.sub)}</p><div><time datetime="${guide.date}">${guide.date}</time><span>신짜오골프 편집부</span></div></section><div class="article-layout shell"><div class="article-body guide-article">${guide.body}${related.length ? `<h2>같이 보면 좋은 글</h2><ul>${related.map((item) => `<li><a href="/guide/${item.slug}.html">${escapeHtml(item.title)}</a></li>`).join("")}</ul>` : ""}</div><aside class="side-consult"><strong>예약 상담</strong><p>날짜·인원·희망 골프장을 알려주시면 가능 여부를 확인해드립니다.</p>${hub ? `<a class="side-link" href="${hub.path}">${escapeHtml(hub.label)} 글 모아 보기 →</a>` : ""}<a class="side-link" href="/guide">예약 가이드 전체 →</a><button class="button button-block js-consult" type="button" data-interest="${escapeHtml(guide.title)} 관련 상담">상담하기</button></aside></div>`;
+  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/guide">예약 가이드</a><span>›</span>${hub ? `<a href="${hub.path}">${escapeHtml(hub.label)}</a><span>›</span>` : ""}<span aria-current="page">${escapeHtml(guide.title)}</span></nav><section class="article-hero shell"><p class="eyebrow">${guide.category}</p><h1>${escapeHtml(guide.title)}</h1><p>${escapeHtml(guide.sub)}</p><div><time datetime="${guide.date}">${guide.date}</time><span>신짜오골프 편집부</span></div></section><div class="article-layout shell"><div class="article-body guide-article">${guide.body}${related.length ? `<h2>같이 보면 좋은 글</h2><ul>${related.map((item) => `<li><a href="/guide/${item.slug}.html">${escapeHtml(item.title)}</a></li>`).join("")}</ul>` : ""}</div><aside class="side-consult"><strong>예약 상담</strong><p>날짜·인원·희망 골프장을 알려주시면 가능 여부를 확인해드립니다.</p>${hub ? `<a class="side-link" href="${hub.path}">${escapeHtml(hub.label)} 글 모아 보기 →</a>` : ""}${hcmGolfGuide(guide) ? clubRentalSideLink : ""}<a class="side-link" href="/guide">예약 가이드 전체 →</a><button class="button button-block js-consult" type="button" data-interest="${escapeHtml(guide.title)} 관련 상담">상담하기</button></aside></div>`;
   const schema = [{
     "@context": "https://schema.org",
     "@type": "Article",
@@ -1297,7 +1303,7 @@ async function blogPostPage(post) {
   }
 
   const relatedUrl = post.category === "아파트" ? "/services/apartments.html" : "/services/villas.html";
-  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/blog">골프·숙소 정보</a><span>›</span><span aria-current="page">${escapeHtml(post.title)}</span></nav><section class="article-hero shell"><p class="eyebrow">${post.category}</p><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(post.description)}</p><div><time datetime="${post.date}">${post.date}</time><span>신짜오골프 편집부</span></div></section><div class="article-layout shell"><div class="article-body">${article}</div><aside class="side-consult"><strong>관련 상담</strong><p>골프 일정과 숙소·차량을 함께 확인해드립니다.</p><a class="side-link" href="${relatedUrl}">${post.category} 자료 보기 →</a><button class="button button-block js-consult" type="button" data-interest="${escapeHtml(post.title)} 관련 상담">상담하기</button></aside></div>`;
+  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/blog">골프·숙소 정보</a><span>›</span><span aria-current="page">${escapeHtml(post.title)}</span></nav><section class="article-hero shell"><p class="eyebrow">${post.category}</p><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(post.description)}</p><div><time datetime="${post.date}">${post.date}</time><span>신짜오골프 편집부</span></div></section><div class="article-layout shell"><div class="article-body">${article}</div><aside class="side-consult"><strong>관련 상담</strong><p>골프 일정과 숙소·차량을 함께 확인해드립니다.</p><a class="side-link" href="${relatedUrl}">${post.category} 자료 보기 →</a>${hcmGolfPost(post) ? clubRentalSideLink : ""}<button class="button button-block js-consult" type="button" data-interest="${escapeHtml(post.title)} 관련 상담">상담하기</button></aside></div>`;
   const schema = [{
     "@context": "https://schema.org",
     "@type": "Article",
@@ -1347,7 +1353,7 @@ function faqPage() {
     const list = items.filter((item) => item.cat === cat);
     return `<section class="faq-group" id="${id}" aria-labelledby="${id}-title"><h2 id="${id}-title">${label} <small>${list.length}</small></h2><div class="faq-list">${list.map((item) => `<details class="faq-item"><summary>${escapeHtml(item.q)}</summary><div class="faq-a"><p>${escapeHtml(item.a)}</p><p class="faq-more">${refHref(item) ? `<a href="${escapeHtml(refHref(item))}"${item.site === "골프" ? "" : ' target="_blank" rel="noopener"'}>자세한 글 보기 →</a>` : ""}<a class="faq-ask" href="/go/quick-golf?from=faq" data-one-tap="${escapeHtml(askText(item.q))}">💬 이 질문 카톡으로 묻기</a></p></div></details>`).join("")}</div></section>`;
   }).join("");
-  const title = `호치민 골프 예약 자주 묻는 질문 ${items.length}개`;
+  const title = `호치민 골프 FAQ ${items.length}개: 티타임·조인·차량·결제·변경`;
   const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><span aria-current="page">자주 묻는 질문</span></nav>
     <section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/hero-golf-longthanh.webp')"><div class="shell"><p class="eyebrow">자주 묻는 질문</p><h1>${escapeHtml(title)}</h1><p>티타임·조인·복장·비 오는 날·차량·공항·견적·결제까지, 카톡 상담에서 실제로 많이 받는 질문에 답했습니다. 찾는 답이 없으면 질문 그대로 카톡으로 보내 주세요.</p><div class="hero-x-actions"><a class="button button-kakao" href="/go/quick-golf?from=faq" data-one-tap="${escapeHtml(FAQ_ASK)}">카카오톡으로 바로 묻기</a><a class="button button-glass" href="/golf">골프장 ${courses.length}곳 보기</a></div></div></section>
     <section class="section shell faq-page"><div class="faq-tools"><label class="faq-search-label" for="faq-search">궁금한 말로 찾기</label><input id="faq-search" class="faq-search" type="search" placeholder="예: 조인, 비, 16인승, 바우처" autocomplete="off"><div class="faq-chips">${FAQ_GROUPS.map(([, id, label]) => `<a class="faq-chip" href="#${id}">${label}</a>`).join("")}</div><p class="faq-count" role="status" aria-live="polite"></p></div>${groups}
