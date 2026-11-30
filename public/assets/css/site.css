@@ -1380,3 +1380,8 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .plan-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 560px) { .plan-row { margin-bottom: 10px; } }
 @media (max-width: 900px) { .golf-plan .plan-box { grid-template-columns: 1fr; padding: 16px; } .plan-actions .button { flex: 1 1 100%; justify-content: center; } }
+/* 11-30 운영 법인(대표님 지시): 소개 쪽 등록증 사본·바닥글 한 줄 */
+.company-cert{margin:18px 0}
+.company-cert img{display:block;width:100%;max-width:420px;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.company-cert figcaption{margin-top:8px;color:var(--muted);font-size:15px}
+.footer-company{word-break:keep-all}
