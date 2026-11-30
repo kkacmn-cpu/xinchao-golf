@@ -776,7 +776,7 @@ function courseDetailPage(course) {
   }];
   return layout({
     // 이름에 괄호가 있으면(예: "쩌우득 골프장 (소나데지)") 괄호 안에서 다시 괄호가 겹치지 않게 "쩌우득 골프장·소나데지"로 쓴다.
-    title: keywordTitles[course.slug] || (keyword ? `${keyword} 가격·예약·위치 안내 (${keyword === flatName(course.name) ? course.englishName : flatName(course.name)})` : `${course.name} 위치·공항 이동시간·예약 상담`),
+    title: keywordTitles[course.slug] || (keyword ? `${keyword} 가격·예약·위치 안내 (${keyword === flatName(course.name) ? course.englishName : flatName(course.name)})` : `${flatName(course.name)} 예약·위치·공항 이동시간 안내`), // 11-30 SEO 5번: "예약"을 앞에(차량 쪽과 의도 나눔)
     description: keywordDescriptions[course.slug] || (keyword
       ? `${keyword}(${keyword === flatName(course.name) ? course.englishName : `${flatName(course.name)}, ${course.englishName}`}) 위치·규모(${course.holes})와 ${airportShort(course)}에서 약 ${course.drive} 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.`
       : `${course.name}(${course.englishName}) 위치·규모와 ${airportShort(course)}에서 차량 약 ${course.drive} 이동 정보, 한국어 골프 일정 상담 안내.`),
@@ -1176,8 +1176,9 @@ function golfRentPage(course) {
       <h2>함께 묶으면 좋은 것</h2><ul><li>골프: <a href="/golf/${course.slug}.html">${escapeHtml(course.name)} 골프장 안내</a> — ${escapeHtml(course.holes)}, 예약 가능 날짜 상담</li>${stayItems()}${bamItem("hcm")}${reads.length ? `<li>이동·예약 글: ${reads.join(" · ")}</li>` : ""}<li>다른 골프장 차량: <a href="/rent/golf-transfer.html">호치민 골프장 ${hcmCourses.length}곳 이동시간</a></li></ul>`;
   return rentShell({
     pathname,
-    title: `${course.name}까지 차량 렌트 — 공항 이동시간·인승 고르기`,
-    description: `${course.name}까지 차량 안내. ${airportShort(course)} 기준 약 ${course.drive}${course.driveKm ? `(${course.driveKm})` : ""} 이동, 인원·골프백에 맞는 인승과 숙소·골프 일정을 함께 한국어로 상담합니다.`,
+    // 11-30 총괄 SEO 점검표 5번: /golf/* 와 같은 골프장 이름·"공항 이동시간"으로 겨루지 않게 차량 쪽은 "가는 차량 렌트·인승"만 앞에 둔다.
+    title: `${flatName(course.name)} 가는 차량 렌트 — 호치민 출발 7·16인승 고르기`,
+    description: `${flatName(course.name)} 가는 차량 렌트. 2명은 7인승, 3명 이상은 16인승이 기본이고 인원·골프백·캐리어 수에 맞춰 고릅니다. ${airportShort(course)} 기준 약 ${course.drive} 거리이며 숙소·골프 일정을 함께 한국어로 상담합니다.`,
     image: course.image && !course.aiStaged ? course.image : "service-vehicle.webp", // AI 연출 사진은 차량 쪽에 쓰지 않는다
     eyebrow: `차량 렌트 · ${course.region} 골프장`,
     h1: `${courseLabel(course)}까지 차량`,
