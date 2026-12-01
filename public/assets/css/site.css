@@ -235,7 +235,7 @@ h3 { font-size: 1.3rem; }
 .article-body figcaption { margin-top: 9px; color: var(--muted); font-size: 15px; text-align: center; }
 .article-body .img-grid, .article-body .room-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 28px 0 44px; }
 .article-body .room-gallery:empty { display: none; }
-.article-body .img-grid figure { margin: 0; }
+.article-body .img-grid figure { margin: 0; } .article-body .img-grid figure:only-child { grid-column: 1 / -1; justify-self: center; } .article-body .img-grid figure:only-child img { width: auto; max-width: 100%; max-height: 680px; aspect-ratio: auto; }
 .article-body .img-grid img, .article-body .room-gallery img { width: 100%; aspect-ratio: 1.3; object-fit: cover; border-radius: 12px; }
 .article-body .villa-detail-section, .article-body .article-note { margin: 42px 0; padding: 26px; border-radius: 16px; background: var(--green-soft); }
 .article-body .villa-detail-section h2, .article-body .article-note h2 { margin-top: 0; font-size: 1.35rem; }
