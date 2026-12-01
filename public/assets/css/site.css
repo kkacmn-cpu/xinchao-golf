@@ -231,7 +231,7 @@ h3 { font-size: 1.3rem; }
 .article-body .villa-detail-info-box > p { margin: 0 0 28px; font-size: 1.02rem; line-height: 1.85; }
 .article-body h2 { margin: 64px 0 18px; font-size: clamp(1.55rem, 3vw, 2.15rem); }
 .article-body .content-media { margin: 36px 0; }
-.article-body .content-media img { width: 100%; height: auto; max-height: 680px; object-fit: cover; border-radius: 18px; background: var(--cream); }
+.article-body .content-media img { display: block; width: auto; max-width: 100%; height: auto; max-height: 680px; margin-inline: auto; object-fit: cover; border-radius: 18px; background: var(--cream); }
 .article-body figcaption { margin-top: 9px; color: var(--muted); font-size: 15px; text-align: center; }
 .article-body .img-grid, .article-body .room-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 28px 0 44px; }
 .article-body .room-gallery:empty { display: none; }
@@ -438,6 +438,7 @@ h3 { font-size: 1.3rem; }
   .airport-table th:nth-child(2),.airport-table td:nth-child(2){display:none}
   .airport-table th,.airport-table td{padding:10px 12px}
 }
+@media (max-width:420px){.airport-table th,.airport-table td{padding:10px 7px}}
 
 /* 예약 전환 디자인 2026-11-14 */
 .button-kakao{background:#FEE500;border-color:#FEE500;color:#191600;font-weight:800}
