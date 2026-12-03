@@ -395,7 +395,7 @@ function homePage() {
   const featured = golfAreas.flatMap((area) => courses.filter((course) => course.area === area.key).slice(0, area.key === "hcm" ? 2 : 1)).slice(0, 6);
   const content = `
     <section class="hero-x">
-      <picture class="hero-photo"><source media="(max-width: 760px)" srcset="/assets/images/hero/golf-longthanh-m.webp" width="1092" height="1365"><img src="/assets/images/hero/golf-longthanh-pc.webp" srcset="/assets/images/hero/golf-longthanh-pc-1280.webp 1280w, /assets/images/hero/golf-longthanh-pc-1600.webp 1600w, /assets/images/hero/golf-longthanh-pc.webp 1920w" sizes="100vw" width="1920" height="1080" fetchpriority="high" alt="호치민 롱탄 골프클럽 코스 전경"></picture>
+      <picture class="hero-photo"><source media="(max-width: 760px)" srcset="/assets/images/hero/golf-longthanh-m.webp" width="1092" height="1365"><source media="(min-width: 761px)" srcset="/assets/images/hero/golf-longthanh-pc-1280.webp 1280w, /assets/images/hero/golf-longthanh-pc-1600.webp 1600w, /assets/images/hero/golf-longthanh-pc.webp 1920w" sizes="100vw" width="1920" height="1080"><img src="/assets/images/hero/golf-longthanh-pc.webp" width="1920" height="1080" fetchpriority="high" alt="호치민 롱탄 골프클럽 코스 전경"></picture>
       <div class="shell hero-x-inner">
         <p class="hero-x-kicker">호치민 골프 예약 · 한국어 상담</p>
         <h1>호치민 골프 예약,<br>카톡 한 번으로</h1>
