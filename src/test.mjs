@@ -124,6 +124,7 @@ for (const file of htmlFiles) {
     }
     if (relative === "404.html" && schemaTypes.some((type) => ["WebPage", "CollectionPage", "Service"].includes(type))) failures.push(`${relative}: 오류 페이지를 공개 서비스로 표기`);
     if (relative === "index.html" && !schemaTypes.includes("Organization")) failures.push(`${relative}: Organization 구조화 데이터 누락`);
+    if (html.includes('class="ai-badge"')) failures.push(`${relative}: 'AI 연출 이미지' 배지(회사 지침 22번: 붙이지 않음)`);
     if (relative === "index.html" && !schemaTypes.includes("WebSite")) failures.push(`${relative}: WebSite 구조화 데이터 누락`);
     if (/^golf\/.+\.html$/.test(relative) && relative !== "golf/index.html" && !schemaTypes.includes("GolfCourse")) failures.push(`${relative}: GolfCourse 구조화 데이터 누락`);
     if (/class="breadcrumb\b/.test(html) && !schemaTypes.includes("BreadcrumbList")) failures.push(`${relative}: BreadcrumbList 구조화 데이터 누락`);
@@ -533,7 +534,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
       if (html.includes("골프장 골프장")) failures.push(`${relative}: alt에 골프장 중복`);
     } else if (course.aiStaged) {
       if (!/^courses\/ai-[a-z0-9-]+\.webp$/.test(course.image)) failures.push(`${relative}: AI 연출 사진 파일명 규칙(courses/ai-*.webp) 아님`);
-      if (!html.includes('<span class="ai-badge">AI 연출 이미지</span>') || !html.includes('alt="골프 연출 이미지"') || html.includes(`alt="${course.name} 골프장 전경"`)) failures.push(`${relative}: AI 연출 표시·alt 누락`);
+      if (html.includes('class="ai-badge"') || !html.includes('alt="골프 연출 이미지"') || html.includes(`alt="${course.name} 골프장 전경"`)) failures.push(`${relative}: AI 연출 표시·alt 누락`);
       if (html.includes(`"image":"${site.siteUrl}/assets/images/${course.image}"`) || html.includes(`og:image" content="${site.siteUrl}/assets/images/${course.image}`)) failures.push(`${relative}: AI 연출 사진이 구조화 데이터·공유 이미지에 들어감`);
     } else if (!html.includes('class="course-plate course-plate-detail"')) failures.push(`${relative}: 사진 대신 안내 카드 누락`);
     const hit = plain(html.replace(/<p class="g-rating">[\s\S]*?<\/p>/, "")).match(PRICE);

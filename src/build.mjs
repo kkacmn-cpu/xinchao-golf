@@ -41,7 +41,8 @@ const photoFocus = { "course-tan-son-nhat.webp": "30% center", "courses/ai-amber
 // 구조화 데이터(GolfCourse image)와 공유 이미지(og:image)에는 쓰지 않는다.
 // 이름이 이미 "골프장"으로 끝나면(롱비엔 골프장·몬타냐 골프장) 한 번만 쓴다(11-22).
 const photoAlt = (course) => course.aiStaged ? "골프 연출 이미지" : `${escapeHtml(course.name)}${/골프장$/.test(course.name) ? "" : " 골프장"} 전경`;
-const aiBadge = (course) => course.aiStaged ? `<span class="ai-badge">AI 연출 이미지</span>` : "";
+// 12-03 총괄(회사 지침 22번 "'연출 이미지' 표시는 붙이지 않는다"): 화면 배지는 뗀다. alt·구조화 데이터 제외는 그대로.
+const aiBadge = () => "";
 const focusStyle = (file) => photoFocus[file] ? ` style="object-position:${photoFocus[file]}"` : "";
 const courseHeroImage = (course) => heroImageOverride[course.slug] || course.image;
 // 첫 사진이 1200px보다 작으면(11-27 총괄: 흐린 첫 사진은 두지 않는다) 넓은 화면에서 원본보다 크게 늘리지 않고 가운데 두고, 양옆은 같은 사진을 흐리게 깐다.
@@ -426,7 +427,7 @@ function homePage() {
     <section class="area-strip" aria-label="지역별 골프장">
       <div class="shell">
         <div class="section-heading"><div><p class="eyebrow">어디로 가시나요?</p><h2>지역을 고르면 골프장과 공항 시간이 바로 나옵니다</h2></div><a class="text-link" href="/golf">전체 보기 →</a></div>
-        <div class="area-tiles">${golfAreas.map((area) => `<a class="area-tile" href="/golf#area-${area.key}" style="--tile-img:url('/assets/images/${area.image}')">${area.image.startsWith("courses/ai-") ? `<span class="ai-badge">AI 연출 이미지</span>` : ""}<span class="area-tile-count">${courses.filter((course) => course.area === area.key).length}곳</span><strong>${escapeHtml(area.name)}</strong><em>✈ ${escapeHtml(area.airport.replace(/\s*\(.*\)$/, ""))} 기준</em></a>`).join("")}</div>
+        <div class="area-tiles">${golfAreas.map((area) => `<a class="area-tile" href="/golf#area-${area.key}" style="--tile-img:url('/assets/images/${area.image}')"><span class="area-tile-count">${courses.filter((course) => course.area === area.key).length}곳</span><strong>${escapeHtml(area.name)}</strong><em>✈ ${escapeHtml(area.airport.replace(/\s*\(.*\)$/, ""))} 기준</em></a>`).join("")}</div>
       </div>
     </section>
     <section class="signature" aria-labelledby="signature-title">
