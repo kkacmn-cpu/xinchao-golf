@@ -1325,6 +1325,8 @@ body.has-trip .cmp-bar { bottom: 84px; }
 .hero-price{margin:12px 0 0;font-size:16px}
 .hero-price strong{font-size:20px;color:var(--c-primary)}
 .hero-price small{display:block;margin-top:2px}
+/* 12-03: 761px 이상은 가격 줄이 골프장 사진 위에 놓여 초록 글자(--c-primary)가 초록 잔디에 묻힘(탄손넛 1280 직원 판정) → 사진 위일 때만 흰 글자·그림자. 값은 그대로 */
+@media (min-width:761px){.course-hero:not(.is-plate) .hero-price{text-shadow:0 1px 6px rgba(0,0,0,.5)}.course-hero:not(.is-plate) .hero-price strong{color:#fff}.course-hero:not(.is-plate) .hero-price small{color:rgba(255,255,255,.9)}}
 .region-floor strong{color:var(--c-primary)}
 .course-card .card-body p.card-price,.course-card .card-body p.card-price small,body .course-hero-copy p.hero-price,body .course-hero-copy p.hero-price small,body .region-floor{font-size:15px}
 .course-card .card-body p.card-price strong{font-size:17px}
