@@ -124,6 +124,14 @@ for (const file of htmlFiles) {
     }
     if (relative === "404.html" && schemaTypes.some((type) => ["WebPage", "CollectionPage", "Service"].includes(type))) failures.push(`${relative}: 오류 페이지를 공개 서비스로 표기`);
     if (relative === "index.html" && !schemaTypes.includes("Organization")) failures.push(`${relative}: Organization 구조화 데이터 누락`);
+    // 12-03 전체점검 1번: FAQPage 질문·답은 화면 본문(main)에 그대로 보여야 한다.
+    const mainText = (html.match(/<main id="main"[^>]*>([\s\S]*?)<\/main>/)?.[1] || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ");
+    const squash = (value) => String(value).replace(/\s+/g, " ").trim();
+    for (const faqSchema of schemas.filter((schema) => schema["@type"] === "FAQPage")) {
+      for (const item of faqSchema.mainEntity || []) {
+        if (!mainText.includes(squash(item.name)) || !mainText.includes(squash(item.acceptedAnswer?.text || ""))) failures.push(`${relative}: FAQ 스키마가 화면 문답과 다름 (${squash(item.name).slice(0, 30)})`);
+      }
+    }
     if (html.includes('class="ai-badge"')) failures.push(`${relative}: 'AI 연출 이미지' 배지(회사 지침 22번: 붙이지 않음)`);
     if (relative === "index.html" && !schemaTypes.includes("WebSite")) failures.push(`${relative}: WebSite 구조화 데이터 누락`);
     if (/^golf\/.+\.html$/.test(relative) && relative !== "golf/index.html" && !schemaTypes.includes("GolfCourse")) failures.push(`${relative}: GolfCourse 구조화 데이터 누락`);

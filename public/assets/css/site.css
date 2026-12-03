@@ -1391,3 +1391,12 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .company-cert img{display:block;width:100%;max-width:420px;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
 .company-cert figcaption{margin-top:8px;color:var(--muted);font-size:15px}
 .footer-company{word-break:keep-all}
+/* 12-03 직원 4폭 판정: 지역 타일 오른쪽 아래 화살표(::after)가 "○○ 국제공항 기준" 글자와 겹침(운영 360폭 7타일) → 글자 오른쪽에 화살표 자리 비움 */
+.area-tile strong,.area-tile em{padding-right:28px}
+/* 12-03 전체점검 3번: 카드 가격 기준 한 줄 */
+.price-basis{margin:14px 0 0;color:var(--c-muted,#5b6470);font-size:15px;line-height:1.55}
+/* 12-03 전체점검 2번: 홈 정의 문단 */
+.home-define{margin:0 auto;padding:18px 0 4px;max-width:760px;font-size:16px;line-height:1.7;color:var(--c-text,#1f2933);text-align:center}
+@media (max-width:760px){.home-define{text-align:left;font-size:15px;padding:16px 0 2px}}
+/* 12-03 직원 판정: 지역 소제목 범위 문구는 제목 아래 작은 줄로(좁은 폭에서 제목이 세 덩어리로 갈라짐) */
+.board-scope{margin:-6px 0 14px;color:var(--c-muted,#5b6470);font-size:15px}
