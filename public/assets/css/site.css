@@ -1098,6 +1098,7 @@ html:not(.map-js) .map-canvas{height:auto;min-height:0}
 @media (max-width:400px){.mk-area{font-size:15px;padding:5px 8px;gap:3px}.mk-area b{font-size:15px;padding:1px 5px}}
 .map-far .mk-golf i{display:none}
 .map-far .mk-golf{padding:3px 5px}
+.mk-edge{visibility:hidden}
 .leaflet-control-zoom a{font-family:var(--font) !important}
 .mk-stay{display:inline-flex;align-items:center;gap:3px;transform:translate(-50%,-50%);white-space:nowrap;padding:3px 7px 3px 5px;border-radius:var(--r-pill);background:var(--c-primary-soft);color:var(--c-primary-dark);font:var(--w-semi) 15px/1 var(--font);box-shadow:0 1px 4px rgba(20,39,42,.25);border:1px solid var(--c-primary)}
 .mk-stay i{font-style:normal}
