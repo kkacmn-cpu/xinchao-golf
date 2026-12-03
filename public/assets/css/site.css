@@ -1395,3 +1395,6 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .area-tile strong,.area-tile em{padding-right:28px}
 /* 12-03 전체점검 3번: 카드 가격 기준 한 줄 */
 .price-basis{margin:14px 0 0;color:var(--c-muted,#5b6470);font-size:15px;line-height:1.55}
+/* 12-03 전체점검 2번: 홈 정의 문단 */
+.home-define{margin:0 auto;padding:18px 0 4px;max-width:760px;font-size:16px;line-height:1.7;color:var(--c-text,#1f2933);text-align:center}
+@media (max-width:760px){.home-define{text-align:left;font-size:15px;padding:16px 0 2px}}

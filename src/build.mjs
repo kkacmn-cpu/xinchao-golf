@@ -417,6 +417,8 @@ function homePage() {
     </div></section>
     ${homePlan()}
     <section class="hero-facts" aria-label="신짜오골프 안내 범위"><div class="shell">
+        <!-- 12-03 21:3x 총괄(전체점검 1주차 2번): 홈 앞쪽에 무엇·요금 구성·운영 주체 한 문단. 금액 숫자 없이 "견적 때 안내", 법인 이름 대신 "현지 법인". -->
+        <p class="home-define">신짜오골프는 베트남 현지 법인이 운영하는 여행 부킹 서비스입니다. 호치민을 중심으로 베트남 골프장 ${courses.length}곳의 티타임 예약과 공항·골프장 차량, 숙소를 한국어로 상담합니다. 요금은 골프장 그린피에 예약대행 수수료를 더한 구성이며, 정확한 금액은 날짜·인원을 받은 뒤 견적 때 안내합니다.</p>
         <ul class="fact-strip">
           <li><strong>${courses.length}곳</strong><span>베트남 골프장</span></li>
           <li><strong>${golfAreas.length}개 지역</strong><span>북부·중부·남부</span></li>
