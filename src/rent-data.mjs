@@ -18,7 +18,7 @@ export const vietnambam = {
 export const vehicleTypes = [
   { key: "7seat", page: "/rent/7-seater.html", image: "vehicle-7seat.webp", name: "7인승 (이노바)", text: "2명과 골프백 2개에 맞습니다. 고급 차량을 원하면 카니발 7인승으로 올릴 수 있습니다.", alt: "흰색 7인승 차량 옆모습" },
   { key: "16seat", page: "/rent/16-seater.html", image: "vehicle-16seat.webp", name: "16인승 밴 (포드 트랜짓)", text: "3명 이상이면 기본 차량입니다. 가장 경제적이고 골프백·캐리어 공간이 넉넉합니다.", alt: "흰색 16인승 밴" },
-  { key: "limousine", page: "/rent/limousine-van.html", image: "vehicle-limousine.webp", name: "9인승 리무진 밴 (쏠라티 리무진)", text: "고급 차량을 원할 때 고르는 가죽 독립 좌석 9인승 리무진 밴. 붕따우·호트람 장거리에 편합니다.", alt: "9인승 리무진 밴 내부 가죽 독립 좌석" },
+  { key: "limousine", page: "/rent/limousine-van.html", image: "vehicle-limousine.webp", name: "9인승 리무진 밴 (쏠라티 리무진)", text: "고급 차량을 원할 때 고르는 가죽 독립 좌석 9인승 리무진 밴. 붕따우·호짬 장거리에 편합니다.", alt: "9인승 리무진 밴 내부 가죽 독립 좌석" },
   { key: "bus", page: "/rent/group-bus.html", image: "vehicle-16seat.webp", name: "16인승 여러 대로 단체 이동", text: "17명 이상 골프 모임·단체는 16인승 밴 여러 대로 나눠 움직입니다. 대수와 배차는 문의해 주세요.", alt: "흰색 16인승 밴" },
 ];
 
@@ -44,11 +44,11 @@ export const hcmCourses = courses.filter((course) => course.area === "hcm");
 export const directionOf = (course) => {
   if (/구 빈즈엉/.test(course.province)) return "빈즈엉 방면";
   if (/^동나이성/.test(course.province)) return "동나이 방면";
-  if (/구 바리아붕따우/.test(course.province)) return "붕따우·호트람 방면";
+  if (/구 바리아붕따우/.test(course.province)) return "붕따우·호짬 방면";
   if (/구 롱안/.test(course.province)) return "롱안 방면";
   return "";
 };
-export const longDistance = (course) => directionOf(course) === "붕따우·호트람 방면";
+export const longDistance = (course) => directionOf(course) === "붕따우·호짬 방면";
 
 // 화면용 골프장 짧은 이름. "에메랄드 · 구 태광정산"처럼 가운뎃점이 든 짧은 이름은 정식 이름을 쓴다.
 export const courseLabel = (course) => course.shortName.includes("·") ? course.name : course.shortName;
@@ -96,17 +96,17 @@ export const rentPages = [
     slug: "limousine-van", go: "limousine", group: "차량 종류별", image: "vehicle-limousine.webp",
     title: "호치민 9인승 리무진 밴 렌트 (쏠라티) — 고급 차량·장거리 골프",
     h1: "9인승 리무진 밴",
-    description: "고급 차량을 원할 때 고르는 가죽 독립 좌석 9인승 리무진 밴(쏠라티). 붕따우·호트람처럼 장거리 골프 일정에 편한 차량을 한국어로 상담합니다.",
-    lead: "고급 차량을 원할 때 고르는 가죽 독립 좌석 9인승 리무진 밴(쏠라티)입니다. 장거리 이동이나 붕따우·호트람 골프 일정에 편합니다. 기본 차량은 2명이면 7인승, 3명 이상이면 16인승입니다.",
-    fit: ["붕따우·호트람·쩌우득 골프장 왕복", "호치민에서 무이네·판티엣까지 오래 타는 이동", "편한 좌석을 원하는 일행"],
-    schedule: ["호치민 숙소 출발 — 붕따우 방면 골프장으로 이동", "라운드 뒤 붕따우·호트람 숙박 또는 호치민 복귀", "다음 날 같은 방면 골프장 라운드 뒤 호치민으로"],
+    description: "고급 차량을 원할 때 고르는 가죽 독립 좌석 9인승 리무진 밴(쏠라티). 붕따우·호짬처럼 장거리 골프 일정에 편한 차량을 한국어로 상담합니다.",
+    lead: "고급 차량을 원할 때 고르는 가죽 독립 좌석 9인승 리무진 밴(쏠라티)입니다. 장거리 이동이나 붕따우·호짬 골프 일정에 편합니다. 기본 차량은 2명이면 7인승, 3명 이상이면 16인승입니다.",
+    fit: ["붕따우·호짬·쩌우득 골프장 왕복", "호치민에서 무이네·판티엣까지 오래 타는 이동", "편한 좌석을 원하는 일행"],
+    schedule: ["호치민 숙소 출발 — 붕따우 방면 골프장으로 이동", "라운드 뒤 붕따우·호짬 숙박 또는 호치민 복귀", "다음 날 같은 방면 골프장 라운드 뒤 호치민으로"],
     courses: ["vung-tau-paradise-golf", "the-bluffs-grand-ho-tram", "sonadezi-chau-duc-golf"],
     related: ["/rent/vungtau-day-trip.html", "/rent/muine-day-trip.html", "/rent/golf-transfer.html"],
     bam: false,
     faq: [
-      ["9인승 리무진 밴은 어떤 일정에 고르나요?", "고급 차량을 원할 때 고릅니다. 붕따우·호트람처럼 이동이 긴 일정에 편하고, 기본 차량(2명 7인승, 3명 이상 16인승)으로 충분한지도 함께 확인합니다."],
+      ["9인승 리무진 밴은 어떤 일정에 고르나요?", "고급 차량을 원할 때 고릅니다. 붕따우·호짬처럼 이동이 긴 일정에 편하고, 기본 차량(2명 7인승, 3명 이상 16인승)으로 충분한지도 함께 확인합니다."],
       ["9인승 리무진 밴에 골프백도 싣나요?", "인원과 골프백·캐리어 수에 따라 맞는 차량이 달라집니다. 수량을 알려 주시면 9인승 리무진 밴으로 가능한지, 16인승이 나을지 확인해 드립니다."],
-      ["붕따우 골프장까지 얼마나 걸리나요?", "붕따우 파라다이스·더 블러프스 호트람은 떤선녓 공항 기준 평소 교통 2시간~2시간 30분입니다. 출퇴근·주말·비 오는 날에는 더 걸릴 수 있습니다."],
+      ["붕따우 골프장까지 얼마나 걸리나요?", "붕따우 파라다이스·더 블러프스 호짬은 떤선녓 공항 기준 평소 교통 2시간~2시간 30분입니다. 출퇴근·주말·비 오는 날에는 더 걸릴 수 있습니다."],
     ],
   },
   {
@@ -151,7 +151,7 @@ export const rentPages = [
     lead: "호치민에서 붕따우까지 당일로 다녀오는 차량을 상담합니다. 붕따우 파라다이스 골프장 라운드나 해변 일정과 묶을 수 있습니다.",
     trip: "vungtau",
     tripNote: "같은 방향 붕따우 파라다이스 골프장을 떤선녓 공항 기준 평소 교통 2시간~2시간 30분으로 안내하고 있어, 실제 일정은 이 정도를 잡는 편이 안전합니다.",
-    fit: ["호치민에 묵으며 붕따우 바다·골프를 하루에 다녀오려는 일행", "붕따우 파라다이스·더 블러프스 호트람 라운드 뒤 호치민으로 돌아오는 일정", "오래 타는 이동이라 편한 좌석을 원하는 일행"],
+    fit: ["호치민에 묵으며 붕따우 바다·골프를 하루에 다녀오려는 일행", "붕따우 파라다이스·더 블러프스 호짬 라운드 뒤 호치민으로 돌아오는 일정", "오래 타는 이동이라 편한 좌석을 원하는 일행"],
     schedule: ["이른 아침 호치민 숙소 출발", "붕따우 도착 — 골프 라운드 또는 해변 일정", "늦은 오후 출발해 호치민 숙소로 복귀"],
     courses: ["vung-tau-paradise-golf", "the-bluffs-grand-ho-tram", "sonadezi-chau-duc-golf"],
     related: ["/rent/limousine-van.html", "/rent/cangio-day-trip.html", "/rent/muine-day-trip.html"],
@@ -159,7 +159,7 @@ export const rentPages = [
     faq: [
       ["호치민에서 붕따우까지 차로 얼마나 걸리나요?", "1군에서 붕따우 해변까지 공개 도로 경로 계산으로 약 97km, 약 1시간 30분입니다. 막힘 없는 경우 계산이라 교통 상황에 따라 더 걸리며, 붕따우 골프장은 공항 기준 평소 교통 2시간~2시간 30분으로 안내합니다."],
       ["붕따우 당일 일정에 어떤 차량이 맞나요?", "2명이면 7인승, 3명 이상이면 16인승 밴(포드 트랜짓)이 기본입니다. 이동이 길어 고급 차량을 원하면 9인승 리무진 밴(쏠라티)이 편합니다."],
-      ["붕따우에서 1박하는 일정도 되나요?", "네. 붕따우 파라다이스·더 블러프스 호트람은 붕따우·호트람 숙박 일정과 함께 추천하는 골프장입니다. 숙박 여부를 알려 주시면 차량 일정을 그에 맞춰 잡습니다."],
+      ["붕따우에서 1박하는 일정도 되나요?", "네. 붕따우 파라다이스·더 블러프스 호짬은 붕따우·호짬 숙박 일정과 함께 추천하는 골프장입니다. 숙박 여부를 알려 주시면 차량 일정을 그에 맞춰 잡습니다."],
     ],
   },
   {

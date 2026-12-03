@@ -14,7 +14,7 @@ import { chooseRows, courseLabel, dayTripRoutes, directionOf, golfRentFaqs, golf
 
 const flatName = (name) => name.replace(/\s*\(([^)]+)\)/g, "·$1");
 const areaOf = (course) => golfAreas.find((area) => area.key === course.area);
-// 지역 게시판: 골프장에 board가 있으면(붕따우·호트람·쩌우득 → vungtau) 그쪽, 없으면 권역의 게시판.
+// 지역 게시판: 골프장에 board가 있으면(붕따우·호짬·쩌우득 → vungtau) 그쪽, 없으면 권역의 게시판.
 const boardOf = (course) => course.board || areaOf(course).board;
 const airportShort = (course) => (course.airport || areaOf(course).airport).replace(/\s*\(.*\)$/, "");
 // 사진 없는 골프장의 "코스 정보 카드"용 베트남 윤곽(직접 그린 단순 선, 외부 지도 아님)과 지역 점 위치(2026-11-21)
@@ -555,7 +555,7 @@ function courseGuideContent(course, guide) {
 // 후기 섹션은 실제 후기가 없어 만들지 않는다. 금액 숫자와 요금 안내 문장(pricing-guide)은 위 요금 요약과 겹치지 않게 쓴다.
 // 키워드 쪽 제목을 따로 정하는 곳(11-21 골프 키워드 맞춤표): 손님 검색어("탄손녓 골프장 가는 법")를 제목 앞에 둔다.
 const keywordTitles = {
-  "tan-son-nhat-golf-course": "탄손넛 골프장 가는 법·가격·예약 (탄손녓 골프코스, 공항에서 10~20분)",
+  "tan-son-nhat-golf-course": "탄손넛 골프장 가격·예약·코스 안내 (탄손녓 골프코스, 공항에서 10~20분)", // 12-03 총괄 SEO 4번: '가는 법'은 /guide/tan-son-nhat-golf-course-how-to-get-there.html 몫으로 나눔
   // 11-28 서치콘솔: 'at-1200'·'at 1200' 검색에 6위로 노출되는데 클릭 0 → 손님이 치는 영문 표기를 제목 앞에 둔다.
   "dalat-at-1200": "달랏 AT 1200 골프장 예약 — 리엔크엉 공항에서 가장 가까운 18홀", // 11-30 SEO 9번: 검색결과 잘림(68자) → 영문 괄호 뺌
   // 11-29 서치콘솔: '레전드힐 골프장'(10위)·'하노이 레전드힐 골프장'(5위) 노출인데 클릭 0 → 손님 검색어를 제목 앞에 둔다.
@@ -563,6 +563,8 @@ const keywordTitles = {
 };
 // 같은 이유로 설명도 따로 정하는 곳(검색 결과에 굵게 뜨는 표기·손님이 얻는 것 먼저).
 const keywordDescriptions = {
+  // 12-03 총괄 SEO 4번: 표기를 서치콘솔 노출이 있는 '호짬'(호짬 골프장 노출, 호트람 0)과 사이트 다수 '블러프스'로 통일 → 옛 표기는 설명에 한 번만 병기
+  "the-bluffs-grand-ho-tram": "붕따우 더 블러프스 골프장(더 블러프스 그랜드 호짬·호트람, The Bluffs Grand Ho Tram) 위치·규모(18홀)와 떤선녓 국제공항에서 약 2시간~2시간 30분 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.",
   "tan-son-nhat-golf-course": "탄손넛 골프장(탄손녓 골프코스, Tan Son Nhat Golf Course) 위치·규모(36홀)와 떤선녓 국제공항에서 약 10~20분 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.",
   "dalat-at-1200": "더 달랏 앳 1200(The Dalat at 1200, AT1200) 골프장을 한국어로 예약합니다. 리엔크엉 공항에서 가장 가까운 해발 1,200m 18홀이라 도착일·출국일 라운드에 맞추기 좋습니다. 카톡으로 날짜·인원만 보내면 가능한 티타임과 견적서를 드립니다.",
   "legend-hill-country-club": "하노이 레전드힐 골프장(Legend Hill Country Club)을 한국어로 예약합니다. 노이바이 공항에서 차량 25~40분, 2015년 문을 연 베트남 첫 니클라우스 디자인 18홀이라 도착일·출국일 라운드에 맞추기 좋습니다. 카톡으로 날짜·인원만 보내면 가능한 티타임과 견적서를 드립니다.",
@@ -584,8 +586,8 @@ const keywordCourses = {
   "sonadezi-chau-duc-golf": "붕따우 쩌우득 골프장",
   "vung-tau-paradise-golf": "붕따우 파라다이스 골프장",
   "vinpearl-golf-phu-quoc": "빈펄 푸꾸옥 골프장",
-  // 2026-11-20 보류 없는 골프장 칸 중 빠져 있던 곳(키워드지도 "붕따우 더 블러프 골프장").
-  "the-bluffs-grand-ho-tram": "붕따우 더 블러프 골프장",
+  // 2026-11-20 보류 없는 골프장 칸 중 빠져 있던 곳(키워드지도 "붕따우 더 블러프스 골프장").
+  "the-bluffs-grand-ho-tram": "붕따우 더 블러프스 골프장",
 };
 
 function courseKeywordSections(course) {
@@ -798,9 +800,9 @@ function courseDetailPage(course) {
 }
 
 const regionBoards = [
-  { key: "hochiminh", sections: true, name: "호치민", lead: "호치민 시내와 동나이·빈즈엉·롱안·붕따우·호트람 골프장 예약, 일정, 이동 글을 모았습니다.", words: ["호치민", "롱탄", "송베", "동나이", "빈즈엉", "붕따우", "호트람", "탄손넛", "투득", "트윈도브", "롱안", "떠이닌", "에메랄드", "정산", "하모니", "블러프스", "레만", "웨스트레이크", "로얄롱안", "판티엣", "무이네", "쩌우득"] },
-  // 붕따우(2026-11-20 키워드 지도 "붕따우 골프" 칸): 호치민 게시판의 붕따우·호트람·쩌우득 글은 호치민에도 그대로 남는다(글은 두 게시판에 함께 보임).
-  { key: "vungtau", sections: true, name: "붕따우", lead: "붕따우 해안·호트람과 호치민에서 붕따우 가는 길의 쩌우득 골프장 예약, 일정, 이동 글을 모았습니다.", words: ["붕따우", "호트람", "호짬", "블러프", "쩌우득", "소나데지"], extra: ["hochiminh-golf-travel-guide.html", "hochiminh-golf-rental-car-guide.html"] },
+  { key: "hochiminh", sections: true, name: "호치민", lead: "호치민 시내와 동나이·빈즈엉·롱안·붕따우·호짬 골프장 예약, 일정, 이동 글을 모았습니다.", words: ["호치민", "롱탄", "송베", "동나이", "빈즈엉", "붕따우", "호짬", "탄손넛", "투득", "트윈도브", "롱안", "떠이닌", "에메랄드", "정산", "하모니", "블러프스", "레만", "웨스트레이크", "로얄롱안", "판티엣", "무이네", "쩌우득"] },
+  // 붕따우(2026-11-20 키워드 지도 "붕따우 골프" 칸): 호치민 게시판의 붕따우·호짬·쩌우득 글은 호치민에도 그대로 남는다(글은 두 게시판에 함께 보임).
+  { key: "vungtau", sections: true, name: "붕따우", lead: "붕따우 해안·호짬과 호치민에서 붕따우 가는 길의 쩌우득 골프장 예약, 일정, 이동 글을 모았습니다.", words: ["붕따우", "호짬", "호짬", "블러프스", "쩌우득", "소나데지"], extra: ["hochiminh-golf-travel-guide.html", "hochiminh-golf-rental-car-guide.html"] },
   { key: "hanoi", sections: true, name: "하노이", lead: "하노이와 근교·닌빈·박닌, 하이퐁·하롱 골프장 예약, 단체 조편성, 공항·숙소 차량 연결 글을 모았습니다.", words: ["하노이", "하이퐁", "하롱", "도선", "찌린", "속선", "호아빈", "몬타나", "다이라이", "땀다오", "킹스아일랜드", "탄라인", "롱비엔", "스카이레이크", "반찌", "땀다오", "탐다오", "하롱", "닌빈", "짱안", "레전드 밸리", "스톤 밸리", "앰버 힐스", "스톤 하이랜드", "반랑", "실크패스", "동찌에우", "콘힐", "루크남", "로얄 닌빈", "옌탕", "삼선", "탄호아"] },
   { key: "danang", sections: true, name: "다낭·호이안", lead: "다낭·호이안·후에 골프장 예약과 티오프 확인, 가족·단체 일정 글을 모았습니다.", words: ["다낭", "호이안", "호이아나", "몽고메리", "바나힐", "랑꼬"] },
   { key: "nhatrang", sections: true, name: "나트랑", lead: "나트랑·캄란 리조트 골프 예약과 일정 글을 모았습니다.", words: ["나트랑", "캄란"] },
@@ -825,7 +827,7 @@ function regionBoardItems(board) {
 function regionKeywordSections(board) {
   if (!board.sections) return "";
   const list = courses.filter((course) => boardOf(course) === board.key);
-  const vungtau = board.key === "hochiminh" ? `<p>붕따우·호트람·쩌우득 골프장은 <a href="/regions/vungtau.html">붕따우 골프장 안내</a>에 따로 모았습니다.</p>` : "";
+  const vungtau = board.key === "hochiminh" ? `<p>붕따우·호짬·쩌우득 골프장은 <a href="/regions/vungtau.html">붕따우 골프장 안내</a>에 따로 모았습니다.</p>` : "";
   if (!list.length) return "";
   const hasFloor = list.some((course) => floorOf(course));
   const rows = list.map((course) => `<tr><th scope="row"><a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a></th><td>${escapeHtml(course.region)}</td><td>${escapeHtml(course.holes)}</td><td>${escapeHtml(airportShort(course))}에서 <strong>${escapeHtml(course.drive)}</strong>${course.driveKm ? ` <small>(${escapeHtml(course.driveKm)})</small>` : ""}</td>${hasFloor ? `<td class="floor-cell">${floorOf(course) ? `<strong>${dec(floorOf(course).man, nextOf(course)?.man)}만 원~</strong>` : "견적 문의"}</td>` : ""}</tr>`).join("");
@@ -1105,7 +1107,7 @@ function vehiclePage() {
     ["골프장 왕복", "호텔·아파트·풀빌라에서 골프장까지 일정에 맞춰 상담합니다.", "/rent/golf-transfer.html", "골프장별 차량 보기"],
     ["공항 픽업·샌딩", "항공편 시간과 인원, 짐 수량에 맞는 차량과 입국 패스트트랙을 확인합니다.", "/airport", "공항 픽업·패스트트랙 보기"],
     ["당일 전용 차량", "골프와 식사·관광 일정을 함께 이동할 때 상담합니다.", "/rent/city-full-day.html", "종일 전용 차량 보기"],
-    ["시외·장거리", "호치민에서 붕따우·호트람·무이네 등 장거리 이동을 확인합니다.", "/rent/vungtau-day-trip.html", "붕따우 당일 차량 보기"],
+    ["시외·장거리", "호치민에서 붕따우·호짬·무이네 등 장거리 이동을 확인합니다.", "/rent/vungtau-day-trip.html", "붕따우 당일 차량 보기"],
   ];
   const content = `<section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/service-vehicle.webp')"><div class="shell"><p class="eyebrow">골프 차량</p><h1>호치민 골프 차량 상담</h1><p>2명은 7인승, 3명 이상은 16인승이 기본이고, 고급 차량을 원하면 카니발 7인승·9인승 리무진 밴도 상담합니다. 인승별·골프장별·당일 여행별 안내는 상황별 차량 렌트에 모았습니다.</p><div class="hero-x-actions"><button class="button js-consult" type="button" data-interest="호치민 골프 차량 상담">차량 상담하기</button><a class="button button-glass" href="/rent">상황별 차량 보기</a></div></div></section><section class="section shell"><div class="option-grid">${options.map(([name, text, href, label]) => `<article><span>차량 서비스</span><h2>${name}</h2><p>${text}</p><a class="text-link" href="${href}">${label} →</a></article>`).join("")}</div></section><section class="section section-tint"><div class="shell"><div class="section-heading"><div><p class="eyebrow">차량 종류</p><h2>인원과 골프백에 맞춰 고르세요</h2></div><a class="text-link" href="/rent">상황별 차량 전체 →</a></div><div class="vehicle-grid">${vehicleTypes.map((type) => `<article class="vehicle-card"><a href="${type.page}"><img src="/assets/images/${type.image}" width="1200" height="900" loading="lazy" decoding="async" alt="${type.alt}"></a><div><h3><a href="${type.page}">${type.name}</a></h3><p>${type.text}</p></div></article>`).join("")}</div><p class="vehicle-note">사진은 차량 종류 예시입니다. 실제 배정 차량은 날짜와 인원에 따라 달라질 수 있습니다.</p></div></section><section class="section"><div class="shell compact-copy"><p class="eyebrow">상담 전에 확인</p><h2>인원뿐 아니라 골프백 수량도 중요합니다</h2><p>이용 날짜, 탑승 인원, 골프백과 캐리어 수량, 출발지와 도착지를 알려주시면 차량 확인이 빨라집니다.</p></div></section>`;
   return layout({ title: "호치민 골프 차량 상담", description: "호치민 골프장 왕복·공항 픽업·샌딩·당일 전용·시외 이동 차량을 상담합니다. 2명은 7인승, 3명 이상은 16인승이 기본이고 골프백·캐리어 수에 맞춰 고릅니다. 날짜·인원·출발지를 보내 주시면 한국어로 확인해 드립니다.", pathname: "/services/vehicle.html", active: "services", image: "service-vehicle.webp", content });
