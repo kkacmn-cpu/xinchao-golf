@@ -1398,3 +1398,5 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 /* 12-03 전체점검 2번: 홈 정의 문단 */
 .home-define{margin:0 auto;padding:18px 0 4px;max-width:760px;font-size:16px;line-height:1.7;color:var(--c-text,#1f2933);text-align:center}
 @media (max-width:760px){.home-define{text-align:left;font-size:15px;padding:16px 0 2px}}
+/* 12-03 직원 판정: 지역 소제목 범위 문구는 제목 아래 작은 줄로(좁은 폭에서 제목이 세 덩어리로 갈라짐) */
+.board-scope{margin:-6px 0 14px;color:var(--c-muted,#5b6470);font-size:15px}
