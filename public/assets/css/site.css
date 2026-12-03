@@ -1400,3 +1400,7 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 @media (max-width:760px){.home-define{text-align:left;font-size:15px;padding:16px 0 2px}}
 /* 12-03 직원 판정: 지역 소제목 범위 문구는 제목 아래 작은 줄로(좁은 폭에서 제목이 세 덩어리로 갈라짐) */
 .board-scope{margin:-6px 0 14px;color:var(--c-muted,#5b6470);font-size:15px}
+/* 12-03 직원 운영 판정: 아래 초록 상담 띠(15쪽)의 단추 배경이 띠와 같은 초록(731줄 규칙)이라 단추로 안 보임 → 일반 단추는 카톡 노랑, 밝은 단추는 흰 바탕 */
+.cta-section a.button.button:not(.button-kakao):not(.button-glass):not(.button-quiet):not(.button-outline):not(.button-light){background:#FEE500;border-color:#FEE500;color:#191600;font-weight:800}
+.cta-section a.button.button:not(.button-kakao):not(.button-glass):not(.button-quiet):not(.button-outline):not(.button-light):hover{background:#f5dc00;border-color:#f5dc00;color:#191600}
+.cta-section a.button.button-light:not(.button-kakao):not(.button-glass):not(.button-quiet):not(.button-outline){background:#fff;border-color:#fff;color:var(--c-primary,#0e5a3c);font-weight:800}
