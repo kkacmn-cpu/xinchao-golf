@@ -143,6 +143,8 @@ function directInquiryLinks(markup) {
 
 const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script>`;
 
+// 12-03 전체점검 1주차 9번: 허브 8쪽 화면 빵부스러기(스키마와 같은 목록). 마지막 칸은 링크 없이 aria-current.
+const hubCrumbNav = (items) => `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a>${items.map(([name, href], index) => `<span>›</span>${index === items.length - 1 ? `<span aria-current="page">${escapeHtml(name)}</span>` : `<a href="${href}">${escapeHtml(name)}</a>`}`).join("")}</nav>`;
 const breadcrumbSchema = (items) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -334,7 +336,7 @@ function layout({ title, description, pathname, active, content, image, schema =
   return directInquiryLinks(`<!doctype html>
 <html lang="ko">
   <head>${head({ title, description, pathname, image, schema: pageSchema, robots, pageType, publishedTime, modifiedTime, keywords, preloadImage })}</head>
-  <body class="${pathname === "/" ? "home-page" : ""}${pathname === "/golf" ? " golf-index-page" : ""}">${header(active)}<main id="main">${content}${courseOfPath(pathname) ? trustLine() : ""}</main>${footer(pathname)}</body>
+  <body class="${pathname === "/" ? "home-page" : ""}${pathname === "/golf" ? " golf-index-page" : ""}">${header(active)}<main id="main">${hubCrumbs[pathname] && !content.includes('class="breadcrumb') ? hubCrumbNav(hubCrumbs[pathname]) : ""}${content}${courseOfPath(pathname) ? trustLine() : ""}</main>${footer(pathname)}</body>
 </html>`);
 }
 
@@ -784,8 +786,10 @@ function courseDetailPage(course) {
     address: { "@type": "PostalAddress", addressCountry: "VN", addressRegion: course.province || course.region },
     mainEntityOfPage: `${site.siteUrl}/golf/${course.slug}.html`,
   }, breadcrumbSchema([
+    // 12-03 전체점검 1주차 9번: 화면 빵부스러기 4단계(홈›베트남 골프장›권역›골프장)와 같게.
     ["홈", "/"],
     ["베트남 골프장", "/golf"],
+    [areaOf(course).name, `/golf#area-${course.area}`],
     [course.shortName, `/golf/${course.slug}.html`],
   ]), {
     "@context": "https://schema.org", "@type": "FAQPage",
@@ -1435,10 +1439,24 @@ function trustPage({ title, description, pathname, content }) {
   });
 }
 
+// 12-03 전체점검 1주차 10번: /assets 는 1년 immutable 캐시라 같은 이름으로 사진을 바꾸면 옛 사진이 남는다.
+// → 쪽 HTML 안 사진 주소(/assets/images·/assets/blog)에 파일 내용 해시 ?v= 를 붙인다(CSS·JS 와 같은 방식). 파일이 없으면 그대로.
+const imageVersionCache = new Map();
+const imageVersionOf = (assetPath) => {
+  if (!imageVersionCache.has(assetPath)) {
+    let version = "";
+    try { version = createHash("sha256").update(readFileSync(path.join(root, "public", decodeURIComponent(assetPath)))).digest("hex").slice(0, 10); } catch {}
+    imageVersionCache.set(assetPath, version);
+  }
+  return imageVersionCache.get(assetPath);
+};
+const IMAGE_URL = /(?<![\w.:/])\/assets\/(?:images|blog)\/[^"'()\s?,]+\.(?:webp|jpe?g|png|avif|gif)(?![\w?])/g;
+const versionImages = (html) => html.replace(IMAGE_URL, (url) => { const version = imageVersionOf(url); return version ? `${url}?v=${version}` : url; });
+
 async function write(relativePath, html) {
   const target = path.join(dist, relativePath);
   await mkdir(path.dirname(target), { recursive: true });
-  await writeFile(target, html);
+  await writeFile(target, relativePath.endsWith(".html") ? versionImages(html) : html);
 }
 
 // llms.txt (llmstxt.org 형식): 사이트맵 주소 목록과 dist에 쓴 각 페이지의 <title>·설명으로 만든다.
@@ -1564,7 +1582,7 @@ async function build() {
         const html = await readFile(path.join(dist, file), "utf8");
         const start = html.indexOf('<main id="main">'); const end = html.lastIndexOf("</main>");
         // \r 은 뺀다: 옛 숙소 글 원본(src/legacy-blog)이 윈도 체크아웃은 CRLF·Vercel은 LF라 해시가 갈림.
-        return createHash("sha1").update((start < 0 || end < 0 ? html : html.slice(start + 16, end)).replace(/\r/g, "")).digest("hex").slice(0, 12);
+        return createHash("sha1").update((start < 0 || end < 0 ? html : html.slice(start + 16, end)).replace(/\r/g, "").replace(/\?v=[0-9a-f]{10}(?=["'),\s])/g, "")).digest("hex").slice(0, 12);
       } catch {}
     }
     return "";
