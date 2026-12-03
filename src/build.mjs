@@ -257,6 +257,10 @@ function layout({ title, description, pathname, active, content, image, schema =
     alternateName: site.englishName,
     url: site.siteUrl,
     description: site.description,
+    // 12-03 총괄 SEO 진단 8번: 푸터에 공개한 값(NURIGO CO., LTD · MST 0319810922 · 호치민시 등록)만 구조화. 전화번호는 공개한 적 없어 넣지 않음.
+    legalName: "NURIGO CO., LTD",
+    identifier: { "@type": "PropertyValue", propertyID: "MST", name: "사업자번호(MST)", value: "0319810922" },
+    address: { "@type": "PostalAddress", addressLocality: "Ho Chi Minh City", addressCountry: "VN" },
     logo: {
       "@type": "ImageObject",
       url: `${site.siteUrl}/assets/images/xinchao-golf-logo-512.webp`,
@@ -292,6 +296,18 @@ function layout({ title, description, pathname, active, content, image, schema =
   const collectionPaths = ["/golf", "/regions", "/guide", "/services", "/rent", "/services/apartments.html", "/services/villas.html", "/blog", ...topicHubs.map((hub) => hub.path)];
   const isVehicle = pathname === "/services/vehicle.html";
   const pageSchema = pathname === "/" ? [organization, website, ...schema] : [...schema];
+  // 12-03 총괄 SEO 진단 5번: 허브 8쪽만 BreadcrumbList가 없었음(267/276) → 메뉴 이름 그대로 경로를 붙인다(화면은 그대로).
+  const hubCrumbs = {
+    "/golf": [["베트남 골프장", "/golf"]],
+    "/regions": [["지역별 골프", "/regions"]],
+    "/services": [["숙소·차량", "/services"]],
+    "/services/apartments.html": [["숙소·차량", "/services"], ["호치민 아파트 안내", "/services/apartments.html"]],
+    "/services/villas.html": [["숙소·차량", "/services"], ["호치민 풀빌라 안내", "/services/villas.html"]],
+    "/services/vehicle.html": [["숙소·차량", "/services"], ["호치민 골프 차량 상담", "/services/vehicle.html"]],
+    "/blog": [["골프정보", "/blog"]],
+    "/guide": [["예약 가이드", "/guide"]],
+  };
+  if (hubCrumbs[pathname] && !pageSchema.some((item) => item["@type"] === "BreadcrumbList")) pageSchema.push(breadcrumbSchema([["홈", "/"], ...hubCrumbs[pathname]]));
   if (collectionPaths.includes(pathname) || isVehicle) {
     const url = `${site.siteUrl}${pathname}`;
     pageSchema.push({
@@ -1486,7 +1502,45 @@ async function build() {
   for (const guide of guides) blogLastModified.set(`/guide/${guide.slug}.html`, guide.date);
   for (const hub of topicHubs) blogLastModified.set(hub.path, guides.filter((guide) => guide.category === hub.category).map((guide) => guide.date).sort().at(-1));
   for (const course of courses) blogLastModified.set(`/golf/${course.slug}.html`, courseGuides[course.slug].checkedAt);
-  await writeFile(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${site.siteUrl}${url}</loc><lastmod>${blogLastModified.get(url) || site.lastUpdated}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+  // 12-03 총괄 SEO 진단 3번: lastmod가 실제와 어긋남(날짜 없는 쪽은 모두 site.lastUpdated 07-17). 쪽마다 <main> 본문 해시를
+  // src/lastmod.json(첫 값은 07-17부터 하루 단위 빌드 61번을 비교해 찾은 실제 마지막 수정일)과 비교해, 본문이 바뀐 날만 날짜를 올린다.
+  // 해시가 다르면: 새 쪽이고 글 날짜가 있으면 그 날짜, 아니면 로컬 빌드는 오늘(VN)·Vercel 빌드는 HEAD 커밋 날짜(다시 빌드해도 날짜가 안 밀리게).
+  // 로컬 빌드(npm run check)는 src/lastmod.json을 고쳐 쓴다 → 같은 커밋에 넣는다.
+  const lastmodPath = path.join(root, "src", "lastmod.json");
+  let lastmodMap = {};
+  try { lastmodMap = JSON.parse(await readFile(lastmodPath, "utf8")); } catch {}
+  const vnToday = new Date(Date.now() + 7 * 3600 * 1000).toISOString().slice(0, 10);
+  let headDate = vnToday;
+  if (process.env.VERCEL) {
+    try { const { execSync } = await import("node:child_process"); headDate = execSync("git log -1 --format=%cd --date=short", { cwd: root }).toString().trim() || vnToday; } catch {}
+  }
+  const mainHashOf = async (url) => {
+    const rel = url === "/" ? ["index.html"] : url.endsWith(".html") ? [url.slice(1)] : [`${url.slice(1)}/index.html`, `${url.slice(1)}.html`];
+    for (const file of rel) {
+      try {
+        const html = await readFile(path.join(dist, file), "utf8");
+        const start = html.indexOf('<main id="main">'); const end = html.lastIndexOf("</main>");
+        // \r 은 뺀다: 옛 숙소 글 원본(src/legacy-blog)이 윈도 체크아웃은 CRLF·Vercel은 LF라 해시가 갈림.
+        return createHash("sha1").update((start < 0 || end < 0 ? html : html.slice(start + 16, end)).replace(/\r/g, "")).digest("hex").slice(0, 12);
+      } catch {}
+    }
+    return "";
+  };
+  const nextLastmod = {};
+  for (const url of urls) {
+    const hash = await mainHashOf(url);
+    const known = lastmodMap[url];
+    const stated = blogLastModified.get(url) || "";
+    let date;
+    if (known && known.h === hash) date = known.d;
+    else if (!known && stated) date = stated;
+    else date = headDate;
+    if (stated > date) date = stated;
+    nextLastmod[url] = { h: hash, d: date };
+  }
+  const lastmodText = `${JSON.stringify(Object.fromEntries(Object.entries(nextLastmod).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))), null, 1)}\n`;
+  if (!process.env.VERCEL && lastmodText !== `${JSON.stringify(lastmodMap, null, 1)}\n`) await writeFile(lastmodPath, lastmodText);
+  await writeFile(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${site.siteUrl}${url}</loc><lastmod>${nextLastmod[url].d}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   await writeFile(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site.siteUrl}/sitemap.xml\n`);
   await writeFile(path.join(dist, "llms.txt"), await llmsTxt(urls));
   // RSS 2.0 (네이버 서치어드바이저 RSS 제출용): 예약 가이드·블로그 글 중 최신 50개.
@@ -1562,6 +1616,9 @@ async function build() {
     { source: "/assets/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     { source: "/(.*)", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },
+      // 12-03 총괄 SEO 진단 10번: http://www → https://www → https://(308 두 번) 중 첫 단계는 Vercel이 설정보다 먼저 하는 자동 https라 코드로 못 없앰.
+      // 브라우저 쪽만 줄인다: includeSubDomains 로 한 번 들른 브라우저는 www도 처음부터 https로 가서 넘김 1번.
+      { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
       { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
     ] },
