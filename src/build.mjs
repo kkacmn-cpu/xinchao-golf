@@ -258,9 +258,7 @@ function layout({ title, description, pathname, active, content, image, schema =
     alternateName: site.englishName,
     url: site.siteUrl,
     description: site.description,
-    // 12-03 총괄 SEO 진단 8번: 푸터에 공개한 값(NURIGO CO., LTD · MST 0319810922 · 호치민시 등록)만 구조화. 전화번호는 공개한 적 없어 넣지 않음.
-    legalName: "NURIGO CO., LTD",
-    identifier: { "@type": "PropertyValue", propertyID: "MST", name: "사업자번호(MST)", value: "0319810922" },
+    // 12-03 21:3x 총괄: legalName(NURIGO)·identifier는 11-29 대표님 "손님 화면엔 '현지 법인'만" 확인 전까지 보류 → 뺌. 주소(호치민시)만 둠.
     address: { "@type": "PostalAddress", addressLocality: "Ho Chi Minh City", addressCountry: "VN" },
     logo: {
       "@type": "ImageObject",
@@ -397,7 +395,7 @@ function homePage() {
   const featured = golfAreas.flatMap((area) => courses.filter((course) => course.area === area.key).slice(0, area.key === "hcm" ? 2 : 1)).slice(0, 6);
   const content = `
     <section class="hero-x">
-      <picture class="hero-photo"><source media="(max-width: 760px)" srcset="/assets/images/hero/golf-longthanh-m.webp" width="1092" height="1365"><img src="/assets/images/hero/golf-longthanh-pc.webp" width="1920" height="1080" fetchpriority="high" alt="호치민 롱탄 골프클럽 코스 전경"></picture>
+      <picture class="hero-photo"><source media="(max-width: 760px)" srcset="/assets/images/hero/golf-longthanh-m.webp" width="1092" height="1365"><img src="/assets/images/hero/golf-longthanh-pc.webp" srcset="/assets/images/hero/golf-longthanh-pc-1280.webp 1280w, /assets/images/hero/golf-longthanh-pc-1600.webp 1600w, /assets/images/hero/golf-longthanh-pc.webp 1920w" sizes="100vw" width="1920" height="1080" fetchpriority="high" alt="호치민 롱탄 골프클럽 코스 전경"></picture>
       <div class="shell hero-x-inner">
         <p class="hero-x-kicker">호치민 골프 예약 · 한국어 상담</p>
         <h1>호치민 골프 예약,<br>카톡 한 번으로</h1>
@@ -584,7 +582,7 @@ const keywordDescriptions = {
   "the-bluffs-grand-ho-tram": "붕따우 더 블러프스 골프장(더 블러프스 그랜드 호짬·호트람, The Bluffs Grand Ho Tram) 위치·규모(18홀)와 떤선녓 국제공항에서 약 2시간~2시간 30분 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.",
   "tan-son-nhat-golf-course": "탄손넛 골프장(탄손녓 골프코스, Tan Son Nhat Golf Course) 위치·규모(36홀)와 떤선녓 국제공항에서 약 10~20분 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.",
   "dalat-at-1200": "더 달랏 앳 1200(The Dalat at 1200, AT1200) 골프장을 한국어로 예약합니다. 리엔크엉 공항에서 가장 가까운 해발 1,200m 18홀이라 도착일·출국일 라운드에 맞추기 좋습니다. 카톡으로 날짜·인원만 보내면 가능한 티타임과 견적서를 드립니다.",
-  "legend-hill-country-club": "하노이 레전드힐 골프장(Legend Hill Country Club)을 한국어로 예약합니다. 노이바이 공항에서 차량 25~40분, 2015년 문을 연 베트남 첫 니클라우스 디자인 18홀이라 도착일·출국일 라운드에 맞추기 좋습니다. 카톡으로 날짜·인원만 보내면 가능한 티타임과 견적서를 드립니다.",
+  "legend-hill-country-club": "하노이 레전드힐 골프장(Legend Hill Country Club)을 한국어로 예약합니다. 노이바이 공항에서 차량 25~40분, 2015년 문을 연 베트남 첫 니클라우스 디자인 18홀이라 도착일·출국일 라운드에 맞추기 좋습니다. 카톡으로 날짜·인원을 보내면 티타임과 견적서를 드립니다.",
 };
 const keywordCourses = {
   "vinpearl-golf-nha-trang": "빈펄 나트랑 골프장",
@@ -1460,13 +1458,13 @@ async function build() {
     content: `<h2>한국어로 확인하는 베트남 골프 일정</h2><p>신짜오골프는 호치민을 중심으로 베트남 골프장 정보와 차량·숙소 준비 정보를 정리하고 한국어 상담으로 연결합니다.</p><h2>서비스 범위</h2><p>사이트의 정보는 후보를 비교하고 문의를 준비하기 위한 안내입니다. 티오프, 포함 항목과 이용 가능 여부는 날짜와 인원에 따라 달라질 수 있어 상담 시점에 다시 확인합니다.</p><h2 id="company">운영 회사</h2><p>신짜오골프는 베트남 현지 법인 <strong>NURIGO CO., LTD</strong>(사업자번호 MST 0319810922, 2026년 11월 26일 호치민시 등록)이 운영합니다.</p><figure class="company-cert"><img src="/assets/images/company/nurigo-business-registration-20261126.webp" alt="NURIGO CO., LTD 베트남 호치민시 기업등록증(홍보용 사본, 주소·연락처·개인정보 가림)" width="1277" height="2000" loading="lazy"><figcaption>호치민시 기업등록증 홍보용 사본(주소·연락처·개인정보는 가렸습니다)</figcaption></figure><p>사업자번호로 베트남 정부 사업자 등록 사이트(<a href="https://dangkykinhdoanh.gov.vn" target="_blank" rel="noopener">https://dangkykinhdoanh.gov.vn</a>)에서 조회할 수 있어요.</p><h2 id="payment">결제 안내</h2><p>이 홈페이지 안에서는 상품을 판매하거나 결제를 받지 않습니다. 상담과 결제 안내는 공식 카카오톡 연결을 통해 진행합니다.</p>${pricingGuideHtml({ kakaoUrl: site.kakaoUrl })}`,
   }));
   await write("editorial-policy.html", trustPage({
-    title: "편집 원칙",
+    title: "편집 원칙: 골프장·숙소·차량 글을 쓰고 고치는 기준",
     description: "신짜오골프가 골프장·숙소·차량 글을 쓸 때 지키는 작성 원칙과 사실 확인, 수정 요청 처리, 최신 정보 관리 방법을 안내합니다.",
     pathname: "/editorial-policy.html",
     content: "<h2>검색 질문에 먼저 답합니다</h2><p>각 글은 골프장 선택, 이동 동선, 예약 준비처럼 실제 고객 질문에 직접 답하도록 작성합니다. 같은 키워드를 반복해 분량을 늘리지 않습니다.</p><h2>확인되지 않은 경험은 쓰지 않습니다</h2><p>직접 확인하지 않은 체험을 실제 이용 후기처럼 표현하지 않으며, 변동 가능한 가격·티오프·운영 조건은 확정 사실처럼 안내하지 않습니다.</p><h2>수정과 최신성</h2><p>출처가 바뀌거나 운영 조건이 달라진 사실을 확인하면 해당 내용을 다시 검토합니다. 중요한 예약 조건은 게시 날짜와 무관하게 상담 시점에 재확인합니다.</p>",
   }));
   await write("source-policy.html", trustPage({
-    title: "출처 원칙",
+    title: "출처 원칙: 골프장 요금·규정 자료를 확인하는 기준",
     description: "신짜오골프가 골프장·차량·숙소 정보를 어디서 확인하고 어떻게 표시하는지, 정보가 바뀌었을 때 고치는 기준을 안내합니다.",
     pathname: "/source-policy.html",
     content: "<h2>출처 우선순위</h2><p>골프장과 서비스 운영 주체가 제공하는 공식 안내처럼 원정보에 가까운 출처를 우선합니다. 제3자 자료는 비교와 발견을 돕는 보조 자료로 사용합니다.</p><h2>변동 정보</h2><p>가격, 티오프, 포함 항목, 휴장과 차량 가능 여부는 수시로 달라질 수 있습니다. 확인 시점이 오래됐거나 출처가 서로 다르면 확정 정보로 표시하지 않고 상담 시점에 다시 확인합니다.</p><h2>표시하지 않는 정보</h2><p>근거가 부족한 최저가, 보장되지 않은 예약 가능 여부, 검증되지 않은 평점과 후기는 구조화 데이터나 본문에 넣지 않습니다.</p>",
