@@ -1391,3 +1391,5 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .company-cert img{display:block;width:100%;max-width:420px;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
 .company-cert figcaption{margin-top:8px;color:var(--muted);font-size:15px}
 .footer-company{word-break:keep-all}
+/* 12-03 직원 4폭 판정: 지역 타일 오른쪽 아래 화살표(::after)가 "○○ 국제공항 기준" 글자와 겹침(운영 360폭 7타일) → 글자 오른쪽에 화살표 자리 비움 */
+.area-tile strong,.area-tile em{padding-right:28px}

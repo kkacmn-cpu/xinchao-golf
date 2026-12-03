@@ -1299,6 +1299,24 @@ function blogPage() {
   return layout({ title: "베트남 골프·숙소 정보", description: "호치민을 중심으로 베트남 골프장 고르기·예약, 공항과 골프장 차량, 풀빌라·아파트 숙소, 우천·복장까지 상담 전에 알아둘 정보를 한국어로 정리한 글 모음입니다. 날짜·인원을 보내 주시면 카카오톡으로 확인해 드립니다.", pathname: "/blog", active: "blog", content });
 }
 
+// 글 본문에서 "FAQ"·"자주 묻는 질문" h2 아래의 h3(질문)과 다음 h3 전까지의 글(답)을 뽑는다. "*확인 기준…*" 같은 별표 메모 문단은 답에서 뺀다.
+function faqFromArticle(html) {
+  const text = (fragment) => fragment.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
+  const heads = [...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)];
+  const faqHead = heads.find((match) => /FAQ|자주\s*묻는\s*질문/i.test(text(match[1])));
+  if (!faqHead) return [];
+  const start = faqHead.index + faqHead[0].length;
+  const nextHead = heads.find((match) => match.index > faqHead.index);
+  const endCandidates = [nextHead ? nextHead.index : -1, html.indexOf("</article>", start)].filter((value) => value >= start);
+  const section = html.slice(start, endCandidates.length ? Math.min(...endCandidates) : html.length);
+  return section.split(/(?=<h3\b)/i).filter((part) => /^<h3\b/i.test(part)).map((part) => {
+    const question = text(part.match(/<h3\b[^>]*>([\s\S]*?)<\/h3>/i)[1]);
+    const body = part.replace(/<h3\b[^>]*>[\s\S]*?<\/h3>/i, "");
+    const blocks = [...body.matchAll(/<(p|li)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map((match) => text(match[2])).filter((value) => value && !value.startsWith("*"));
+    return { question, answer: blocks.join(" ") };
+  }).filter((item) => item.question && item.answer);
+}
+
 async function blogPostPage(post) {
   let article;
   if (post.sourceType === "markdown") {
@@ -1322,6 +1340,8 @@ async function blogPostPage(post) {
 
   const relatedUrl = post.category === "아파트" ? "/services/apartments.html" : "/services/villas.html";
   const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/blog">골프·숙소 정보</a><span>›</span><span aria-current="page">${escapeHtml(post.title)}</span></nav><section class="article-hero shell"><p class="eyebrow">${post.category}</p><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(post.description)}</p><div><time datetime="${post.date}">${post.date}</time><span>신짜오골프 편집부</span></div></section><div class="article-layout shell"><div class="article-body">${article}</div><aside class="side-consult"><strong>관련 상담</strong><p>골프 일정과 숙소·차량을 함께 확인해드립니다.</p><a class="side-link" href="${relatedUrl}">${post.category} 자료 보기 →</a>${hcmGolfPost(post) ? clubRentalSideLink : ""}<button class="button button-block js-consult" type="button" data-interest="${escapeHtml(post.title)} 관련 상담">상담하기</button></aside></div>`;
+  // 12-03 21:3x 총괄(전체점검 1주차 1번): FAQ 스키마는 앞머리 faqNQuestion이 아니라 화면에 보이는 FAQ 문답에서 만든다(구글: 마크업=보이는 내용). 화면 FAQ가 없으면 FAQPage를 내지 않는다.
+  const visibleFaq = faqFromArticle(article);
   const schema = [{
     "@context": "https://schema.org",
     "@type": "Article",
@@ -1338,10 +1358,10 @@ async function blogPostPage(post) {
     ["홈", "/"],
     ["골프·숙소 정보", "/blog"],
     [post.title, `/blog/${post.file}`],
-  ]), ...(post.faq?.length ? [{
+  ]), ...(visibleFaq.length ? [{
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: post.faq.map(({ question, answer }) => ({
+    mainEntity: visibleFaq.map(({ question, answer }) => ({
       "@type": "Question",
       name: question,
       acceptedAnswer: { "@type": "Answer", text: answer },
