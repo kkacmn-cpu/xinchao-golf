@@ -54,8 +54,25 @@
     // 멀리 볼 때(전국)는 골프장 이름을 숨기고 ⛳만 둔다. 확대하면 이름이 나온다.
     var far = function () { holder.classList.toggle("map-far", map.getZoom() < 10); };
     map.on("zoomend", far);
+    // 12-03: 지도 칸 끝에 반쯤 걸친 표시(예: 휴대폰 첫 화면 왼쪽 끝의 탄손넛CC)는 글자가 잘려 보이므로 숨긴다.
+    //   지도를 옮기거나 줄여 칸 안에 다 들어오면 다시 보인다.
+    var edgeWait = 0;
+    var edge = function () {
+      if (edgeWait) return;
+      edgeWait = setTimeout(function () {
+        edgeWait = 0;
+        var box = holder.getBoundingClientRect();
+        Array.prototype.forEach.call(holder.querySelectorAll(".leaflet-marker-icon.mk"), function (el) {
+          var t = el.firstElementChild; if (!t) return;
+          var r = t.getBoundingClientRect();
+          el.classList.toggle("mk-edge", r.left < box.left || r.right > box.right || r.top < box.top || r.bottom > box.bottom);
+        });
+      }, 30);
+    };
+    map.on("moveend zoomend layeradd", edge);
     fitHcm();
     far();
+    edge();
   }
 
   function fitHcm() {
