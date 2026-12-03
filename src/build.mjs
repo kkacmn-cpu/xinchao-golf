@@ -462,7 +462,7 @@ function homePage() {
     </section>
     <section class="section shell">
       <div class="section-heading"><div><p class="eyebrow">지역별 대표 골프장</p><h2>호치민부터 푸꾸옥까지, 공항 이동시간과 함께</h2></div><a class="text-link" href="/golf">전체 ${courses.length}곳 보기 →</a></div>
-      <div class="course-grid">${featured.map(courseCard).join("")}</div>
+      <div class="course-grid">${featured.map(courseCard).join("")}</div>${priceBasis(featured)}
     </section>
     ${homeGolftel()}
     <section class="section shell">
@@ -498,7 +498,7 @@ function golfIndexPage() {
     if (!list.length) return "";
     return `<section class="area-section" id="area-${area.key}" data-area="${area.key}" aria-labelledby="area-${area.key}-title">
       <div class="area-head"><div><p class="eyebrow">${escapeHtml(area.airport)} 기준</p><h2 id="area-${area.key}-title">${escapeHtml(area.name)} 골프장 <span>${list.length}곳</span></h2><p>${escapeHtml(area.lead)}</p></div><button class="button button-quiet js-consult" type="button" data-interest="${escapeHtml(area.name)} 골프장 추천 상담">${escapeHtml(area.name)} 상담</button></div>
-      <div class="course-grid course-grid-wide">${list.map(courseCard).join("")}</div>
+      <div class="course-grid course-grid-wide">${list.map(courseCard).join("")}</div>${priceBasis(list)}
     </section>`;
   }).join("");
   const airportRows = golfAreas.flatMap((area) => courses.filter((course) => course.area === area.key).map((course) => `<tr><th scope="row"><a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a></th><td>${escapeHtml(area.name)}</td><td>${escapeHtml(airportShort(course))}</td><td><strong>${escapeHtml(course.drive)}</strong>${course.driveKm ? ` <small>(${escapeHtml(course.driveKm)})</small>` : ""}</td></tr>`)).join("");
@@ -680,7 +680,8 @@ function courseDayCheck(course) {
 
 // 12월 티타임 카톡(2026-11-23 대표님 "골프도 문의 더 늘리게 해"): 상세 첫 화면 바로 아래 큰 단추 + 성수기 한 줄(가격 숫자 없음).
 // 12/26·27 주말 오전 티타임 한 줄(11-26 총괄 결정, 8곳 표는 블로그 몫): 호치민 쪽 골프장 상세·/regions/hochiminh.html. 12-28 0시(베트남) 뒤에는 site.js가 숨김.
-const xmasWeekendLine = `<p class="dec-hot" data-hide-after="2026-12-28T00:00:00+07:00">12/26·27 주말 오전 티타임은 일찍 마감 — 날짜 정해지면 먼저 카톡</p>`;
+// 12-03 전체점검 1주차 8번: 실제 마감 여부는 확인 못 한 문장이라 "일찍 마감" 단정 → "빨리 찰 수 있어요"로 약하게.
+const xmasWeekendLine = `<p class="dec-hot" data-hide-after="2026-12-28T00:00:00+07:00">12/26·27 주말 오전 티타임은 빨리 찰 수 있어요 — 날짜 정해지면 먼저 카톡</p>`;
 function decemberCta(course) {
   const oneTap = escapeHtml(`[신짜오골프] ${course.name} 12월 티타임·견적 문의\n날짜·인원·티오프 희망 시간은 이어서 알려 드릴게요.`);
   return `<section class="shell dec-cta" aria-label="12월 티타임 문의">${boardOf(course) === "hochiminh" ? xmasWeekendLine : ""}<p class="dec-cta-line">12월은 건기 성수기라 연말 티타임이 먼저 찹니다. 원하는 날짜가 있으면 빨리 알려 주세요.</p><a class="button button-kakao button-lg dec-cta-btn" href="/go/quick-golf?from=${course.slug}" data-one-tap="${oneTap}">💬 이 골프장 12월 티타임·견적 카톡</a></section>`;
@@ -749,6 +750,8 @@ const floorNote = dec(escapeHtml(floorNoteOf(decLive ? priceFloor.next.validMont
 const decLabel = (tail) => (decLive ? `${priceFloor.next.label}${tail}` : dec("", `${priceFloor.next.label}${tail}`));
 const cardPrice = (course) => { const f = floorOf(course); const n = nextOf(course); return f ? `<p class="card-price">${decLabel(" ")}1인 1라운드 <strong>${dec(f.man, n?.man)}만 원~</strong> <small>($${dec(f.usd, n?.usd)}~)</small></p>` : ""; };
 const heroPrice = (course) => { const f = floorOf(course); const n = nextOf(course); return f ? `<p class="hero-price">${decLabel(" ")}1인 1라운드 <strong>${dec(f.man, n?.man)}만 원~</strong> <small>($${dec(f.usd, n?.usd)}~) 견적기 평일 최저 요금 기준 · 날짜·시간대·카트 조건에 따라 달라집니다</small></p>` : ""; };
+// 12-03 전체점검 1주차 3번: 카드의 '○○만 원~' 아래(카드 묶음 끝)에 기준 한 줄. 가격 숫자는 그대로.
+const priceBasis = (list) => (list.some(floorOf) ? `<p class="price-basis">카드 가격 기준: 견적기 평일 최저 요금(${decLive ? priceFloor.next.label : `${priceFloor.validMonth} 요금표`}, 견적기 2026-11판)에 예약대행 수수료를 더해 원화로 바꾼 값입니다. 날짜·시간대·카트 조건에 따라 달라집니다.</p>` : "");
 const cardRating = (course) => { const r = googleRatings.items.find((x) => x.slug === course.slug); return r ? `<span class="card-rating" title="구글 지도 평점·후기 수(${googleRatings.checkedAt} 확인)"><b aria-hidden="true">★</b> ${r.rating.toFixed(1)} ${r.reviews ? `<small>후기 ${r.reviews.toLocaleString("ko-KR")}개</small>` : ""}</span>` : ""; };
 const ratingLine = (course) => { const r = googleRatings.items.find((x) => x.slug === course.slug); if (!r) return ""; const [y, m, d] = googleRatings.checkedAt.split("-"); return `<p class="g-rating"><a href="${escapeHtml(r.mapsUrl || "")}" target="_blank" rel="noopener"><span class="g-rating-star" aria-hidden="true">★</span> 구글 평점 <strong>${r.rating.toFixed(1)}</strong>${r.reviews ? ` · 후기 ${r.reviews.toLocaleString("ko-KR")}개` : ""}</a> <small>(${+y}.${+m}.${+d} 구글 지도 확인)</small></p>`; };
 function courseDetailPage(course) {
@@ -768,7 +771,7 @@ function courseDetailPage(course) {
       <article><p class="eyebrow">선택 포인트</p><h2>${course.shortName}, 이런 일정에 검토하세요</h2><ul class="point-list">${course.points.map((point) => `<li>${point}</li>`).join("")}</ul>${courseKeywordSections(course)}${courseGuideContent(course, guide)}</article>
       <aside class="side-consult"><strong>빠른 상담</strong><p>${course.shortName} 가능 여부와 이동 일정을 확인해드립니다.</p><button class="button button-kakao button-block js-consult" type="button" data-interest="${course.name} 티오프 및 차량 상담">카톡으로 일정 확인</button></aside>
     </section>${courseBookingSteps(course)}${courseDayCheck(course)}
-    <section class="section section-tint"><div class="shell"><div class="section-heading"><div><p class="eyebrow">함께 보기</p><h2>${escapeHtml(areaOf(course).name)} 다른 골프장</h2></div><a class="text-link" href="/golf#area-${course.area}">전체 보기 →</a></div><div class="course-grid">${[...courses.filter((item) => item.slug !== course.slug && item.area === course.area), ...courses.filter((item) => item.area !== course.area)].slice(0, 3).map(courseCard).join("")}</div></div></section>`;
+    <section class="section section-tint"><div class="shell"><div class="section-heading"><div><p class="eyebrow">함께 보기</p><h2>${escapeHtml(areaOf(course).name)} 다른 골프장</h2></div><a class="text-link" href="/golf#area-${course.area}">전체 보기 →</a></div><div class="course-grid">${((related) => `${related.map(courseCard).join("")}</div>${priceBasis(related)}`)([...courses.filter((item) => item.slug !== course.slug && item.area === course.area), ...courses.filter((item) => item.area !== course.area)].slice(0, 3))}</div></section>`;
   const schema = [{
     "@context": "https://schema.org",
     "@type": "GolfCourse",
@@ -825,6 +828,25 @@ const regionBoards = [
   { key: "dalat", sections: true, name: "달랏", lead: "달랏 골프장 예약과 일정 글을 모았습니다.", words: ["달랏"] },
 ];
 
+// 게시판 숫자의 범위: 다른 권역을 더했으면 "(하이퐁·하롱 8곳 포함)", 권역 일부를 다른 게시판으로 뺐으면 "(붕따우 3곳 제외)"·"(호치민권 15곳 중)".
+function boardScope(board) {
+  const mine = courses.filter((course) => boardOf(course) === board.key);
+  const areaKeys = [...new Set(mine.map((course) => course.area))];
+  const parts = [];
+  const mainArea = areaKeys.map((key) => golfAreas.find((area) => area.key === key)).sort((a, b) => mine.filter((c) => c.area === b.key).length - mine.filter((c) => c.area === a.key).length)[0];
+  for (const key of areaKeys) {
+    const area = golfAreas.find((item) => item.key === key);
+    if (area !== mainArea) parts.push(`${area.name} ${mine.filter((course) => course.area === key).length}곳 포함`);
+  }
+  if (mainArea) {
+    const others = courses.filter((course) => course.area === mainArea.key && boardOf(course) !== board.key);
+    const total = courses.filter((course) => course.area === mainArea.key).length;
+    if (others.length && others.length > mine.length) parts.push(`${mainArea.name} ${total}곳 중`);
+    else if (others.length) parts.push(`${[...new Set(others.map((course) => regionBoards.find((item) => item.key === boardOf(course))?.name || "기타"))].join("·")} ${others.length}곳 제외`);
+  }
+  return parts.length ? ` (${parts.join(", ")})` : "";
+}
+
 function regionBoardItems(board) {
   const hit = (text) => board.words.some((word) => text.includes(word));
   // extra: 제목·설명에는 지역 이름이 없지만 본문에서 그 지역 골프장을 다루는 글(붕따우: 호치민 골프여행·렌트카 글).
@@ -846,7 +868,7 @@ function regionKeywordSections(board) {
   if (!list.length) return "";
   const hasFloor = list.some((course) => floorOf(course));
   const rows = list.map((course) => `<tr><th scope="row"><a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a></th><td>${escapeHtml(course.region)}</td><td>${escapeHtml(course.holes)}</td><td>${escapeHtml(airportShort(course))}에서 <strong>${escapeHtml(course.drive)}</strong>${course.driveKm ? ` <small>(${escapeHtml(course.driveKm)})</small>` : ""}</td>${hasFloor ? `<td class="floor-cell">${floorOf(course) ? `<strong>${dec(floorOf(course).man, nextOf(course)?.man)}만 원~</strong>` : "견적 문의"}</td>` : ""}</tr>`).join("");
-  return `<section class="guide-group" id="region-courses"><h2>${board.name} 골프장 <span>${list.length}곳</span></h2>${vungtau}<div class="course-grid">${list.map(courseCard).join("")}</div></section>
+  return `<section class="guide-group" id="region-courses"><h2>${board.name} 골프장 <span>${list.length}곳</span>${boardScope(board)}</h2>${vungtau}<div class="course-grid">${list.map(courseCard).join("")}</div>${priceBasis(list)}</section>
     <section class="guide-group course-guide" id="region-airport"><h2>${board.name} 골프장 이동시간</h2><div class="table-scroll"><table class="airport-table"><caption>평소 교통 기준 이동 시간입니다. 출퇴근 시간·주말·비 오는 날에는 더 걸릴 수 있습니다.</caption><thead><tr><th scope="col">골프장</th><th scope="col">지역</th><th scope="col">규모</th><th scope="col">공항에서 이동</th>${hasFloor ? '<th scope="col">1인 1라운드</th>' : ""}</tr></thead><tbody>${rows}</tbody></table></div><p>도착일 라운드는 입국 심사·짐 찾기 시간을 더해 티오프를 잡으세요. 골프장 왕복 차량은 <a href="/services/vehicle.html">차량 상담</a>, 하루 동선은 <a href="/golf-itinerary">일정 짜기 글 모음</a>에서 볼 수 있습니다.</p></section>
     <section class="guide-group course-guide" id="region-price"><h2>${board.name} 골프 가격 안내</h2>${hasFloor ? (() => { const m = list.map(floorOf).filter(Boolean).map((f) => f.man); const nm = decLive ? m : list.map(nextOf).filter(Boolean).map((f) => f.man); return `<p class="region-floor">${decLabel(" · ")}${board.name} 골프장 1인 1라운드 <strong>${dec(Math.min(...m), Math.min(...nm))}만~${dec(Math.max(...m), Math.max(...nm))}만 원대부터</strong>입니다. ${floorNote}</p>`; })() : ""}<p>${escapeHtml(pricingSummary)}</p><p>${escapeHtml(pricing.split)} 골프장끼리 비교할 때는 같은 날짜·인원·홀 수·티타임으로 견적을 받으세요. 골프장별 확인 항목은 <a href="/golf-price">골프장별 가격 글 모음</a>에 정리했습니다.</p></section>
     <section class="guide-group course-guide" id="region-booking"><h2>${board.name} 골프 예약 방법</h2><ol><li>날짜·인원·홀 수·희망 골프장과 티타임을 카카오톡으로 보냅니다.</li><li>가능한 티타임과 포함 조건, 견적을 확인합니다.</li><li>입금 후 예약이 확정되면 바우처를 받습니다.</li></ol><p>${escapeHtml(pricing.howTo)} ${escapeHtml(pricing.reply)} <a href="/golf-booking">예약 방법 글 모음</a></p></section>`;
@@ -880,8 +902,10 @@ function hcmPlanSection() {
 function regionBoardPage(board) {
   const items = regionBoardItems(board);
   const courseCount = courses.filter((course) => boardOf(course) === board.key).length;
+  // 12-03 전체점검 1주차 7번: 권역(홈·/golf, 예: 호치민권 15)과 게시판(예: 호치민 12) 숫자가 달라 보임 → 제목에 범위를 적는다.
+  const countScope = boardScope(board);
   const others = regionBoards.filter((item) => item.key !== board.key).map((item) => `<a class="button button-quiet" href="/regions/${item.key}.html">${item.name}</a>`).join("");
-  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/regions">지역별 골프</a><span>›</span><span aria-current="page">${board.name}</span></nav><section class="page-hero"><div class="shell"><p class="eyebrow">지역별 골프 게시판</p><h1>${board.sections ? `${board.name} 골프장 ${courseCount}곳 가격·예약·이동시간 안내` : `${board.name} 골프 예약·일정 안내`}</h1><p>${board.lead}</p>${board.key === "hochiminh" ? `<div class="dec-hot-box">${xmasWeekendLine}<button class="button button-kakao js-consult" type="button" data-interest="호치민 12월 주말 티타임 문의">12월 날짜 카톡으로 먼저 묻기</button></div>` : ""}<div class="guide-jump">${board.key === "hochiminh" ? `<a class="button button-quiet" href="#region-plans">일정 예시 2박4일·3박5일·4박6일</a>` : ""}${others}</div></div></section><section class="section shell">${regionKeywordSections(board)}${board.key === "hochiminh" ? hcmDecSections() : ""}<section class="guide-group"><h2>${board.name} 골프 글 <span>${items.length}</span></h2>${items.length ? `<ul class="guide-list">${items.map((item) => `<li><a href="${item.href}"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.text || "")}</span></a></li>`).join("")}</ul>` : `<p>아직 이 지역 글을 준비 중입니다. 원하는 골프장과 날짜를 알려주시면 상담으로 먼저 안내해 드립니다.</p>`}</section></section><section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">${board.name} 골프 상담</p><h2>날짜·인원·희망 골프장을 알려주세요</h2><p>골프장 예약과 숙소·차량까지 일정에 맞춰 한 번에 안내해 드립니다.</p></div><button class="button js-consult" type="button" data-interest="${board.name} 골프 상담">${board.name} 골프 상담하기</button></div></section>`;
+  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/regions">지역별 골프</a><span>›</span><span aria-current="page">${board.name}</span></nav><section class="page-hero"><div class="shell"><p class="eyebrow">지역별 골프 게시판</p><h1>${board.sections ? `${board.name} 골프장 ${courseCount}곳${countScope} 가격·예약·이동시간 안내` : `${board.name} 골프 예약·일정 안내`}</h1><p>${board.lead}</p>${board.key === "hochiminh" ? `<div class="dec-hot-box">${xmasWeekendLine}<button class="button button-kakao js-consult" type="button" data-interest="호치민 12월 주말 티타임 문의">12월 날짜 카톡으로 먼저 묻기</button></div>` : ""}<div class="guide-jump">${board.key === "hochiminh" ? `<a class="button button-quiet" href="#region-plans">일정 예시 2박4일·3박5일·4박6일</a>` : ""}${others}</div></div></section><section class="section shell">${regionKeywordSections(board)}${board.key === "hochiminh" ? hcmDecSections() : ""}<section class="guide-group"><h2>${board.name} 골프 글 <span>${items.length}</span></h2>${items.length ? `<ul class="guide-list">${items.map((item) => `<li><a href="${item.href}"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.text || "")}</span></a></li>`).join("")}</ul>` : `<p>아직 이 지역 글을 준비 중입니다. 원하는 골프장과 날짜를 알려주시면 상담으로 먼저 안내해 드립니다.</p>`}</section></section><section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">${board.name} 골프 상담</p><h2>날짜·인원·희망 골프장을 알려주세요</h2><p>골프장 예약과 숙소·차량까지 일정에 맞춰 한 번에 안내해 드립니다.</p></div><button class="button js-consult" type="button" data-interest="${board.name} 골프 상담">${board.name} 골프 상담하기</button></div></section>`;
   // 11-21 검색 맞춤: 제목은 "<지역> 골프"로 시작(손님 검색어 "호치민 골프"), H1은 "<지역> 골프장 N곳"
   // 11-30 총괄 SEO 1번: 서치콘솔 28일 "호치민 골프장 예약" 검색은 이 쪽이 1위(노출 6, 홈 2) → 호치민은 "골프장 예약"을 맨 앞에, 홈은 "호치민 골프 예약".
   const title = board.key === "hochiminh" ? `호치민 골프장 ${courseCount}곳 — 가격·공항 이동시간 비교 · 12월 티타임` : board.sections ? `${board.name} 골프 — 골프장 ${courseCount}곳 가격·예약·이동시간` : `${board.name} 골프 예약·일정 안내`;
@@ -1487,7 +1511,7 @@ async function build() {
     title: "출처 원칙: 골프장 요금·규정 자료를 확인하는 기준",
     description: "신짜오골프가 골프장·차량·숙소 정보를 어디서 확인하고 어떻게 표시하는지, 정보가 바뀌었을 때 고치는 기준을 안내합니다.",
     pathname: "/source-policy.html",
-    content: "<h2>출처 우선순위</h2><p>골프장과 서비스 운영 주체가 제공하는 공식 안내처럼 원정보에 가까운 출처를 우선합니다. 제3자 자료는 비교와 발견을 돕는 보조 자료로 사용합니다.</p><h2>변동 정보</h2><p>가격, 티오프, 포함 항목, 휴장과 차량 가능 여부는 수시로 달라질 수 있습니다. 확인 시점이 오래됐거나 출처가 서로 다르면 확정 정보로 표시하지 않고 상담 시점에 다시 확인합니다.</p><h2>표시하지 않는 정보</h2><p>근거가 부족한 최저가, 보장되지 않은 예약 가능 여부, 검증되지 않은 평점과 후기는 구조화 데이터나 본문에 넣지 않습니다.</p>",
+    content: "<h2>출처 우선순위</h2><p>골프장과 서비스 운영 주체가 제공하는 공식 안내처럼 원정보에 가까운 출처를 우선합니다. 제3자 자료는 비교와 발견을 돕는 보조 자료로 사용합니다.</p><h2>변동 정보</h2><p>가격, 티오프, 포함 항목, 휴장과 차량 가능 여부는 수시로 달라질 수 있습니다. 확인 시점이 오래됐거나 출처가 서로 다르면 확정 정보로 표시하지 않고 상담 시점에 다시 확인합니다.</p><h2>표시하지 않는 정보</h2><p>근거가 부족한 최저가, 보장되지 않은 예약 가능 여부, 검증되지 않은 평점과 후기는 구조화 데이터나 본문에 넣지 않습니다. 예외로 골프장 카드의 '○○만 원~'은 견적기 평일 최저 요금에 예약대행 수수료를 더해 원화로 바꾼 값이며, 그 기준을 카드 옆에 한 줄로 함께 적습니다.</p>",
   }));
   await write("faq.html", faqPage());
   await write("404.html", notFoundPage());
