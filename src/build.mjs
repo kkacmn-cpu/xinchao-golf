@@ -1667,9 +1667,12 @@ async function build() {
   // 구글·네이버 인증 파일과 IndexNow 키 파일은 옛 주소에서도 그대로 열리게 뺀다. 맨 앞에 둬야 다른 규칙보다 먼저 걸린다.
   const legacyHostRules = [{ type: "host", value: legacyHost }];
   const keepOnLegacyHost = ["google42ff51d2f339800e\\.html", "google9dfe2426ca118753\\.html", "naveracfd10be671c96cdfb93a6b8dadd8e45\\.html", "d5b83e4cf4084a38b2b71a6f9a62c7de\\.txt"];
+  const VIDEO_GO = "/go/:code((?:yt|tt|ig|th|nc|fb|xhs)-[0-9][a-z0-9-]{0,29})";
   const redirects = [
     { source: "/", has: legacyHostRules, destination: `${site.siteUrl}/`, permanent: true },
     { source: `/:path((?!(?:${keepOnLegacyHost.join("|")})$).+)`, has: legacyHostRules, destination: `${site.siteUrl}/:path`, permanent: true },
+    // 12-04: 확장자 없는 영상 코드(/go/fb-1205a)는 .html 주소로 넘긴다 → 고정 파일(12-05 사이트행 등)이 있으면 그 파일, 없으면 공용 쪽(_video). rewrite로 바로 보내면 고정 파일을 건너뛰었음.
+    { source: VIDEO_GO, destination: "/go/:code.html", permanent: true },
     { source: "/golf/compare-regions", destination: "/regions", permanent: true },
     // /zh 루트는 쪽이 없어 404였음(11-28 시험 손님) → 중국어 가격 안내로. 나중에 중국어 첫 쪽을 만들 수 있게 임시(307)
     { source: "/zh", destination: "/zh/price", permanent: false },
@@ -1699,7 +1702,6 @@ async function build() {
       { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
     ] },
   ];
-  const VIDEO_GO = "/go/:code((?:yt|tt|ig|th|nc|fb|xhs)-[0-9][a-z0-9-]{0,29})";
   const vercelConfig = {
     "$schema": "https://openapi.vercel.sh/vercel.json",
     // 빌드 뒤 IndexNow 제출(운영 배포에서만, 실패해도 배포는 성공): scripts/indexnow.mjs
@@ -1711,7 +1713,7 @@ async function build() {
     // /go/<코드> 상담 링크(00_운영본부/상담링크/make_go_pages.py가 public/go/<코드>.html 생성)
     // /zh/price: 위챗으로 보내는 중국어 가격 안내(public/zh/price.html, noindex·사이트맵 제외, 생성기 사업부/신짜오/사이트/도구/make_zh_price.py)
     // /go/<채널>-<월일><번호>(.html): 영상별 코드(SNS 업로드 지침 v1 4절). 숫자로 시작해 기존 채널 코드(yt-golf 등)와 겹치지 않고, 처음 보는 코드도 public/go/_video.html로 받는다(2026-12-04).
-    rewrites: [{ source: VIDEO_GO + "\\.html", destination: "/go/_video.html" }, { source: VIDEO_GO, destination: "/go/_video.html" }, { source: "/go/:code", destination: "/go/:code.html" }, { source: "/zh/price", destination: "/zh/price.html" }],
+    rewrites: [{ source: VIDEO_GO + "\\.html", destination: "/go/_video.html" }, { source: "/go/:code", destination: "/go/:code.html" }, { source: "/zh/price", destination: "/zh/price.html" }],
     headers,
   };
   await writeFile(path.join(root, "vercel.json"), `${JSON.stringify(vercelConfig, null, 2)}\n`);
