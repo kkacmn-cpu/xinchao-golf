@@ -435,8 +435,14 @@ h3 { font-size: 1.3rem; }
   .course-plate-detail{aspect-ratio:1.35;border-radius:18px;padding:24px}
   .course-plate-detail strong{font-size:1.5rem}
   .airport-table{min-width:0;font-size:15px}
-  .airport-table th:nth-child(2),.airport-table td:nth-child(2){display:none}
   .airport-table th,.airport-table td{padding:10px 12px}
+  /* 2026-12-04 휴대폰에서 둘째 칸을 숨기던 규칙을 없애고, 한 줄(행)을 카드처럼 세로로 쌓는다. 칸 이름은 빌드가 넣은 data-label로 보인다. */
+  .airport-table:not(.rent-choose),.airport-table:not(.rent-choose) tbody,.airport-table:not(.rent-choose) tr{display:block;width:100%}
+  .airport-table:not(.rent-choose) caption{display:block}
+  .airport-table:not(.rent-choose) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .airport-table:not(.rent-choose) tr{border-top:1px solid var(--line);padding:8px 0}
+  .airport-table:not(.rent-choose) tbody th,.airport-table:not(.rent-choose) td{display:block;border-top:0;padding:4px 12px}
+  .airport-table:not(.rent-choose) td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font-size:15px;font-weight:600}
 }
 @media (max-width:420px){.airport-table th,.airport-table td{padding:10px 7px}}
 

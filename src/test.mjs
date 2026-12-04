@@ -1,7 +1,7 @@
 import { access, readFile as readRaw, readdir } from "node:fs/promises";
 // 11-26 총괄 결정: 골프장 1인 하한(견적기 값, card-price·hero-price·region-floor·floor-cell)만 금액 표시를 허용한다.
 // 아래 금액 금지 검사는 이 표시를 뺀 HTML로 하고, 하한 값 자체는 맨 아래 검사에서 견적기 자료와 맞춰 본다.
-const FLOOR_MARKUP = /<p class="(?:card-price|hero-price|region-floor)">[\s\S]*?<\/p>|<td class="floor-cell">[\s\S]*?<\/td>|<th scope="col">1인 1라운드<\/th>/g;
+const FLOOR_MARKUP = /<p class="(?:card-price|hero-price|region-floor)">[\s\S]*?<\/p>|<td class="floor-cell"[^>]*>[\s\S]*?<\/td>|<th scope="col">1인 1라운드<\/th>/g;
 const readFile = async (file, enc) => { const s = await readRaw(file, enc); return enc && String(file).endsWith(".html") ? s.replace(FLOOR_MARKUP, " ") : s; };
 import { createHash } from "node:crypto";
 import path from "node:path";
