@@ -1457,10 +1457,21 @@ const imageVersionOf = (assetPath) => {
 const IMAGE_URL = /(?<![\w.:/])\/assets\/(?:images|blog)\/[^"'()\s?,]+\.(?:webp|jpe?g|png|avif|gif)(?![\w?])/g;
 const versionImages = (html) => html.replace(IMAGE_URL, (url) => { const version = imageVersionOf(url); return version ? `${url}?v=${version}` : url; });
 
+// 2026-12-04 휴대폰 표 칸 쌓기: .airport-table(rent-choose 제외)의 각 칸에 머리 칸 이름을 data-label로 붙인다. 글·값은 그대로.
+const labelTables = (html) => html.replace(/<table class="airport-table">[\s\S]*?<\/table>/g, (table) => {
+  const head = table.match(/<thead>[\s\S]*?<\/thead>/);
+  if (!head) return table;
+  const labels = [...head[0].matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").replace(/"/g, "&quot;").trim());
+  return table.replace(/<tbody>[\s\S]*?<\/tbody>/, (body) => body.replace(/<tr>([\s\S]*?)<\/tr>/g, (row, cells) => {
+    let i = 0;
+    return `<tr>${cells.replace(/<(td|th)\b([^>]*)>/g, (tag, name, attrs) => { const label = labels[i++]; return label && !/data-label=/.test(attrs) ? `<${name}${attrs} data-label="${label}">` : tag; })}</tr>`;
+  }));
+});
+
 async function write(relativePath, html) {
   const target = path.join(dist, relativePath);
   await mkdir(path.dirname(target), { recursive: true });
-  await writeFile(target, relativePath.endsWith(".html") ? versionImages(html) : html);
+  await writeFile(target, relativePath.endsWith(".html") ? versionImages(labelTables(html)) : html);
 }
 
 // llms.txt (llmstxt.org 형식): 사이트맵 주소 목록과 dist에 쓴 각 페이지의 <title>·설명으로 만든다.
