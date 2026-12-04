@@ -206,7 +206,12 @@ if (vercel.outputDirectory !== "dist") failures.push("Vercel 결과 폴더 오�
   else if (iCode >= 0 && (iHtml > iCode || iBare > iCode)) failures.push("영상별 /go/ 코드 rewrites가 /go/:code보다 뒤에 있음");
   if (!await exists(path.join(dist, "go/_video.html"))) failures.push("영상별 /go/ 공용 쪽 없음: go/_video.html");
   const videoRe = /^(?:yt|tt|ig|th|nc|fb|xhs)-[0-9][a-z0-9-]{0,29}$/i;
-  for (const name of await readdir(path.join(root, "public/go"))) if (videoRe.test(name.replace(/\.html$/, ""))) failures.push(`영상 코드 모양의 고정 /go/ 파일(규칙과 겹침): ${name}`);
+  // 영상 코드 모양의 고정 파일은 도착지를 일부러 바꾼 사이트행 쪽(s-yt-golf 꼴, 12-05 실험 fb-1205a 등)만 허용한다.
+  for (const name of await readdir(path.join(root, "public/go"))) {
+    if (!videoRe.test(name.replace(/\.html$/, ""))) continue;
+    const fixed = await readFile(path.join(root, "public/go", name), "utf8");
+    if (!fixed.includes("location.replace(safe)") || !fixed.includes('data-company-site-tracker="xinchao-golf"')) failures.push(`영상 코드 모양의 고정 /go/ 파일이 사이트행 쪽이 아님: ${name}`);
+  }
 }
 for (const [slug, item] of Object.entries(retiredGuides)) {
   const rule = vercel.redirects?.find((r) => r.source === `/guide/${slug}.html`);
