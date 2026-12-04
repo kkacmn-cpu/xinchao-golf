@@ -458,7 +458,7 @@ function homePage() {
             <p id="home-prep-summary"></p>
             <p id="home-prep-copy-status" role="status"></p>
             <div id="home-prep-candidates" hidden><strong>선택한 지역 골프장</strong><p>아래는 상세 정보가 있는 골프장입니다. 선택한 날짜의 예약 가능 여부나 추천 순위가 아닙니다.</p>${regions.map((region) => { const list = courses.filter((course) => areaOf(course).homeRegion === region.name); return list.length ? `<ul data-region="${region.name}" hidden>${list.map((course) => `<li><a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a> <small>✈ ${escapeHtml(course.drive)}</small></li>`).join("")}</ul>` : ""; }).join("")}</div>
-            <p id="home-prep-other-region" hidden>선택한 지역의 골프장 후보는 이 사이트에서 확인되지 않았습니다. <a href="/regions">지역 상담 범위</a>를 보고 상담 시 후보 확인을 요청하세요.</p>
+            <p id="home-prep-other-region" hidden>선택한 지역은 아직 안내하는 골프장이 없습니다. <a href="/regions">지역 상담 범위</a>를 보고 상담 시 후보 확인을 요청하세요.</p>
             <a class="button button-outline" id="home-prep-continue" href="${site.kakaoUrl}" target="_blank" rel="noopener noreferrer">카카오톡 상담 바로하기 →</a>
           </div>
         </div>

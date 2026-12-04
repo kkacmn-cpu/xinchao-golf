@@ -24,7 +24,7 @@ draft: false
 
 ## 발표된 개장 범위와 실제 예약 범위는 다릅니다
 
-[Vinpearl의 남코스 개장 발표](https://vinpearl.com/en/vinpearl-golf-leman-officially-launches-the-9-holes-of-the-south-course)는 남코스의 첫 9홀 개장을 알립니다. 같은 발표는 남은 9홀이 당시 개발 막바지이며 2026년 후반 개장을 예상한다고 썼습니다. 이는 발표 당시 계획이지, 지금 특정 날짜의 추가 홀 운영을 증명하는 실시간 현황은 아닙니다.
+[Vinpearl의 남코스 개장 발표](https://vinpearl.com/en/vinpearl-golf-leman-officially-launches-the-9-holes-of-the-south-course)는 남코스의 첫 9홀 개장을 알립니다. 같은 발표는 남은 9홀이 당시 개발 막바지이며 2026년 후반 개장을 예상한다고 썼습니다. 이는 발표 당시 계획이라, 특정 날짜의 추가 홀 운영은 예약할 때 확인해 드립니다.
 
 [골프장 공식 소개](https://vinpearl.com/en/vinpearl-golf-leman)는 전체 규모를 36홀로 소개하면서 1단계 북코스 18홀을 별도로 설명합니다. 전체 설계 규모, 단계별 개장 사실, 고객에게 실제 배정되는 라운드는 서로 다른 정보입니다. 특히 18홀 또는 27홀을 희망한다면 북·남코스 중 어느 홀을 조합하는지 예약 회신에 적혀 있어야 합니다.
 
