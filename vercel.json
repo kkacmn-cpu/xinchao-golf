@@ -33,6 +33,11 @@
       "permanent": true
     },
     {
+      "source": "/regions/:key(hochiminh|vungtau|hanoi|danang|nhatrang|phuquoc|dalat)",
+      "destination": "/regions/:key.html",
+      "permanent": true
+    },
+    {
       "source": "/golf/compare-regions",
       "destination": "/regions",
       "permanent": true

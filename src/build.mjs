@@ -1678,6 +1678,8 @@ async function build() {
     { source: `/:path((?!(?:${keepOnLegacyHost.join("|")})$).+)`, has: legacyHostRules, destination: `${site.siteUrl}/:path`, permanent: true },
     // 12-04: 확장자 없는 영상 코드(/go/fb-1205a)는 .html 주소로 넘긴다 → 고정 파일(12-05 사이트행 등)이 있으면 그 파일, 없으면 공용 쪽(_video). rewrite로 바로 보내면 고정 파일을 건너뛰었음.
     { source: VIDEO_GO, destination: "/go/:code.html", permanent: true },
+    // 12-04 총괄: .html 없는 /regions/hochiminh 이 404 → 지역 게시판 주소는 .html로 넘긴다(쇼츠 설명란·블로그에 손으로 적힌 주소 대비).
+    { source: `/regions/:key(${regionBoards.map((board) => board.key).join("|")})`, destination: "/regions/:key.html", permanent: true },
     { source: "/golf/compare-regions", destination: "/regions", permanent: true },
     // /zh 루트는 쪽이 없어 404였음(11-28 시험 손님) → 중국어 가격 안내로. 나중에 중국어 첫 쪽을 만들 수 있게 임시(307)
     { source: "/zh", destination: "/zh/price", permanent: false },
