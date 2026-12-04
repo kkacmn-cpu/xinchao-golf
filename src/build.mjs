@@ -804,7 +804,7 @@ function courseDetailPage(course) {
   }];
   return layout({
     // 이름에 괄호가 있으면(예: "쩌우득 골프장 (소나데지)") 괄호 안에서 다시 괄호가 겹치지 않게 "쩌우득 골프장·소나데지"로 쓴다.
-    title: keywordTitles[course.slug] || (keyword ? `${keyword} 가격·예약·위치 안내 (${keyword === flatName(course.name) ? course.englishName : flatName(course.name)})` : `${flatName(course.name)} 예약·위치·공항 이동시간 안내`), // 11-30 SEO 5번: "예약"을 앞에(차량 쪽과 의도 나눔)
+    title: keywordTitles[course.slug] || (keyword ? `${keyword} 가격·예약·위치 안내 (${keyword === flatName(course.name) ? course.englishName : flatName(course.name)})` : floorOf(course) ? `${flatName(course.name)} 가격·예약·위치·공항 이동시간 안내` : `${flatName(course.name)} 예약·위치·공항 이동시간 안내`), // 11-30 SEO 5번: "예약"을 앞에(차량 쪽과 의도 나눔). 12-04 SEO 5번 나머지: 쪽에 1인 하한 가격이 실제로 보이는 곳은 '가격'을 제목에(검색어 표 없는 6곳)
     description: keywordDescriptions[course.slug] || (keyword
       ? `${keyword}(${keyword === flatName(course.name) ? course.englishName : `${flatName(course.name)}, ${course.englishName}`}) 위치·규모(${course.holes})와 ${airportShort(course)}에서 약 ${course.drive} 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.`
       : `${course.name}(${course.englishName}) 위치·규모와 ${airportShort(course)}에서 차량 약 ${course.drive} 이동 정보, 한국어 골프 일정 상담 안내.`),
