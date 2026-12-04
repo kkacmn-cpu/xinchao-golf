@@ -435,8 +435,8 @@ h3 { font-size: 1.3rem; }
   .course-plate-detail{aspect-ratio:1.35;border-radius:18px;padding:24px}
   .course-plate-detail strong{font-size:1.5rem}
   .airport-table{min-width:0;font-size:15px}
-  .airport-table th:nth-child(2),.airport-table td:nth-child(2){display:none}
-  .airport-table th,.airport-table td{padding:10px 12px}
+  /* 2026-12-04 휴대폰에서도 모든 칸을 보인다(둘째 칸 숨김 없앰). 칸이 많으면 .table-scroll 안에서 가로로 민다. */
+  .airport-table th,.airport-table td{padding:10px 12px;min-width:5.5em}
 }
 @media (max-width:420px){.airport-table th,.airport-table td{padding:10px 7px}}
 
