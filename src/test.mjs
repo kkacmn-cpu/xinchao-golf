@@ -195,6 +195,19 @@ for (const icon of ["xinchao-golf-logo-192.webp", "xinchao-golf-logo-512.webp"])
 const vercel = JSON.parse(await readFile(path.join(root, "vercel.json"), "utf8"));
 if (vercel.buildCommand !== "npm run build && (node scripts/indexnow.mjs --build || true)") failures.push("Vercel 빌드 명령 오류(빌드 + IndexNow 운영 제출)");
 if (vercel.outputDirectory !== "dist") failures.push("Vercel 결과 폴더 오류");
+// 영상별 /go/ 코드(2026-12-04, SNS 업로드 지침 v1 4절): /go/<채널>-<월일><번호>(.html)는 처음 보는 코드도 /go/_video.html로 받는다.
+// 숫자로 시작하는 코드만 받으므로 기존 채널 코드 파일(yt-golf 등)과 겹치지 않아야 하고, 이 규칙이 /go/:code보다 앞에 있어야 한다.
+{
+  const rw = vercel.rewrites ?? [];
+  const at = (source) => rw.findIndex((r) => r.source === source);
+  const videoGo = "/go/:code((?:yt|tt|ig|th|nc|fb|xhs)-[0-9][a-z0-9-]{0,29})";
+  const iHtml = at(videoGo + "\\.html"), iBare = at(videoGo), iCode = at("/go/:code");
+  if (iHtml < 0 || iBare < 0 || rw[iHtml].destination !== "/go/_video.html" || rw[iBare].destination !== "/go/_video.html") failures.push("영상별 /go/ 코드 rewrites 누락");
+  else if (iCode >= 0 && (iHtml > iCode || iBare > iCode)) failures.push("영상별 /go/ 코드 rewrites가 /go/:code보다 뒤에 있음");
+  if (!await exists(path.join(dist, "go/_video.html"))) failures.push("영상별 /go/ 공용 쪽 없음: go/_video.html");
+  const videoRe = /^(?:yt|tt|ig|th|nc|fb|xhs)-[0-9][a-z0-9-]{0,29}$/i;
+  for (const name of await readdir(path.join(root, "public/go"))) if (videoRe.test(name.replace(/\.html$/, ""))) failures.push(`영상 코드 모양의 고정 /go/ 파일(규칙과 겹침): ${name}`);
+}
 for (const [slug, item] of Object.entries(retiredGuides)) {
   const rule = vercel.redirects?.find((r) => r.source === `/guide/${slug}.html`);
   if (!rule || rule.destination !== item.to) failures.push(`거둔 안내글 308 없음/다름: ${slug}`);
