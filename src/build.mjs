@@ -84,8 +84,9 @@ const legacyBlogPosts = [
   },
   {
     file: "ho-chi-minh-lexington-apartment-guide.html",
-    title: "호치민 2군 렉싱턴 레지던스(Lexington Residence) 1룸·2룸 아파트",
-    description: "호치민 2군 렉싱턴 레지던스(Lexington Residence) 아파트의 1룸·2룸 객실 구성과 편의시설, 예약 전 꼭 확인할 임시 거주자 등록, 골프장 이동을 함께 생각한 숙소 선택 기준을 정리했습니다. 골프·차량과 함께 카카오톡으로 상담하세요.",
+    // 12-04 서치콘솔 28일: 노출 8·클릭 0·15위, 검색어 '렉싱턴 아파트' 16.5위 → 손님 검색어를 제목·설명 앞에.
+    title: "호치민 렉싱턴 아파트(렉싱턴 레지던스·Lexington Residence) 2군 1룸·2룸",
+    description: "호치민 렉싱턴 아파트(2군 렉싱턴 레지던스, Lexington Residence)의 1룸·2룸 객실 구성과 편의시설, 예약 전 꼭 확인할 임시 거주자 등록, 골프장 이동을 함께 생각한 숙소 선택 기준을 정리했습니다. 골프·차량과 함께 카카오톡으로 상담하세요.",
     category: "아파트",
     date: "2025-12-18",
     cover: "19_12_2/p1 (1).webp",
@@ -581,9 +582,12 @@ const keywordTitles = {
   "legend-hill-country-club": "하노이 레전드힐 골프장 예약 — 노이바이 공항 25~40분, 니클라우스 18홀", // 11-30 SEO 9번: 75자 → 줄임
   // 12-04 1위 대비: 서치콘솔 12-01·12-02 'sam tuyen lam golf' 16위 노출·클릭 0, 네이버 '삼투엔람 골프장' 상위 제목은 한글+영문 이름(SAM Tuyen Lam)·18홀 → 영문 이름을 제목에 넣고 공항 시간·18홀을 다른 상세와 같은 꼴로.
   "sam-tuyen-lam-golf": "삼투엔람 골프장(SAM Tuyen Lam) 예약·가격 — 리엔크엉 공항 30~40분 18홀",
+  // 12-04 서치콘솔 28일: 롱탄 쪽 노출 7·클릭 0·48위, 검색어 '롱 탄 골프 클럽' 68위 / 네이버 '롱탄 골프장' 1쪽에 우리 0 → 손님 표기 둘 다 제목 앞에.
+  "long-thanh-golf-club": "롱탄 골프장 예약·그린피 — 롱 탄 골프 클럽(Long Thanh Golf Club) 36홀, 공항 45~70분",
 };
 // 같은 이유로 설명도 따로 정하는 곳(검색 결과에 굵게 뜨는 표기·손님이 얻는 것 먼저).
 const keywordDescriptions = {
+  "long-thanh-golf-club": "롱탄 골프장(롱 탄 골프 클럽, Long Thanh Golf Club) 36홀의 그린피 구성(그린피+예약대행 수수료)과 예약 방법, 떤선녓 국제공항에서 차량 약 45~70분 이동을 한국어로 안내합니다.",
   // 12-03 총괄 SEO 4번: 표기를 서치콘솔 노출이 있는 '호짬'(호짬 골프장 노출, 호트람 0)과 사이트 다수 '블러프스'로 통일 → 옛 표기는 설명에 한 번만 병기
   "the-bluffs-grand-ho-tram": "붕따우 더 블러프스 골프장(더 블러프스 그랜드 호짬·호트람, The Bluffs Grand Ho Tram) 위치·규모(18홀)와 떤선녓 국제공항에서 약 2시간~2시간 30분 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.",
   "tan-son-nhat-golf-course": "탄손넛 골프장(탄손녓 골프코스, Tan Son Nhat Golf Course) 위치·규모(36홀)와 떤선녓 국제공항에서 약 10~20분 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.",
@@ -826,7 +830,7 @@ function courseDetailPage(course) {
 }
 
 const regionBoards = [
-  { key: "hochiminh", sections: true, name: "호치민", lead: "호치민 시내와 동나이·빈즈엉·롱안·붕따우·호짬 골프장 예약, 일정, 이동 글을 모았습니다.", words: ["호치민", "롱탄", "송베", "동나이", "빈즈엉", "붕따우", "호짬", "탄손넛", "투득", "트윈도브", "롱안", "떠이닌", "에메랄드", "정산", "하모니", "블러프스", "레만", "웨스트레이크", "로얄롱안", "판티엣", "무이네", "쩌우득"] },
+  { key: "hochiminh", sections: true, name: "호치민", lead: "호치민 골프장 추천 — 공항 옆 탄손넛, 시내 동쪽 투득, 빈즈엉 트윈도브스·송베, 동나이 롱탄까지 그린피와 공항 이동시간을 비교하고 예약·일정·이동 글을 모았습니다.", words: ["호치민", "롱탄", "송베", "동나이", "빈즈엉", "붕따우", "호짬", "탄손넛", "투득", "트윈도브", "롱안", "떠이닌", "에메랄드", "정산", "하모니", "블러프스", "레만", "웨스트레이크", "로얄롱안", "판티엣", "무이네", "쩌우득"] },
   // 붕따우(2026-11-20 키워드 지도 "붕따우 골프" 칸): 호치민 게시판의 붕따우·호짬·쩌우득 글은 호치민에도 그대로 남는다(글은 두 게시판에 함께 보임).
   { key: "vungtau", sections: true, name: "붕따우", lead: "붕따우 해안·호짬과 호치민에서 붕따우 가는 길의 쩌우득 골프장 예약, 일정, 이동 글을 모았습니다.", words: ["붕따우", "호짬", "호짬", "블러프스", "쩌우득", "소나데지"], extra: ["hochiminh-golf-travel-guide.html", "hochiminh-golf-rental-car-guide.html"] },
   { key: "hanoi", sections: true, name: "하노이", lead: "하노이와 근교·닌빈·박닌, 하이퐁·하롱 골프장 예약, 단체 조편성, 공항·숙소 차량 연결 글을 모았습니다.", words: ["하노이", "하이퐁", "하롱", "도선", "찌린", "속선", "호아빈", "몬타나", "다이라이", "땀다오", "킹스아일랜드", "탄라인", "롱비엔", "스카이레이크", "반찌", "땀다오", "탐다오", "하롱", "닌빈", "짱안", "레전드 밸리", "스톤 밸리", "앰버 힐스", "스톤 하이랜드", "반랑", "실크패스", "동찌에우", "콘힐", "루크남", "로얄 닌빈", "옌탕", "삼선", "탄호아"] },
@@ -913,10 +917,11 @@ function regionBoardPage(board) {
   // 12-03 전체점검 1주차 7번: 권역(홈·/golf, 예: 호치민권 15)과 게시판(예: 호치민 12) 숫자가 달라 보임 → 제목에 범위를 적는다.
   const countScope = boardScope(board);
   const others = regionBoards.filter((item) => item.key !== board.key).map((item) => `<a class="button button-quiet" href="/regions/${item.key}.html">${item.name}</a>`).join("");
-  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/regions">지역별 골프</a><span>›</span><span aria-current="page">${board.name}</span></nav><section class="page-hero"><div class="shell"><p class="eyebrow">지역별 골프 게시판</p><h1>${board.sections ? `${board.name} 골프장 ${courseCount}곳${countScope} 가격·예약·이동시간 안내` : `${board.name} 골프 예약·일정 안내`}</h1><p>${board.lead}</p>${board.key === "hochiminh" ? `<div class="dec-hot-box">${xmasWeekendLine}<button class="button button-kakao js-consult" type="button" data-interest="호치민 12월 주말 티타임 문의">12월 날짜 카톡으로 먼저 묻기</button></div>` : ""}<div class="guide-jump">${board.key === "hochiminh" ? `<a class="button button-quiet" href="#region-plans">일정 예시 2박4일·3박5일·4박6일</a>` : ""}${others}</div></div></section><section class="section shell">${regionKeywordSections(board)}${board.key === "hochiminh" ? hcmDecSections() : ""}<section class="guide-group"><h2>${board.name} 골프 글 <span>${items.length}</span></h2>${items.length ? `<ul class="guide-list">${items.map((item) => `<li><a href="${item.href}"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.text || "")}</span></a></li>`).join("")}</ul>` : `<p>아직 이 지역 글을 준비 중입니다. 원하는 골프장과 날짜를 알려주시면 상담으로 먼저 안내해 드립니다.</p>`}</section></section><section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">${board.name} 골프 상담</p><h2>날짜·인원·희망 골프장을 알려주세요</h2><p>골프장 예약과 숙소·차량까지 일정에 맞춰 한 번에 안내해 드립니다.</p></div><button class="button js-consult" type="button" data-interest="${board.name} 골프 상담">${board.name} 골프 상담하기</button></div></section>`;
+  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/regions">지역별 골프</a><span>›</span><span aria-current="page">${board.name}</span></nav><section class="page-hero"><div class="shell"><p class="eyebrow">지역별 골프 게시판</p><h1>${board.sections ? `${board.name} 골프장 ${board.key === "hochiminh" ? "추천 " : ""}${courseCount}곳${countScope} ${board.key === "hochiminh" ? "그린피" : "가격"}·예약·이동시간 안내` : `${board.name} 골프 예약·일정 안내`}</h1><p>${board.lead}</p>${board.key === "hochiminh" ? `<div class="dec-hot-box">${xmasWeekendLine}<button class="button button-kakao js-consult" type="button" data-interest="호치민 12월 주말 티타임 문의">12월 날짜 카톡으로 먼저 묻기</button></div>` : ""}<div class="guide-jump">${board.key === "hochiminh" ? `<a class="button button-quiet" href="#region-plans">일정 예시 2박4일·3박5일·4박6일</a>` : ""}${others}</div></div></section><section class="section shell">${regionKeywordSections(board)}${board.key === "hochiminh" ? hcmDecSections() : ""}<section class="guide-group"><h2>${board.name} 골프 글 <span>${items.length}</span></h2>${items.length ? `<ul class="guide-list">${items.map((item) => `<li><a href="${item.href}"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.text || "")}</span></a></li>`).join("")}</ul>` : `<p>아직 이 지역 글을 준비 중입니다. 원하는 골프장과 날짜를 알려주시면 상담으로 먼저 안내해 드립니다.</p>`}</section></section><section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">${board.name} 골프 상담</p><h2>날짜·인원·희망 골프장을 알려주세요</h2><p>골프장 예약과 숙소·차량까지 일정에 맞춰 한 번에 안내해 드립니다.</p></div><button class="button js-consult" type="button" data-interest="${board.name} 골프 상담">${board.name} 골프 상담하기</button></div></section>`;
   // 11-21 검색 맞춤: 제목은 "<지역> 골프"로 시작(손님 검색어 "호치민 골프"), H1은 "<지역> 골프장 N곳"
   // 11-30 총괄 SEO 1번: 서치콘솔 28일 "호치민 골프장 예약" 검색은 이 쪽이 1위(노출 6, 홈 2) → 호치민은 "골프장 예약"을 맨 앞에, 홈은 "호치민 골프 예약".
-  const title = board.key === "hochiminh" ? `호치민 골프장 ${courseCount}곳 — 가격·공항 이동시간 비교 · 12월 티타임` : board.sections ? `${board.name} 골프 — 골프장 ${courseCount}곳 가격·예약·이동시간` : `${board.name} 골프 예약·일정 안내`;
+  // 12-04 검색노출 조사: "호치민 골프장 추천"·"호치민 골프장" 1위(wingolf "추천 7선 (2026): 이동시간·그린피")에 맞춰 추천·그린피를 제목 앞쪽에.
+  const title = board.key === "hochiminh" ? `호치민 골프장 추천·예약 ${courseCount}곳 (2026) — 그린피·공항 이동시간 비교` : board.sections ? `${board.name} 골프 — 골프장 ${courseCount}곳 가격·예약·이동시간` : `${board.name} 골프 예약·일정 안내`;
   const description = board.sections
     ? `${board.name} 골프장 ${courseCount}곳의 공항 이동시간과 요금 구성·예약 방법${board.key === "hochiminh" ? ", 12월 성수기 티타임·단체·결제 질문 10가지" : ""}, ${board.name} 골프 글을 모았습니다. 날짜·인원·희망 골프장을 알려주시면 숙소·차량까지 한국어로 상담합니다.`
     : `${board.lead} 날짜·인원·희망 골프장을 알려주시면 골프장 예약과 숙소·차량까지 한국어로 상담합니다.`;
