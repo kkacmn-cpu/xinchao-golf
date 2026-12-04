@@ -28,6 +28,11 @@
       "permanent": true
     },
     {
+      "source": "/go/:code((?:yt|tt|ig|th|nc|fb|xhs)-[0-9][a-z0-9-]{0,29})",
+      "destination": "/go/:code.html",
+      "permanent": true
+    },
+    {
       "source": "/golf/compare-regions",
       "destination": "/regions",
       "permanent": true
@@ -1166,10 +1171,6 @@
   "rewrites": [
     {
       "source": "/go/:code((?:yt|tt|ig|th|nc|fb|xhs)-[0-9][a-z0-9-]{0,29})\\.html",
-      "destination": "/go/_video.html"
-    },
-    {
-      "source": "/go/:code((?:yt|tt|ig|th|nc|fb|xhs)-[0-9][a-z0-9-]{0,29})",
       "destination": "/go/_video.html"
     },
     {

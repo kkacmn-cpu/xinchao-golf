@@ -27,7 +27,7 @@ const expectedContentPages = 31 + courses.length + markdownPosts.length + 1 + gu
 const expectedSitemapUrls = 30 + courses.length + markdownPosts.length + 1 + guideCount + rentPageCount;
 // 붕따우 지역 게시판(/regions/vungtau.html)이 생겨 페이지·사이트맵이 1개씩 늘었다(2026-11-20).
 // 숙소 상세 19쪽(아파트 4·빌라 15)은 호치민풀빌라로 넘겨 페이지·사이트맵에서 빠지고, 상세 주소 19개 이동 규칙이 늘었다(2026-11-20).
-const expectedRedirects = 67 + markdownPosts.length + legacyGolfPaths.length + Object.keys(retiredGuides).length; // 67 = 기존 45 + 옛 주소→새 주소 2 + 숙소 상세 19 + /zh→/zh/price 1(2026-11-28), 닫힌 골프 사이트 옛 상세 주소 74, 거둔 같은 틀 안내글 42(2026-11-27)
+const expectedRedirects = 68 + markdownPosts.length + legacyGolfPaths.length + Object.keys(retiredGuides).length; // 68 = 기존 45 + 옛 주소→새 주소 2 + 숙소 상세 19 + /zh→/zh/price 1(2026-11-28) + 확장자 없는 영상 /go/ 코드→.html 1(2026-12-04), 닫힌 골프 사이트 옛 상세 주소 74, 거둔 같은 틀 안내글 42(2026-11-27)
 
 async function collect(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -201,9 +201,12 @@ if (vercel.outputDirectory !== "dist") failures.push("Vercel 결과 폴더 오�
   const rw = vercel.rewrites ?? [];
   const at = (source) => rw.findIndex((r) => r.source === source);
   const videoGo = "/go/:code((?:yt|tt|ig|th|nc|fb|xhs)-[0-9][a-z0-9-]{0,29})";
-  const iHtml = at(videoGo + "\\.html"), iBare = at(videoGo), iCode = at("/go/:code");
-  if (iHtml < 0 || iBare < 0 || rw[iHtml].destination !== "/go/_video.html" || rw[iBare].destination !== "/go/_video.html") failures.push("영상별 /go/ 코드 rewrites 누락");
-  else if (iCode >= 0 && (iHtml > iCode || iBare > iCode)) failures.push("영상별 /go/ 코드 rewrites가 /go/:code보다 뒤에 있음");
+  const iHtml = at(videoGo + "\\.html"), iCode = at("/go/:code");
+  if (iHtml < 0 || rw[iHtml].destination !== "/go/_video.html") failures.push("영상별 /go/ 코드 rewrites 누락");
+  else if (iCode >= 0 && iHtml > iCode) failures.push("영상별 /go/ 코드 rewrites가 /go/:code보다 뒤에 있음");
+  // 확장자 없는 영상 코드는 rewrite가 아니라 .html로 넘기는 redirect여야 고정 파일(fb-1205a.html 등)이 먼저 쓰인다.
+  if (rw.some((r) => r.source === videoGo)) failures.push("확장자 없는 영상 코드가 rewrite로 공용 쪽에 바로 감(고정 파일 건너뜀)");
+  if (!vercel.redirects?.some((r) => r.source === videoGo && r.destination === "/go/:code.html")) failures.push("확장자 없는 영상 코드 → .html redirect 누락");
   if (!await exists(path.join(dist, "go/_video.html"))) failures.push("영상별 /go/ 공용 쪽 없음: go/_video.html");
   const videoRe = /^(?:yt|tt|ig|th|nc|fb|xhs)-[0-9][a-z0-9-]{0,29}$/i;
   // 영상 코드 모양의 고정 파일은 도착지를 일부러 바꾼 사이트행 쪽(s-yt-golf 꼴, 12-05 실험 fb-1205a 등)만 허용한다.
