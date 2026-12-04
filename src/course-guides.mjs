@@ -44,7 +44,7 @@ export const courseGuides = {
     checkedAt: "2026-09-26",
     sources: [["Vinpearl Golf Léman 공식 소개", "https://vinpearl.com/en/vinpearl-golf-leman"], ["빈펄 남코스 9홀 개장 공지 (2026-03-09)", "https://vinpearl.com/en/vinpearl-golf-leman-officially-launches-the-9-holes-of-the-south-course"]],
     faqs: [
-      ["레만 골프장의 36홀 소개가 예약 당일 36홀 운영을 뜻하나요?", "아닙니다. 공식 소개의 36홀 전체 규모와 단계별 개장은 구분해야 합니다. 북코스 18홀 소개 외에 2026년 3월 8일 남코스 9홀 개장 공지가 있습니다. 이 자료만으로 예약일에 모든 코스가 열려 있다고 확정하지 않습니다."],
+      ["레만 골프장의 36홀 소개가 예약 당일 36홀 운영을 뜻하나요?", "아닙니다. 공식 소개의 36홀 전체 규모와 단계별 개장은 구분해야 합니다. 북코스 18홀 소개 외에 2026년 3월 8일 남코스 9홀 개장 공지가 있습니다. 예약일에 모든 코스가 열려 있는지는 날짜별로 확인해 드립니다."],
       ["레만 북코스와 남코스를 어떻게 요청하나요?", "Vinpearl Golf Léman이라는 상호, 희망 날짜와 이용 홀 수, 북·남코스 선호를 함께 전달하세요. 꾸찌 방면의 정확한 집결지와 배정 코스·티타임을 확인한 뒤 차량을 맞추는 순서가 좋습니다."]
     ],
     related: ["hochiminh-golf-36-hole-guide.html", "hochiminh-golf-rental-car-guide.html", "vinpearl-leman-south-nine-waste-bunker-course-check.html"]
