@@ -27,7 +27,7 @@ const expectedContentPages = 31 + courses.length + markdownPosts.length + 1 + gu
 const expectedSitemapUrls = 30 + courses.length + markdownPosts.length + 1 + guideCount + rentPageCount;
 // 붕따우 지역 게시판(/regions/vungtau.html)이 생겨 페이지·사이트맵이 1개씩 늘었다(2026-11-20).
 // 숙소 상세 19쪽(아파트 4·빌라 15)은 호치민풀빌라로 넘겨 페이지·사이트맵에서 빠지고, 상세 주소 19개 이동 규칙이 늘었다(2026-11-20).
-const expectedRedirects = 68 + markdownPosts.length + legacyGolfPaths.length + Object.keys(retiredGuides).length; // 68 = 기존 45 + 옛 주소→새 주소 2 + 숙소 상세 19 + /zh→/zh/price 1(2026-11-28) + 확장자 없는 영상 /go/ 코드→.html 1(2026-12-04), 닫힌 골프 사이트 옛 상세 주소 74, 거둔 같은 틀 안내글 42(2026-11-27)
+const expectedRedirects = 69 + markdownPosts.length + legacyGolfPaths.length + Object.keys(retiredGuides).length; // 69 = /regions/<키>→.html 1(12-04) + 68 = 기존 45 + 옛 주소→새 주소 2 + 숙소 상세 19 + /zh→/zh/price 1(2026-11-28) + 확장자 없는 영상 /go/ 코드→.html 1(2026-12-04), 닫힌 골프 사이트 옛 상세 주소 74, 거둔 같은 틀 안내글 42(2026-11-27)
 
 async function collect(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
