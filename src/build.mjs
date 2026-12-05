@@ -1330,7 +1330,7 @@ ${courseRows.length ? `<section class="guide-group"><h2>${escapeHtml(hub.courseT
     breadcrumbSchema([["홈", "/"], ["예약 가이드", "/guide"], [hub.label, hub.path]]),
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: hub.faq.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) },
   ];
-  return layout({ title: hub.title, description: hub.description, pathname: hub.path, active: "guide", content, schema, keywords: hub.keywords });
+  return layout({ title: hub.seoTitle || hub.title, description: hub.description, pathname: hub.path, active: "guide", content, schema, keywords: hub.keywords });
 }
 
 function blogPage() {
