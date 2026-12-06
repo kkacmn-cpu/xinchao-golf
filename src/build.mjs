@@ -335,7 +335,7 @@ function layout({ title, description, pathname, active, content, image, schema =
   return directInquiryLinks(`<!doctype html>
 <html lang="ko">
   <head>${head({ title, description, pathname, image, schema: pageSchema, robots, pageType, publishedTime, modifiedTime, keywords, preloadImage })}</head>
-  <body class="${pathname === "/" ? "home-page hero-on" : ""}${pathname === "/golf" ? " golf-index-page" : ""}">${header(active, pathname)}<main id="main">${hubCrumbs[pathname] && !content.includes('class="breadcrumb') ? hubCrumbNav(hubCrumbs[pathname]) : ""}${content}${courseOfPath(pathname) ? trustLine() : ""}</main>${footer(pathname)}</body>
+  <body class="${pathname === "/" ? "home-page hero-on" : pathname === "/regions/danang.html" ? "hero-on" : ""}${pathname === "/golf" ? " golf-index-page" : ""}">${header(active, pathname)}<main id="main">${hubCrumbs[pathname] && !content.includes('class="breadcrumb') ? hubCrumbNav(hubCrumbs[pathname]) : ""}${content}${courseOfPath(pathname) ? trustLine() : ""}</main>${footer(pathname)}</body>
 </html>`);
 }
 

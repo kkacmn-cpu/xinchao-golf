@@ -1431,7 +1431,7 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .dn-card>div{padding:16px 18px 18px}
 .dn-card h3,.dn-car-item h3{margin:4px 0 6px;font-size:1.1rem;font-weight:800}
 .dn-card p,.dn-car-item p{margin:0 0 6px;font-size:15px;line-height:1.6}
-.dn-tag{color:var(--gold);font-weight:600;letter-spacing:.08em}
+.dn-tag{color:#7a5a1f;font-weight:600;letter-spacing:.08em}
 .dn-who{color:var(--muted)}
 .dn-car-item h3,.dn-car-item p{padding:0 18px}
 .dn-car-item h3{margin-top:14px}.dn-car-item p{padding-bottom:16px}
