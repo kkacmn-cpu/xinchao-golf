@@ -1450,7 +1450,7 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 }
 .dn-hero{min-height:calc(100svh - 74px)}
 @media (max-width:760px){
-  .dn-hero{min-height:calc(100svh - 64px)}
+  .dn-hero{min-height:min(calc(100svh - 64px),700px)}
   .dn-hero .hero-x-inner{padding:96px 0 92px}
   .dn-hero h1{font-size:2.1rem}
   .dn-hero .hero-x-actions{gap:10px}

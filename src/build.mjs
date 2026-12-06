@@ -939,7 +939,7 @@ function danangPage(board) {
     { img: "vehicle-limousine.webp", title: "리무진 밴", text: "가족·접대 일정. 호이안·바나힐 하루 이동." },
   ];
   const content = `<section class="hero-x dn-hero" aria-labelledby="dn-title">
-      <picture class="hero-photo"><source media="(max-width: 760px)" srcset="/assets/images/danang/hero-hoiana-m.webp" width="864" height="1080"><source media="(min-width: 761px)" srcset="/assets/images/danang/hero-hoiana-1280.webp 1280w, /assets/images/danang/hero-hoiana-1920.webp 1920w" sizes="100vw" width="1920" height="1080"><img src="/assets/images/danang/hero-hoiana-1920.webp" width="1920" height="1080" fetchpriority="high" alt="다낭 남쪽 호이아나 쇼어스 골프클럽 바닷가 코스"></picture>
+      <picture class="hero-photo"><source media="(max-width: 760px)" srcset="/assets/images/danang/hero-hoiana-m.webp" width="864" height="1080"><source media="(min-width: 761px)" srcset="/assets/images/danang/hero-hoiana-1920.webp" width="1920" height="1080"><img src="/assets/images/danang/hero-hoiana-1920.webp" width="1920" height="1080" fetchpriority="high" alt="다낭 남쪽 호이아나 쇼어스 골프클럽 바닷가 코스"></picture>
       <div class="shell hero-x-inner">
         <p class="hero-x-kicker">다낭·호이안 골프 · 한국어 상담</p>
         <h1 id="dn-title">다낭 골프,<br>숙소·차량까지 한 번에</h1>
