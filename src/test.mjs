@@ -170,7 +170,8 @@ for (const required of ["id=\"home-prep-form\"", "name=\"region\"", "name=\"date
   if (!home.includes(required)) failures.push(`홈 상담 준비표 누락: ${required}`);
 }
 if (!home.includes("예약 가능 여부·티오프·가격은 확정 정보가 아닙니다")) failures.push("홈 상담 준비표의 미확정 조건 안내 누락");
-if (!home.includes(`id="home-prep-continue" href="${site.kakaoUrl}"`)) failures.push("홈 상담 준비표의 골프 상담 직접 연결 누락");
+if (!home.includes(`id="home-prep-continue" href="#home-cta"`) || !home.includes('id="home-cta"')) failures.push("홈 상담 준비표의 끝 카톡 문의 연결 누락");
+{ const contact = (home.match(/href="(?:https:\/\/pf\.kakao\.com[^"]*|\/go\/[^"]*)"/g) || []).length; if (contact > 3) failures.push(`홈 카톡 연락 링크 ${contact}개(3개 이하여야 함)`); }
 for (const relative of ["css/site.css", "js/site.js"]) {
   const version = createHash("sha256").update(await readFile(path.join(root, "public/assets", relative))).digest("hex").slice(0, 12);
   if (!home.includes(`/assets/${relative}?v=${version}`)) failures.push(`브라우저 캐시 우회용 콘텐츠 버전 누락: ${relative}`);
@@ -488,7 +489,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
     for (const url of [villaList, apartmentList]) if (!block.includes(`href="${url}" target="_blank" rel="noopener"`)) failures.push(`${relative}: 묶음 견적 숙소 목록 새 탭 연결 누락 (${url})`);
     if (!block.includes("4룸~27룸")) failures.push(`${relative}: 묶음 견적 룸 수 범위 누락`);
     if (!block.includes(`차량 약 ${course.drive}`)) failures.push(`${relative}: 묶음 견적 공항 이동시간(${course.drive}) 누락`);
-    if (count(block, new RegExp(`href="${comboPath}"`, "g")) !== 1 || !block.includes("골프·숙소·차량 한 번에 견적")) failures.push(`${relative}: 묶음 견적 버튼(${comboPath}) 1개 필요`);
+    if (count(block, new RegExp(`href="${comboPath}"`, "g")) !== 0) failures.push(`${relative}: 묶음 블록 카톡 단추는 12-06부터 없음(예약 순서 끝 1개만)`);
     const hit = plain(block).match(PRICE);
     if (hit) failures.push(`${relative}: 묶음 견적 블록에 금액 표기(${hit[0]})`);
     if (/\d+\s*(?:분|시간|일)\s*(?:안|내|이내)/.test(plain(block).replace(/차량 약[^.]*\./, ""))) failures.push(`${relative}: 묶음 견적 블록에 답변 시간 숫자 약속`);
@@ -525,7 +526,9 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
       const html = await readFile(path.join(dist, `golf/${course.slug}.html`), "utf8");
       const card = html.match(/<section class="quick-quote[\s\S]*?<\/section>/)?.[0] || "";
       if (!card.includes(`data-slug="${course.slug}"`) || !/data-drive-max="[1-9]\d*"/.test(card)) failures.push(`golf/${course.slug}.html: 빠른 견적 카드 누락·자료 없음`);
-      if (!html.includes('class="button button-kakao button-lg" href="https://pf.kakao.com/_xdBALn/chat"')) failures.push(`golf/${course.slug}.html: 기존 카톡 단추가 사라짐`);
+      // 12-06 대표님 '카톡 3개': 상세 연락 링크는 머리말·예약 순서 끝·하단 바 3개까지
+      const contact = (html.match(/href="(?:https:\/\/pf\.kakao\.com[^"]*|\/go\/[^"]*)"/g) || []).length;
+      if (contact < 1 || contact > 3) failures.push(`golf/${course.slug}.html: 카톡 연락 링크 ${contact}개(1~3개여야 함)`);
     }
     const qg = await readFile(path.join(dist, "go/quick-golf.html"), "utf8");
     if (!qg.includes('<meta name="robots" content="noindex,nofollow">') || !qg.includes('data-company-site-tracker="xinchao-golf"') || !qg.includes("pf.kakao.com/_xdBALn/chat")) failures.push("/go/quick-golf noindex·tracker·골프 카톡 누락");

@@ -31,6 +31,6 @@ export function pricingGuideHtml({ variant = "full", kakaoUrl }) {
     const compact = [["그린피", `<p>${pricing.greenFee.replace("그린피는 ", "")}</p>`], ["예약대행 수수료", `<p>${pricing.fee}</p>`], ...items.slice(1)];
     return `<details class="pay-guide-compact"><summary><strong>요금</strong> 그린피 + 예약대행 수수료 <span>결제·변경/취소 보기</span></summary><dl class="pay-guide">${compact.map(([title, body]) => `<div><dt>${title}</dt><dd>${body}</dd></div>`).join("")}</dl></details>`;
   }
-  items.push(["견적 받는 법", `<p>${pricing.howTo}</p><p>${pricing.reply}</p><a class="button button-kakao" href="${kakaoUrl}" target="_blank" rel="noopener noreferrer">카카오톡으로 견적 문의</a>`]);
+  items.push(["견적 받는 법", `<p>${pricing.howTo}</p><p>${pricing.reply}</p>${kakaoUrl ? `<a class="button button-kakao" href="${kakaoUrl}" target="_blank" rel="noopener noreferrer">카카오톡으로 견적 문의</a>` : ""}`]);
   return `<dl class="pay-guide">${items.map(([title, body]) => `<div><dt>${title}</dt><dd>${body}</dd></div>`).join("")}</dl>`;
 }

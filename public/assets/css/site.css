@@ -1415,3 +1415,5 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .hero-on .floating-consult,.hero-on .mobile-cta-bar{visibility:hidden;opacity:0;pointer-events:none}
 @media (min-width:761px){.hero-on .site-nav .button-small{visibility:hidden;opacity:0;pointer-events:none}}
 .floating-consult,.mobile-cta-bar,.site-nav .button-small{transition:opacity .2s,visibility .2s}
+/* 12-06 카톡 3개: 안쪽 링크로 간 제목이 고정 머리말 밑에 가리지 않게 */
+[id]{scroll-margin-top:90px}
