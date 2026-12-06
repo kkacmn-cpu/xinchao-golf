@@ -198,7 +198,7 @@ function head({ title, description, pathname, image = "hero-golf-longthanh.webp"
     ${schema.map(jsonLd).join("\n")}`;
 }
 
-function header(active = "") {
+function header(active = "", pathname = "") {
   const items = [
     ["golf", "/golf", "베트남 골프장"],
     ["regions", "/regions", "지역별 골프"],
@@ -219,8 +219,7 @@ function header(active = "") {
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu">메뉴</button>
         <nav id="site-menu" class="site-nav" aria-label="주요 메뉴">
           ${items.map(([key, href, label]) => `<a href="${href}"${active === key ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
-          ${bookingCheckLink()}
-          <button class="button button-small js-consult" type="button" data-interest="빠른 상담">상담하기</button>
+          ${pathname === "/" ? "" : `<button class="button button-small js-consult" type="button" data-interest="빠른 상담">상담하기</button>`}
         </nav>
       </div>
     </header>`;
@@ -238,11 +237,10 @@ function footer(pathname = "") {
     <footer class="site-footer">
       <div class="shell footer-grid">
         <div><strong>${site.name}</strong><p>베트남 골프장·차량·숙소 한국어 상담</p><p>상담 채널: 카카오톡 「신짜오베트남 골프예약」</p><p class="footer-company">운영: 베트남 현지 법인 NURIGO CO., LTD · 사업자번호(MST) 0319810922 · 2026-11-26 호치민시 등록</p><p class="footer-sister">골프 숙소(자매 사이트): <a href="https://hochiminhpoolvilla.com/" target="_blank" rel="noopener">호치민 풀빌라</a> · <a href="https://hochiminhpoolvilla.com/collection/hochiminh-golf-group-pool-villa.html" target="_blank" rel="noopener">골프 단체 풀빌라</a> · <a href="https://hochiminhpoolvilla.com/collection/hochiminh-golf-near-pool-villa.html" target="_blank" rel="noopener">골프장 가까운 풀빌라</a> · <a href="https://hochiminhpoolvilla.com/collection/hochiminh-group-10-pool-villa.html" target="_blank" rel="noopener">10명 단체 풀빌라</a></p></div>
-        <div><p>홈페이지에서는 상품을 판매하거나 결제받지 않습니다.</p><p><a href="/faq.html">자주 묻는 질문</a> · ${bookingCheckLink("footer-booking-check")} · <a href="/about.html">브랜드 소개</a> · <a href="/editorial-policy.html">편집 원칙</a> · <a href="/source-policy.html">출처 원칙</a></p><button class="text-button js-consult" type="button" data-interest="홈페이지 상담">카카오톡 상담하기 →</button></div>
+        <div><p>홈페이지에서는 상품을 판매하거나 결제받지 않습니다.</p><p><a href="/faq.html">자주 묻는 질문</a> · <a href="/about.html">브랜드 소개</a> · <a href="/editorial-policy.html">편집 원칙</a> · <a href="/source-policy.html">출처 원칙</a></p></div>
       </div>
       <div class="shell copyright">© ${new Date().getFullYear()} ${site.englishName}. All rights reserved.</div>
     </footer>
-    <button class="floating-consult js-consult" type="button" data-interest="빠른 상담" aria-label="카카오톡 빠른 상담">상담</button>
     <div class="mobile-cta-bar"><a class="mobile-cta-golf" href="/golf">골프장 ${courses.length}곳</a>${courseOfPath(pathname) ? `<a class="mobile-cta-kakao" href="/go/quick-golf?from=${courseOfPath(pathname).slug}" data-one-tap="${escapeHtml(`[신짜오골프] ${courseOfPath(pathname).name} 견적 문의\n날짜·인원·티오프 희망 시간은 이어서 알려 드릴게요.`)}">12월 티타임·견적 카톡</a>` : `<button class="mobile-cta-kakao js-consult" type="button" data-interest="모바일 하단 상담">카카오톡 예약 문의</button>`}</div>
     <script src="/assets/js/site.js?v=${scriptVersion}" defer></script>
     <script src="/assets/js/req-card.js?v=${reqCardVersion}" defer></script>
@@ -337,7 +335,7 @@ function layout({ title, description, pathname, active, content, image, schema =
   return directInquiryLinks(`<!doctype html>
 <html lang="ko">
   <head>${head({ title, description, pathname, image, schema: pageSchema, robots, pageType, publishedTime, modifiedTime, keywords, preloadImage })}</head>
-  <body class="${pathname === "/" ? "home-page hero-on" : ""}${pathname === "/golf" ? " golf-index-page" : ""}">${header(active)}<main id="main">${hubCrumbs[pathname] && !content.includes('class="breadcrumb') ? hubCrumbNav(hubCrumbs[pathname]) : ""}${content}${courseOfPath(pathname) ? trustLine() : ""}</main>${footer(pathname)}</body>
+  <body class="${pathname === "/" ? "home-page hero-on" : ""}${pathname === "/golf" ? " golf-index-page" : ""}">${header(active, pathname)}<main id="main">${hubCrumbs[pathname] && !content.includes('class="breadcrumb') ? hubCrumbNav(hubCrumbs[pathname]) : ""}${content}${courseOfPath(pathname) ? trustLine() : ""}</main>${footer(pathname)}</body>
 </html>`);
 }
 
@@ -366,7 +364,7 @@ function courseCard(course, { price = true } = {}) {
         <p>${escapeHtml(course.summary)}</p>
         <div class="card-actions">
           <a class="text-link" href="/golf/${course.slug}.html">자세히 보기</a>
-          <button class="button button-kakao button-small js-consult" type="button" data-interest="${escapeHtml(course.name)} 상담">카톡 문의</button>
+          <a class="button button-outline button-small" href="/golf/${course.slug}.html">자세히 보기</a>
         </div>
       </div>
     </article>`;
@@ -461,7 +459,7 @@ function homePage() {
             <p id="home-prep-copy-status" role="status"></p>
             <div id="home-prep-candidates" hidden><strong>선택한 지역 골프장</strong><p>아래는 상세 정보가 있는 골프장입니다. 선택한 날짜의 예약 가능 여부나 추천 순위가 아닙니다.</p>${regions.map((region) => { const list = courses.filter((course) => areaOf(course).homeRegion === region.name); return list.length ? `<ul data-region="${region.name}" hidden>${list.map((course) => `<li><a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a> <small>✈ ${escapeHtml(course.drive)}</small></li>`).join("")}</ul>` : ""; }).join("")}</div>
             <p id="home-prep-other-region" hidden>선택한 지역은 아직 안내하는 골프장이 없습니다. <a href="/regions">지역 상담 범위</a>를 보고 상담 시 후보 확인을 요청하세요.</p>
-            <a class="button button-outline" id="home-prep-continue" href="${site.kakaoUrl}" target="_blank" rel="noopener noreferrer">카카오톡 상담 바로하기 →</a>
+            <a class="button button-outline" id="home-prep-continue" href="#home-cta">요약 복사 후 아래 카톡 문의로 ↓</a>
           </div>
         </div>
       </div>
@@ -478,7 +476,7 @@ function homePage() {
     </section>
     <section class="section shell">
       <div class="section-heading"><div><p class="eyebrow">함께 준비하기</p><h2>숙소와 차량도 따로 찾지 마세요</h2></div><a class="text-link" href="/services">서비스 전체 보기 →</a></div>
-      <div class="service-grid">${services.map((service) => `<article class="service-card"><img src="/assets/images/${service.image}" width="1200" height="700" loading="lazy" decoding="async" alt="${service.name} 상담"><div><h3>${service.name}</h3><p>${service.text}</p>${service.slug === "villa" || service.slug === "apartment" ? `<a class="text-link" href="${service.slug === "villa" ? poolvilla.villaList : poolvilla.apartmentList}" target="_blank" rel="noopener">${poolvilla.name}에서 ${service.name} 목록 보기 →</a><br>` : ""}<button class="text-button js-consult" type="button" data-interest="${service.name} 상담">${service.name} 상담하기 →</button></div></article>`).join("")}</div>
+      <div class="service-grid">${services.map((service) => `<article class="service-card"><img src="/assets/images/${service.image}" width="1200" height="700" loading="lazy" decoding="async" alt="${service.name} 상담"><div><h3>${service.name}</h3><p>${service.text}</p>${service.slug === "villa" || service.slug === "apartment" ? `<a class="text-link" href="${service.slug === "villa" ? poolvilla.villaList : poolvilla.apartmentList}" target="_blank" rel="noopener">${poolvilla.name}에서 ${service.name} 목록 보기 →</a><br>` : ""}</div></article>`).join("")}</div>
     </section>
     <section class="section process-section"><div class="shell"><div class="section-heading"><div><p class="eyebrow">진행 과정</p><h2>상담부터 바우처까지</h2></div></div><ol class="process-list"><li><span>01</span><strong>일정 상담</strong><p>날짜·인원·희망 지역을 확인합니다.</p></li><li><span>02</span><strong>가능 여부 확인</strong><p>골프장과 차량·숙소 일정을 확인합니다.</p></li><li><span>03</span><strong>예약 진행</strong><p>안내된 조건을 확인한 뒤 예약을 진행합니다.</p></li><li><span>04</span><strong>바우처 안내</strong><p>부킹 완료 후 필요한 내용을 전달합니다.</p></li></ol></div></section>
     ${homeBam()}
@@ -486,9 +484,9 @@ function homePage() {
       <figure class="ops-shot"><img src="/assets/images/ops/zalo-pickup.webp" alt="손님 전용 단톡방 실제 운영 화면(이름·사진·지도는 가림)" width="440" height="905" loading="lazy"><figcaption>실제 운영 화면(개인정보 가림)</figcaption></figure>
       <div class="ops-copy"><p class="eyebrow">실제 운영 화면</p><h2 id="ops-title">우리가 일하는 방식</h2>
         <ol class="ops-list"><li><strong>손님 한 팀마다 기사·숙소와 전용 단톡방</strong><span>담당 기사와 숙소 담당이 같은 방에서 손님 일정을 함께 챙깁니다.</span></li><li><strong>"왔어요?" 한마디에 기사가 실시간 위치 공유</strong><span>공항·숙소·골프장 어디서든 기사가 지금 어디쯤인지 바로 알려 드립니다.</span></li><li><strong>출발부터 귀국까지 한 방에서</strong><span>공항 픽업부터 숙소·골프장 이동, 귀국 샌딩까지 한 단톡방에서 안내합니다.</span></li></ol>
-        <a class="button button-kakao ops-btn-g" href="/go/golf-combo">골프·숙소·차량 카톡 상담</a></div></div></section><section class="section shell pay-guide-section" id="pricing" aria-labelledby="pricing-title"><div class="section-heading"><div><p class="eyebrow">요금과 결제</p><h2 id="pricing-title">요금 구성·결제·변경/취소, 견적 받는 법</h2></div><a class="text-link" href="/golf-price">가격 확인 가이드 →</a></div>${pricingGuideHtml({ kakaoUrl: site.kakaoUrl })}</section>
+        <a class="button button-outline ops-btn-g" href="#plan">골프 일정 짜 보기 ↓</a></div></div></section><section class="section shell pay-guide-section" id="pricing" aria-labelledby="pricing-title"><div class="section-heading"><div><p class="eyebrow">요금과 결제</p><h2 id="pricing-title">요금 구성·결제·변경/취소, 견적 받는 법</h2></div><a class="text-link" href="/golf-price">가격 확인 가이드 →</a></div>${pricingGuideHtml({})}</section>
     <section class="section shell home-faq" id="faq" aria-labelledby="faq-title"><div class="section-heading"><div><p class="eyebrow">자주 묻는 질문</p><h2 id="faq-title">예약 전에 많이 묻는 질문</h2></div><a class="text-link" href="/faq.html">자주 묻는 질문 전체 보기 →</a></div><dl class="home-faq-list">${faqs.map(([question, answer]) => `<div><dt>${escapeHtml(question)}</dt><dd>${escapeHtml(answer)}</dd></div>`).join("")}</dl></section>
-    <section class="cta-section cta-photo" style="--hero-img:url('/assets/images/courses/golf-hoiana-shores-golf-club.webp')"><div class="shell cta-inner"><div><p class="eyebrow">날짜와 인원만 알려주세요</p><h2>베트남 어디든,<br>골프 일정부터 카톡으로 상담하세요</h2><p>골프장·티타임·공항 차량·숙소까지 한국어로 한 번에 맞춰 드립니다. 홈페이지에서는 결제하지 않습니다.</p></div><button class="button button-kakao button-lg js-consult" type="button" data-interest="베트남 골프 빠른 상담">카카오톡 예약 문의</button></div></section>`;
+    <section class="cta-section cta-photo" id="home-cta" style="--hero-img:url('/assets/images/courses/golf-hoiana-shores-golf-club.webp')"><div class="shell cta-inner"><div><p class="eyebrow">날짜와 인원만 알려주세요</p><h2>베트남 어디든,<br>골프 일정부터 카톡으로 상담하세요</h2><p>골프장·티타임·공항 차량·숙소까지 한국어로 한 번에 맞춰 드립니다. 홈페이지에서는 결제하지 않습니다.</p></div><button class="button button-kakao button-lg js-consult" type="button" data-interest="베트남 골프 빠른 상담">카카오톡 예약 문의</button></div></section>`;
   return layout({
     title: "호치민 골프 예약 — 베트남 골프장 66곳 티타임·공항 픽업·숙소 | 신짜오골프",
     description: "호치민 골프 예약을 카톡 한 번에. 롱탄·트윈도브·탄손넛 등 베트남 골프장 66곳 티타임과 공항 픽업, 골프장 왕복 차량, 풀빌라·아파트를 한국어로 묶어 견적 드립니다. 12월 연말 티타임은 먼저 찹니다.",
@@ -661,7 +659,7 @@ function quickQuoteCard(course) {
 function courseStayCombo(course) {
   if (!golfComboAreas.includes(course.area)) return "";
   const airport = course.airport || areaOf(course).airport;
-  return `<section class="section shell stay-combo" id="stay-combo" aria-labelledby="stay-combo-title"><div class="stay-combo-box"><p class="eyebrow">골프 + 숙소 + 차량</p><h2 id="stay-combo-title">${escapeHtml(course.shortName)} 일정, 숙소·차량까지 한 번에 견적</h2><p>골프·숙소·차량(공항·골프장 이동)을 함께 견적 드립니다. 차량은 기본으로 넣어 드리고 필요 없으면 빼 드립니다. 날짜와 인원을 보내 주시면 한 장의 견적으로 묶어 안내합니다.</p><dl class="stay-combo-list"><div><dt>숙소</dt><dd>자매 사이트 ${poolvilla.name}에서 ${poolvilla.villaRooms} 풀빌라를 룸 수로 골라 볼 수 있습니다.<span class="stay-combo-links"><a href="${poolvilla.villaList}" target="_blank" rel="noopener">룸 수별 풀빌라 목록 →</a><a href="https://hochiminhpoolvilla.com/collection/hochiminh-golf-near-pool-villa.html" target="_blank" rel="noopener">골프장 가까운 호치민 풀빌라 →</a><a href="${poolvilla.apartmentList}" target="_blank" rel="noopener">아파트 목록 →</a></span></dd></div><div><dt>이동</dt><dd>${escapeHtml(airport)}에서 ${escapeHtml(course.name)}까지 차량 약 ${escapeHtml(course.drive)}${course.driveKm ? ` (${escapeHtml(course.driveKm)})` : ""}, 평소 교통 기준입니다. 공항 픽업·샌딩과 숙소·골프장 왕복 차량을 인원과 골프백 수에 맞춰 함께 예약할 수 있습니다.<span class="stay-combo-links"><a href="${golfRentPath(course)}">이 골프장까지 차량 →</a><a href="/rent">상황별 차량 보기 →</a></span></dd></div><div><dt>견적</dt><dd>카카오톡에 날짜·인원·희망 룸 수를 보내 주세요. ${pricing.reply}</dd></div></dl><a class="button button-kakao button-lg" href="${golfComboPath}" data-combo="golf-stay">골프·숙소·차량 한 번에 견적</a></div></section>`;
+  return `<section class="section shell stay-combo" id="stay-combo" aria-labelledby="stay-combo-title"><div class="stay-combo-box"><p class="eyebrow">골프 + 숙소 + 차량</p><h2 id="stay-combo-title">${escapeHtml(course.shortName)} 일정, 숙소·차량까지 한 번에 견적</h2><p>골프·숙소·차량(공항·골프장 이동)을 함께 견적 드립니다. 차량은 기본으로 넣어 드리고 필요 없으면 빼 드립니다. 날짜와 인원을 보내 주시면 한 장의 견적으로 묶어 안내합니다.</p><dl class="stay-combo-list"><div><dt>숙소</dt><dd>자매 사이트 ${poolvilla.name}에서 ${poolvilla.villaRooms} 풀빌라를 룸 수로 골라 볼 수 있습니다.<span class="stay-combo-links"><a href="${poolvilla.villaList}" target="_blank" rel="noopener">룸 수별 풀빌라 목록 →</a><a href="https://hochiminhpoolvilla.com/collection/hochiminh-golf-near-pool-villa.html" target="_blank" rel="noopener">골프장 가까운 호치민 풀빌라 →</a><a href="${poolvilla.apartmentList}" target="_blank" rel="noopener">아파트 목록 →</a></span></dd></div><div><dt>이동</dt><dd>${escapeHtml(airport)}에서 ${escapeHtml(course.name)}까지 차량 약 ${escapeHtml(course.drive)}${course.driveKm ? ` (${escapeHtml(course.driveKm)})` : ""}, 평소 교통 기준입니다. 공항 픽업·샌딩과 숙소·골프장 왕복 차량을 인원과 골프백 수에 맞춰 함께 예약할 수 있습니다.<span class="stay-combo-links"><a href="${golfRentPath(course)}">이 골프장까지 차량 →</a><a href="/rent">상황별 차량 보기 →</a></span></dd></div><div><dt>견적</dt><dd>카카오톡에 날짜·인원·희망 룸 수를 보내 주세요. ${pricing.reply}</dd></div></dl></div></section>`;
 }
 
 // 골프 후 저녁 일정(2026-11-20 차별화: 낮엔 골프, 저녁엔 숙소, 이동은 렌트, 밤엔 베트남밤).
@@ -698,7 +696,7 @@ function courseDayCheck(course) {
 const xmasWeekendLine = `<p class="dec-hot" data-hide-after="2026-12-28T00:00:00+07:00">12/26·27 주말 오전 티타임은 빨리 찰 수 있어요 — 날짜 정해지면 먼저 카톡</p>`;
 function decemberCta(course) {
   const oneTap = escapeHtml(`[신짜오골프] ${course.name} 12월 티타임·견적 문의\n날짜·인원·티오프 희망 시간은 이어서 알려 드릴게요.`);
-  return `<section class="shell dec-cta" aria-label="12월 티타임 문의">${boardOf(course) === "hochiminh" ? xmasWeekendLine : ""}<p class="dec-cta-line">12월은 건기 성수기라 연말 티타임이 먼저 찹니다. 원하는 날짜가 있으면 빨리 알려 주세요.</p><a class="button button-kakao button-lg dec-cta-btn" href="/go/quick-golf?from=${course.slug}" data-one-tap="${oneTap}">💬 이 골프장 12월 티타임·견적 카톡</a></section>`;
+  return `<section class="shell dec-cta" aria-label="12월 티타임 문의">${boardOf(course) === "hochiminh" ? xmasWeekendLine : ""}<p class="dec-cta-line">12월은 건기 성수기라 연말 티타임이 먼저 찹니다. 원하는 날짜가 있으면 빨리 알려 주세요.</p><a class="text-link dec-cta-link" href="#booking-steps-title">예약 순서와 견적 문의 보기 ↓</a></section>`;
 }
 
 function courseEvening(course) {
@@ -714,7 +712,7 @@ const homeBam = () => `<section class="section shell home-bam" aria-labelledby="
 function homeGolftel() {
   const list = golfAreas.flatMap((area) => courses.filter((course) => course.area === area.key && infoOf(course)?.facilities?.includes("숙박(골프텔·리조트)")));
   if (!list.length) return "";
-  return `<section class="section shell home-golftel" id="golftel" aria-labelledby="home-golftel-title"><div class="section-heading"><div><p class="eyebrow">골프텔·리조트</p><h2 id="home-golftel-title">골프장 안에서 자고 바로 치는 코스 ${list.length}곳</h2></div><a class="text-link" href="/go/golf-combo">숙박+라운드 카톡 견적 →</a></div><p class="home-golftel-lead">코스 안이나 바로 옆에 골프텔·리조트가 있는 골프장입니다. 이동 없이 이틀 연속 라운드하거나 아침 첫 티타임을 잡기 좋습니다. 객실 종류와 가능한 날짜는 날짜·인원으로 확인해 드립니다.</p><ul class="golftel-list">${list.map((course) => `<li><a href="/golf/${course.slug}.html"><span class="golftel-thumb">${courseVisual(course, "course-plate-card")}</span><span class="golftel-text"><strong>${escapeHtml(course.shortName)}</strong><small>${escapeHtml(areaOf(course).name)} · ✈ 공항 ${escapeHtml(course.drive)}</small></span></a></li>`).join("")}</ul></section>`;
+  return `<section class="section shell home-golftel" id="golftel" aria-labelledby="home-golftel-title"><div class="section-heading"><div><p class="eyebrow">골프텔·리조트</p><h2 id="home-golftel-title">골프장 안에서 자고 바로 치는 코스 ${list.length}곳</h2></div><a class="text-link" href="/golf">전체 골프장 보기 →</a></div><p class="home-golftel-lead">코스 안이나 바로 옆에 골프텔·리조트가 있는 골프장입니다. 이동 없이 이틀 연속 라운드하거나 아침 첫 티타임을 잡기 좋습니다. 객실 종류와 가능한 날짜는 날짜·인원으로 확인해 드립니다.</p><ul class="golftel-list">${list.map((course) => `<li><a href="/golf/${course.slug}.html"><span class="golftel-thumb">${courseVisual(course, "course-plate-card")}</span><span class="golftel-text"><strong>${escapeHtml(course.shortName)}</strong><small>${escapeHtml(areaOf(course).name)} · ✈ 공항 ${escapeHtml(course.drive)}</small></span></a></li>`).join("")}</ul></section>`;
 }
 
 // 골프 일정 바로 짜기(2026-11-27 총괄 42차: 1위와 동점에서 이기는 '우리만 있는 기능'). 지역·라운드 수·인원·첫 날짜를 누르면
@@ -733,7 +731,7 @@ function homePlan() {
       <div class="plan-row"><label class="plan-label" for="plan-date">첫 라운드 날짜 <small>(몰라도 됩니다)</small></label><input type="date" id="plan-date" class="plan-date"></div>
     </div>
     <div class="plan-result" aria-live="polite"><p class="plan-cap" id="plan-cap" hidden></p><ol class="plan-list" id="plan-list"></ol><p class="plan-note">이동시간은 가장 가까운 공항에서 차로 걸리는 평소 기준입니다. 예약 가능 여부·티타임·요금은 카톡에서 날짜로 확인해 드립니다. 주말 티타임은 일찍 차니 날짜가 정해지면 먼저 보내 주세요.</p>
-      <div class="plan-actions"><button type="button" class="button button-quiet" id="plan-next">🔁 다른 조합 보기</button><a class="button button-kakao button-lg" id="plan-go" href="/go/quick-golf?from=plan" data-one-tap="">이 일정 그대로 카톡 견적</a></div></div></div>
+      <div class="plan-actions"><button type="button" class="button button-quiet" id="plan-next">🔁 다른 조합 보기</button><a class="button button-outline button-lg" id="plan-go" href="#home-cta" data-one-tap="">이 일정 복사하고 카톡 문의로 ↓</a></div></div></div>
     <script type="application/json" id="plan-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script></section>`;
 }
 
@@ -774,16 +772,16 @@ function courseDetailPage(course) {
   const content = `
     <section class="course-hero${course.image ? "" : " is-plate"}${heroLowWidth(course) ? " is-lowres" : ""}" data-area="${course.area}">
       ${course.image ? `<div class="course-hero-media"${heroLowWidth(course) ? ` style="--hero-w:${heroLowWidth(course)}px;--hero-h:${imageHeight(courseHeroImage(course))}px;--hero-img:url('/assets/images/${courseHeroImage(course)}')"` : ""}><img src="/assets/images/${courseHeroImage(course)}" width="1200" height="800"${focusStyle(courseHeroImage(course))} fetchpriority="high" alt="${photoAlt(course)}">${aiBadge(course)}</div>` : `<div class="course-hero-card">${courseVisual(course, "course-plate-detail", "eager")}</div>`}
-      <div class="shell course-hero-copy"><p class="eyebrow">${course.region} 골프장 · ${escapeHtml(course.holes.split(" ")[0])}</p><h1>${course.name}</h1><p class="english-name large">${course.englishName}</p><p class="detail-lead">${course.summary}</p>${heroPrice(course)}${ratingLine(course)}<dl class="course-keyfacts"><div><dt>✈ ${escapeHtml(airportShort(course))}에서</dt><dd>차량 약 ${escapeHtml(course.drive)}</dd></div><div><dt>위치</dt><dd>${escapeHtml(course.access)}</dd></div>${golfComboAreas.includes(course.area) ? `<div><dt>숙소</dt><dd><a href="#stay-combo">호치민 풀빌라·아파트 함께 상담 ↓</a></dd></div>` : ""}</dl><div class="hero-x-actions"><button class="button button-kakao button-lg js-consult" type="button" data-interest="${course.name} 상담">카카오톡 한국어 상담</button><a class="button button-glass button-lg" href="/golf#airport-times">다른 골프장과 공항시간 비교</a></div></div>
+      <div class="shell course-hero-copy"><p class="eyebrow">${course.region} 골프장 · ${escapeHtml(course.holes.split(" ")[0])}</p><h1>${course.name}</h1><p class="english-name large">${course.englishName}</p><p class="detail-lead">${course.summary}</p>${heroPrice(course)}${ratingLine(course)}<dl class="course-keyfacts"><div><dt>✈ ${escapeHtml(airportShort(course))}에서</dt><dd>차량 약 ${escapeHtml(course.drive)}</dd></div><div><dt>위치</dt><dd>${escapeHtml(course.access)}</dd></div>${golfComboAreas.includes(course.area) ? `<div><dt>숙소</dt><dd><a href="#stay-combo">호치민 풀빌라·아파트 함께 상담 ↓</a></dd></div>` : ""}</dl><div class="hero-x-actions"><a class="button button-glass button-lg" href="#booking-steps-title">예약 순서·견적 문의 ↓</a><a class="button button-glass button-lg" href="/golf#airport-times">다른 골프장과 공항시간 비교</a></div></div>
     </section>${decemberCta(course)}${quickQuoteCard(course)}
     <nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/golf">베트남 골프장</a><span>›</span><a href="/golf#area-${course.area}">${escapeHtml(areaOf(course).name)}</a><span>›</span><span aria-current="page">${course.shortName}</span></nav>
     <section class="detail-hero shell${courseGalleryImages(course).length ? "" : " no-media"}">
       ${courseGalleryImages(course).length ? `<div class="detail-media"><div class="detail-gallery" aria-label="${escapeHtml(course.name)} 사진">${courseGalleryImages(course).map((file, index) => `<a href="/assets/images/${file}" target="_blank" rel="noopener"><img src="/assets/images/${file}" width="1200" height="800"${focusStyle(file)} loading="lazy" decoding="async" alt="${escapeHtml(course.name)} 코스 사진 ${index + 2}"></a>`).join("")}</div></div>` : ""}
-      <div class="detail-summary"><p class="eyebrow">골프장 기본 정보</p><dl class="fact-list"><div><dt>지역</dt><dd>${course.location}</dd></div><div><dt>규모</dt><dd>${course.holes}</dd></div>${courseInfoRows(course)}<div><dt>공항</dt><dd>${escapeHtml(course.airport || areaOf(course).airport)}에서 차량 약 ${escapeHtml(course.drive)}${course.driveKm ? ` (${escapeHtml(course.driveKm)})` : ""}</dd></div><div><dt>이동</dt><dd>${course.access}</dd></div></dl><p class="drive-note">공항 시간은 평소 교통 기준입니다. 출퇴근·주말·우천 시 더 걸릴 수 있습니다.</p>${courseInfoExtra(course)}<button class="button button-kakao button-block button-lg js-consult" type="button" data-interest="${course.name} 상담">카카오톡으로 예약 가능 날짜 묻기</button><ul class="detail-steps"><li>날짜·인원 보내기</li><li>티타임·조건 확인</li><li>확정 후 바우처</li></ul>${pricingGuideHtml({ variant: "compact" })}<small>홈페이지에서는 결제나 온라인 예약을 진행하지 않습니다.</small></div>
+      <div class="detail-summary"><p class="eyebrow">골프장 기본 정보</p><dl class="fact-list"><div><dt>지역</dt><dd>${course.location}</dd></div><div><dt>규모</dt><dd>${course.holes}</dd></div>${courseInfoRows(course)}<div><dt>공항</dt><dd>${escapeHtml(course.airport || areaOf(course).airport)}에서 차량 약 ${escapeHtml(course.drive)}${course.driveKm ? ` (${escapeHtml(course.driveKm)})` : ""}</dd></div><div><dt>이동</dt><dd>${course.access}</dd></div></dl><p class="drive-note">공항 시간은 평소 교통 기준입니다. 출퇴근·주말·우천 시 더 걸릴 수 있습니다.</p>${courseInfoExtra(course)}<ul class="detail-steps"><li>날짜·인원 보내기</li><li>티타임·조건 확인</li><li>확정 후 바우처</li></ul>${pricingGuideHtml({ variant: "compact" })}<small>홈페이지에서는 결제나 온라인 예약을 진행하지 않습니다.</small></div>
     </section>${courseStayCombo(course)}${courseEvening(course)}
     <section class="section shell detail-content">
       <article><p class="eyebrow">선택 포인트</p><h2>${course.shortName}, 이런 일정에 검토하세요</h2><ul class="point-list">${course.points.map((point) => `<li>${point}</li>`).join("")}</ul>${courseKeywordSections(course)}${courseGuideContent(course, guide)}</article>
-      <aside class="side-consult"><strong>빠른 상담</strong><p>${course.shortName} 가능 여부와 이동 일정을 확인해드립니다.</p><button class="button button-kakao button-block js-consult" type="button" data-interest="${course.name} 티오프 및 차량 상담">카톡으로 일정 확인</button></aside>
+      <aside class="side-consult"><strong>예약 안내</strong><p>${course.shortName} 가능 여부와 이동 일정을 확인해드립니다.</p><a class="button button-outline button-block" href="#booking-steps-title">예약 순서 보기 ↓</a></aside>
     </section>${courseBookingSteps(course)}${courseDayCheck(course)}
     <section class="section section-tint"><div class="shell"><div class="section-heading"><div><p class="eyebrow">함께 보기</p><h2>${escapeHtml(areaOf(course).name)} 다른 골프장</h2></div><a class="text-link" href="/golf#area-${course.area}">전체 보기 →</a></div><div class="course-grid">${((related) => `${related.map(courseCard).join("")}</div>${priceBasis(related)}`)(courses.filter((item) => item.slug !== course.slug && item.area === course.area).slice(0, 3))}</div></section>`; // 12-04 검수: 제목이 "<지역> 다른 골프장"이라 다른 지역 카드로 3칸을 채우지 않는다(달랏·푸꾸옥·판티엣 7쪽에 호치민 카드가 섞였음)
   const schema = [{
@@ -1542,7 +1540,7 @@ async function build() {
     title: "신짜오골프 소개: 베트남 골프장 예약·차량·숙소 한국어 상담",
     description: "신짜오골프는 호치민을 중심으로 베트남 골프장 예약과 차량·숙소를 한국어로 상담하는 여행 부킹 서비스입니다. 요금 구성(그린피+예약대행 수수료), 선입금·현장결제 구분, 변경·취소 기준과 카카오톡으로 견적 받는 법을 안내합니다.",
     pathname: "/about.html",
-    content: `<h2>한국어로 확인하는 베트남 골프 일정</h2><p>신짜오골프는 호치민을 중심으로 베트남 골프장 정보와 차량·숙소 준비 정보를 정리하고 한국어 상담으로 연결합니다.</p><h2>서비스 범위</h2><p>사이트의 정보는 후보를 비교하고 문의를 준비하기 위한 안내입니다. 티오프, 포함 항목과 이용 가능 여부는 날짜와 인원에 따라 달라질 수 있어 상담 시점에 다시 확인합니다.</p><h2 id="company">운영 회사</h2><p>신짜오골프는 베트남 현지 법인 <strong>NURIGO CO., LTD</strong>(사업자번호 MST 0319810922, 2026년 11월 26일 호치민시 등록)이 운영합니다.</p><figure class="company-cert"><img src="/assets/images/company/nurigo-business-registration-20261126.webp" alt="NURIGO CO., LTD 베트남 호치민시 기업등록증(홍보용 사본, 주소·연락처·개인정보 가림)" width="1277" height="2000" loading="lazy"><figcaption>호치민시 기업등록증 홍보용 사본(주소·연락처·개인정보는 가렸습니다)</figcaption></figure><p>사업자번호로 베트남 정부 사업자 등록 사이트(<a href="https://dangkykinhdoanh.gov.vn" target="_blank" rel="noopener">https://dangkykinhdoanh.gov.vn</a>)에서 조회할 수 있어요.</p><h2 id="payment">결제 안내</h2><p>이 홈페이지 안에서는 상품을 판매하거나 결제를 받지 않습니다. 상담과 결제 안내는 공식 카카오톡 연결을 통해 진행합니다.</p>${pricingGuideHtml({ kakaoUrl: site.kakaoUrl })}`,
+    content: `<h2>한국어로 확인하는 베트남 골프 일정</h2><p>신짜오골프는 호치민을 중심으로 베트남 골프장 정보와 차량·숙소 준비 정보를 정리하고 한국어 상담으로 연결합니다.</p><h2>서비스 범위</h2><p>사이트의 정보는 후보를 비교하고 문의를 준비하기 위한 안내입니다. 티오프, 포함 항목과 이용 가능 여부는 날짜와 인원에 따라 달라질 수 있어 상담 시점에 다시 확인합니다.</p><h2 id="company">운영 회사</h2><p>신짜오골프는 베트남 현지 법인 <strong>NURIGO CO., LTD</strong>(사업자번호 MST 0319810922, 2026년 11월 26일 호치민시 등록)이 운영합니다.</p><figure class="company-cert"><img src="/assets/images/company/nurigo-business-registration-20261126.webp" alt="NURIGO CO., LTD 베트남 호치민시 기업등록증(홍보용 사본, 주소·연락처·개인정보 가림)" width="1277" height="2000" loading="lazy"><figcaption>호치민시 기업등록증 홍보용 사본(주소·연락처·개인정보는 가렸습니다)</figcaption></figure><p>사업자번호로 베트남 정부 사업자 등록 사이트(<a href="https://dangkykinhdoanh.gov.vn" target="_blank" rel="noopener">https://dangkykinhdoanh.gov.vn</a>)에서 조회할 수 있어요.</p><h2 id="payment">결제 안내</h2><p>이 홈페이지 안에서는 상품을 판매하거나 결제를 받지 않습니다. 상담과 결제 안내는 공식 카카오톡 연결을 통해 진행합니다.</p>${pricingGuideHtml({})}`,
   }));
   await write("editorial-policy.html", trustPage({
     title: "편집 원칙: 골프장·숙소·차량 글을 쓰고 고치는 기준",
