@@ -1417,3 +1417,41 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .floating-consult,.mobile-cta-bar,.site-nav .button-small{transition:opacity .2s,visibility .2s}
 /* 12-06 카톡 3개: 안쪽 링크로 간 제목이 고정 머리말 밑에 가리지 않게 */
 [id]{scroll-margin-top:90px}
+/* 12-06 다낭 쪽(/regions/danang.html): 첫 화면 실사 1장 + 한 줄 약속 + 단추 2개, 숙소·차량 카드 */
+.dn-hero .hero-photo img{object-position:46% 50%}
+.dn-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 20px;padding:0;list-style:none}
+.dn-facts li{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--ivory)}
+.dn-facts strong{display:block;font-size:1.2rem;font-weight:800;color:var(--forest)}
+.dn-facts span{display:block;margin-top:4px;font-size:15px;color:var(--muted)}
+.dn-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.dn-jump a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--forest);font-weight:600;text-decoration:none;font-size:15px}
+.dn-cards,.dn-cars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.dn-card,.dn-car-item{margin:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.dn-card img,.dn-car-item img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.dn-card>div{padding:16px 18px 18px}
+.dn-card h3,.dn-car-item h3{margin:4px 0 6px;font-size:1.1rem;font-weight:800}
+.dn-card p,.dn-car-item p{margin:0 0 6px;font-size:15px;line-height:1.6}
+.dn-tag{color:var(--gold);font-weight:600;letter-spacing:.08em}
+.dn-who{color:var(--muted)}
+.dn-car-item h3,.dn-car-item p{padding:0 18px}
+.dn-car-item h3{margin-top:14px}.dn-car-item p{padding-bottom:16px}
+.dn-plans{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.dn-plans article{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--ivory)}
+.dn-plans h3{margin:0 0 8px;font-size:1.1rem;font-weight:800;color:var(--forest)}
+.dn-plans ol{margin:0;padding-left:1.2em;line-height:1.8;font-size:15px}
+.dn-faq details{border-top:1px solid var(--line)}
+.dn-faq details:last-child{border-bottom:1px solid var(--line)}
+.dn-faq summary{display:flex;align-items:center;min-height:48px;padding:10px 0;font-weight:600;cursor:pointer}
+.dn-faq details p{margin:0 0 14px;line-height:1.7}
+@media (max-width:760px){
+  .dn-facts{grid-template-columns:1fr;gap:8px}
+  .dn-facts li{padding:14px 16px}
+  .dn-cards,.dn-cars,.dn-plans{grid-template-columns:1fr}
+}
+.dn-hero{min-height:calc(100svh - 74px)}
+@media (max-width:760px){
+  .dn-hero{min-height:calc(100svh - 64px)}
+  .dn-hero .hero-x-inner{padding:96px 0 92px}
+  .dn-hero h1{font-size:2.1rem}
+  .dn-hero .hero-x-actions{gap:10px}
+}
