@@ -337,7 +337,7 @@ function layout({ title, description, pathname, active, content, image, schema =
   return directInquiryLinks(`<!doctype html>
 <html lang="ko">
   <head>${head({ title, description, pathname, image, schema: pageSchema, robots, pageType, publishedTime, modifiedTime, keywords, preloadImage })}</head>
-  <body class="${pathname === "/" ? "home-page" : ""}${pathname === "/golf" ? " golf-index-page" : ""}">${header(active)}<main id="main">${hubCrumbs[pathname] && !content.includes('class="breadcrumb') ? hubCrumbNav(hubCrumbs[pathname]) : ""}${content}${courseOfPath(pathname) ? trustLine() : ""}</main>${footer(pathname)}</body>
+  <body class="${pathname === "/" ? "home-page hero-on" : ""}${pathname === "/golf" ? " golf-index-page" : ""}">${header(active)}<main id="main">${hubCrumbs[pathname] && !content.includes('class="breadcrumb') ? hubCrumbNav(hubCrumbs[pathname]) : ""}${content}${courseOfPath(pathname) ? trustLine() : ""}</main>${footer(pathname)}</body>
 </html>`);
 }
 
@@ -349,7 +349,8 @@ function compareData(course) {
     .map(([k, v]) => `data-cmp-${k}="${escapeHtml(v)}"`).join(" ");
 }
 
-function courseCard(course) {
+// 12-06 총괄 지시: 첫 화면(/)은 가격 비공개(대표님 결정 목록에 첫 화면 금액 허락 없음) → 카드 금액을 빼고 /golf·지역 쪽만 남긴다.
+function courseCard(course, { price = true } = {}) {
   return `
     <article class="course-card" ${compareData(course)}>
       <button class="cmp-add" type="button" aria-pressed="false" aria-label="${escapeHtml(course.name)} 비교에 담기">＋ 비교</button>
@@ -361,7 +362,7 @@ function courseCard(course) {
         <div class="card-meta"><span>${escapeHtml(course.region)}</span>${cardRating(course)}<span>✈ ${escapeHtml(airportShort(course).replace(" 국제공항", "").replace(" 공항", ""))} 공항</span></div>
         <h3><a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a></h3>
         <p class="english-name">${escapeHtml(course.englishName)}</p>
-        ${cardPrice(course)}
+        ${price ? cardPrice(course) : ""}
         <p>${escapeHtml(course.summary)}</p>
         <div class="card-actions">
           <a class="text-link" href="/golf/${course.slug}.html">자세히 보기</a>
@@ -404,7 +405,7 @@ function homePage() {
         <h1>호치민 골프 예약,<br>카톡 한 번으로</h1>
         <p class="hero-x-lead"><span class="lead-long">호치민 골프 예약부터 베트남 골프장 ${courses.length}곳의 위치와 공항 이동시간을 비교하고, 골프장 예약·차량·숙소를 카카오톡으로 한 번에 상담하세요.</span><span class="lead-short">골프장 ${courses.length}곳 공항 이동시간 비교, <span class="nowrap">예약·차량·숙소는</span> 한국어로 한 번에.</span></p>
         <div class="hero-x-actions">
-          <a class="button button-kakao button-lg" href="#combo">골프·숙소·차량 한 번에 견적</a>
+          <button class="button button-kakao button-lg js-consult" type="button" data-interest="첫 화면 상담">카카오톡 예약 문의</button>
           <a class="button button-glass button-lg" href="/golf">골프장 ${courses.length}곳 공항시간 보기</a>
         </div>
         <p class="hero-x-note">한국어로 상담합니다 · 문의는 확인 후 순서대로 답변드립니다</p>
@@ -467,7 +468,7 @@ function homePage() {
     </section>
     <section class="section shell">
       <div class="section-heading"><div><p class="eyebrow">지역별 대표 골프장</p><h2>호치민부터 푸꾸옥까지, 공항 이동시간과 함께</h2></div><a class="text-link" href="/golf">전체 ${courses.length}곳 보기 →</a></div>
-      <div class="course-grid">${featured.map(courseCard).join("")}</div>${priceBasis(featured)}
+      <div class="course-grid">${featured.map((course) => courseCard(course, { price: false })).join("")}</div>
     </section>
     ${homeGolftel()}
     <section class="section shell">

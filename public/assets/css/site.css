@@ -1410,3 +1410,8 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .cta-section a.button.button:not(.button-kakao):not(.button-glass):not(.button-quiet):not(.button-outline):not(.button-light){background:#FEE500;border-color:#FEE500;color:#191600;font-weight:800}
 .cta-section a.button.button:not(.button-kakao):not(.button-glass):not(.button-quiet):not(.button-outline):not(.button-light):hover{background:#f5dc00;border-color:#f5dc00;color:#191600}
 .cta-section a.button.button-light:not(.button-kakao):not(.button-glass):not(.button-quiet):not(.button-outline){background:#fff;border-color:#fff;color:var(--c-primary,#0e5a3c);font-weight:800}
+
+/* 12-06 총괄 지시(회사 지침 12번 첫 화면 단추 2개): 첫 화면 사진이 보이는 동안 머리말 상담하기·떠 있는 상담·휴대폰 하단 바를 숨기고, 사진을 지나면 다시 보인다. */
+.hero-on .floating-consult,.hero-on .mobile-cta-bar{visibility:hidden;opacity:0;pointer-events:none}
+@media (min-width:761px){.hero-on .site-nav .button-small{visibility:hidden;opacity:0;pointer-events:none}}
+.floating-consult,.mobile-cta-bar,.site-nav .button-small{transition:opacity .2s,visibility .2s}

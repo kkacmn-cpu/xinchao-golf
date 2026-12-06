@@ -480,3 +480,6 @@ document.querySelectorAll("[data-one-tap]").forEach((link) => {
   dateInput.addEventListener("change", draw);
   draw();
 })();
+
+// 12-06 첫 화면 단추 2개(회사 지침 12번): 첫 화면 사진이 보이는 동안 body.hero-on → 머리말·떠 있는 상담·하단 바 숨김. 사진을 지나면 풀린다.
+(() => { const hero = document.querySelector(".hero-x"); if (!hero || !document.body.classList.contains("hero-on")) return; if (!("IntersectionObserver" in window)) { document.body.classList.remove("hero-on"); return; } new IntersectionObserver(([e]) => document.body.classList.toggle("hero-on", e.isIntersecting && e.intersectionRatio > 0.35), { threshold: [0, 0.35, 1] }).observe(hero); })();
