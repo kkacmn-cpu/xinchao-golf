@@ -1418,7 +1418,7 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 /* 12-06 카톡 3개: 안쪽 링크로 간 제목이 고정 머리말 밑에 가리지 않게 */
 [id]{scroll-margin-top:90px}
 /* 12-06 다낭 쪽(/regions/danang.html): 첫 화면 실사 1장 + 한 줄 약속 + 단추 2개, 숙소·차량 카드 */
-.dn-hero .hero-photo img{object-position:46% 50%}
+.dn-hero .hero-photo img{object-position:50% 50%}
 .dn-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 20px;padding:0;list-style:none}
 .dn-facts li{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--ivory)}
 .dn-facts strong{display:block;font-size:1.2rem;font-weight:800;color:var(--forest)}

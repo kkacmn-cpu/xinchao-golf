@@ -348,10 +348,11 @@ function compareData(course) {
 }
 
 // 12-06 총괄 지시: 첫 화면(/)은 가격 비공개(대표님 결정 목록에 첫 화면 금액 허락 없음) → 카드 금액을 빼고 /golf·지역 쪽만 남긴다.
-function courseCard(course, { price = true } = {}) {
+// compare: false → 비교 담기 단추·막대 없음(12-06 다낭 쪽: 막대의 /go/ 링크까지 세면 카톡 링크 4개가 되어 뺌)
+function courseCard(course, { price = true, compare = true } = {}) {
   return `
-    <article class="course-card" ${compareData(course)}>
-      <button class="cmp-add" type="button" aria-pressed="false" aria-label="${escapeHtml(course.name)} 비교에 담기">＋ 비교</button>
+    <article class="course-card" ${compare ? compareData(course) : ""}>
+      ${compare ? `<button class="cmp-add" type="button" aria-pressed="false" aria-label="${escapeHtml(course.name)} 비교에 담기">＋ 비교</button>` : ""}
       <a class="card-image" href="/golf/${course.slug}.html" aria-label="${escapeHtml(course.name)} 상세보기">
         ${courseVisual(course, "course-plate-card")}
         ${course.image ? `<span class="card-badges"><span>${escapeHtml(course.holes.split(" ")[0])}</span><span>공항에서 ${escapeHtml(course.drive)}</span></span>` : ""}
@@ -938,7 +939,7 @@ function danangPage(board) {
     { img: "vehicle-limousine.webp", title: "리무진 밴", text: "가족·접대 일정. 호이안·바나힐 하루 이동." },
   ];
   const content = `<section class="hero-x dn-hero" aria-labelledby="dn-title">
-      <picture class="hero-photo"><source media="(max-width: 760px)" srcset="/assets/images/danang/hero-hoiana-m.webp" width="640" height="800"><img src="/assets/images/danang/hero-hoiana.webp" width="1200" height="800" fetchpriority="high" alt="다낭 남쪽 호이아나 쇼어스 골프클럽 바닷가 코스"></picture>
+      <picture class="hero-photo"><source media="(max-width: 760px)" srcset="/assets/images/danang/hero-hoiana-m.webp" width="864" height="1080"><source media="(min-width: 761px)" srcset="/assets/images/danang/hero-hoiana-1280.webp 1280w, /assets/images/danang/hero-hoiana-1920.webp 1920w" sizes="100vw" width="1920" height="1080"><img src="/assets/images/danang/hero-hoiana-1920.webp" width="1920" height="1080" fetchpriority="high" alt="다낭 남쪽 호이아나 쇼어스 골프클럽 바닷가 코스"></picture>
       <div class="shell hero-x-inner">
         <p class="hero-x-kicker">다낭·호이안 골프 · 한국어 상담</p>
         <h1 id="dn-title">다낭 골프,<br>숙소·차량까지 한 번에</h1>
@@ -950,7 +951,7 @@ function danangPage(board) {
     <section class="section shell dn-page">
       <ul class="dn-facts" aria-label="다낭 상담 범위"><li><strong>골프장 ${list.length}곳</strong><span>다낭·호이안·후에</span></li><li><strong>공항 20~30분</strong><span>몽고메리·레전드 다낭</span></li><li><strong>숙소·차량</strong><span>풀빌라·호텔·공항 픽업</span></li></ul>
       <nav class="dn-jump" aria-label="이 쪽 차례"><a href="#region-courses">골프장</a><a href="#dn-stay">숙소</a><a href="#dn-car">차량</a><a href="#region-plans">일정 예시</a><a href="#region-booking">예약 순서</a></nav>
-      <section class="guide-group" id="region-courses"><h2>다낭·호이안 골프장 <span>${list.length}곳</span></h2><p>다낭 시내 해안 링크스부터 바나힐 산악 코스, 호이안 남쪽 리조트 코스, 후에 쪽 랑꼬·골든샌즈까지. 카드를 누르면 코스·이동시간·확인할 점을 볼 수 있습니다.</p><div class="course-grid">${list.map((course) => courseCard(course, { price: false })).join("")}</div></section>
+      <section class="guide-group" id="region-courses"><h2>다낭·호이안 골프장 <span>${list.length}곳</span></h2><p>다낭 시내 해안 링크스부터 바나힐 산악 코스, 호이안 남쪽 리조트 코스, 후에 쪽 랑꼬·골든샌즈까지. 카드를 누르면 코스·이동시간·확인할 점을 볼 수 있습니다.</p><div class="course-grid">${list.map((course) => courseCard(course, { price: false, compare: false })).join("")}</div></section>
       <section class="guide-group course-guide" id="region-airport"><h2>다낭 공항에서 골프장까지</h2><div class="table-scroll"><table class="airport-table"><caption>평소 교통 기준 차량 이동 시간입니다. 출퇴근 시간·비 오는 날에는 더 걸릴 수 있습니다.</caption><thead><tr><th scope="col">골프장</th><th scope="col">지역</th><th scope="col">규모</th><th scope="col">공항에서 이동</th></tr></thead><tbody>${rows}</tbody></table></div></section>
       <section class="guide-group dn-stay" id="dn-stay"><h2>다낭 숙소 — 풀빌라·호텔</h2><p>골프장과 저녁 동선을 보고 숙소 위치를 고릅니다. 아래는 상담하는 다낭 풀빌라 실제 사진입니다.</p><div class="dn-cards">${stays.map((s) => `<article class="dn-card"><img src="/assets/images/danang/${s.img}" width="900" height="600" loading="lazy" decoding="async" alt="${s.alt}"><div><p class="dn-tag">${s.tag}</p><h3>${s.title}</h3><p>${s.text}</p><p class="dn-who">이런 분께: ${s.who}</p></div></article>`).join("")}</div><p>골프장 안 리조트에 묵는 방법은 <a href="/guide/danang-golf-resort-stay-on-site.html">다낭 골프 리조트 숙박 글</a>에 정리했습니다.</p></section>
       <section class="guide-group dn-car" id="dn-car"><h2>다낭 차량 — 공항·골프장·호이안</h2><p>사람 수보다 골프백·캐리어 수로 차를 고릅니다. 공항 픽업, 골프장 왕복, 호이안 저녁·바나힐 이동을 한 차량 일정으로 묶습니다.</p><div class="dn-cars">${cars.map((c) => `<article class="dn-car-item"><img src="/assets/images/${c.img}" width="1200" height="900" loading="lazy" decoding="async" alt="${c.title} 차량"><h3>${c.title}</h3><p>${c.text}</p></article>`).join("")}</div><p><a class="text-link" href="/rent">상황별 차량 보기 →</a></p></section>
@@ -963,7 +964,7 @@ function danangPage(board) {
     </section>`;
   const title = `다낭 골프 — 골프장 ${list.length}곳 예약·풀빌라·차량 한 번에`;
   const description = `다낭·호이안 골프장 ${list.length}곳의 공항 이동시간과 예약 방법, 다낭 풀빌라·호텔, 공항·골프장 차량까지 한국어로 한 번에 상담합니다. 견적은 날짜·인원에 맞춰 카카오톡으로 드립니다.`;
-  return layout({ title, description, pathname: `/regions/${board.key}.html`, active: "regions", content, image: "danang/hero-hoiana.webp", schema: [breadcrumbSchema([["홈", "/"], ["지역별 골프", "/regions"], [board.name, `/regions/${board.key}.html`]]), faqSchema(danangFaq), { "@context": "https://schema.org", "@type": "ItemList", name: `${board.name} 골프장 ${list.length}곳`, itemListElement: list.map((course, i) => ({ "@type": "ListItem", position: i + 1, name: course.name, url: `${site.siteUrl}/golf/${course.slug}.html` })) }] });
+  return layout({ title, description, pathname: `/regions/${board.key}.html`, active: "regions", content, image: "danang/hero-hoiana-1280.webp", schema: [breadcrumbSchema([["홈", "/"], ["지역별 골프", "/regions"], [board.name, `/regions/${board.key}.html`]]), faqSchema(danangFaq), { "@context": "https://schema.org", "@type": "ItemList", name: `${board.name} 골프장 ${list.length}곳`, itemListElement: list.map((course, i) => ({ "@type": "ListItem", position: i + 1, name: course.name, url: `${site.siteUrl}/golf/${course.slug}.html` })) }] });
 }
 
 function regionBoardPage(board) {
