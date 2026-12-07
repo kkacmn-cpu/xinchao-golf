@@ -335,7 +335,7 @@ function layout({ title, description, pathname, active, content, image, schema =
   return directInquiryLinks(`<!doctype html>
 <html lang="ko">
   <head>${head({ title, description, pathname, image, schema: pageSchema, robots, pageType, publishedTime, modifiedTime, keywords, preloadImage })}</head>
-  <body class="${pathname === "/" ? "home-page hero-on" : pathname === "/regions/danang.html" ? "hero-on" : ""}${pathname === "/golf" ? " golf-index-page" : ""}">${header(active, pathname)}<main id="main">${hubCrumbs[pathname] && !content.includes('class="breadcrumb') ? hubCrumbNav(hubCrumbs[pathname]) : ""}${content}${courseOfPath(pathname) ? trustLine() : ""}</main>${footer(pathname)}</body>
+  <body class="${pathname === "/" ? "home-page hero-on" : Object.keys(regionHubs).some((key) => pathname === `/regions/${key}.html`) ? "hero-on" : ""}${pathname === "/golf" ? " golf-index-page" : ""}">${header(active, pathname)}<main id="main">${hubCrumbs[pathname] && !content.includes('class="breadcrumb') ? hubCrumbNav(hubCrumbs[pathname]) : ""}${content}${courseOfPath(pathname) ? trustLine() : ""}</main>${footer(pathname)}</body>
 </html>`);
 }
 
@@ -919,56 +919,107 @@ function hcmPlanSection() {
 const danangFaq = [
   ["다낭 도착한 날에도 골프를 칠 수 있나요?", "공항에서 가까운 몽고메리 링크스·레전드 다낭은 차로 20~30분 거리라 오전 도착이면 오후 라운드를 많이 묻습니다. 입국 심사와 골프백 찾는 시간을 더해 티오프를 잡아야 해서, 항공편 도착 시각을 같이 알려 주시면 가능한 시간대로 맞춰 드립니다."],
   ["풀빌라와 호텔 중 어디가 골프 일정에 맞나요?", "4명 넘는 일행이나 가족이 같이 오면 방이 여러 개인 풀빌라가 편하고, 2~4명이 골프 위주로 움직이면 미케 해변·시내 호텔이 이동이 가볍습니다. 인원과 방 수를 알려 주시면 두 가지를 함께 견적으로 비교해 드립니다."],
-  ["골프백이 많은데 차량은 어떻게 고르나요?", "사람 수만 보지 않고 골프백·캐리어 수로 차를 고릅니다. 2~3명은 7인승, 4명 이상이면 16인승이나 리무진 밴을 많이 씁니다. 공항 픽업·골프장 왕복·호이안 저녁 이동을 한 차량 일정으로 묶어 안내합니다."],
+  ["골프백이 많은데 차량은 어떻게 고르나요?", "사람 수만 보지 않고 골프백·캐리어 수로 차를 고릅니다. 2명이면 7인승, 3명 이상이면 16인승이 기본이고, 고급 차량을 원하시면 리무진 밴으로 바꿀 수 있습니다. 공항 픽업·골프장 왕복·호이안 저녁 이동을 한 차량 일정으로 묶어 안내합니다."],
   ["다낭 비 오는 철에도 라운드가 되나요?", "다낭은 가을~초겨울(대략 9~12월)에 비가 잦습니다. 비가 와도 라운드는 대부분 진행되지만 폭우·번개 때는 골프장이 중단할 수 있어, 예약 전에 우천 취소·변경 규정을 골프장별로 확인해 드립니다."],
 ];
 
-function danangPage(board) {
+// 차량 기준(대표님, rent-data.mjs와 같음): 2명 7인승, 3명 이상 16인승 기본, 리무진은 고급을 원할 때, 17명 이상은 16인승 여러 대.
+const hubCars = (limo) => [
+  { img: "vehicle-7seat.webp", title: "7인승", text: "2명 + 골프백. 공항 픽업, 골프장 왕복." },
+  { img: "vehicle-16seat.webp", title: "16인승", text: "3명 이상 + 골프백·캐리어. 17명부터는 여러 대로 나눕니다." },
+  { img: "vehicle-limousine.webp", title: "리무진 밴", text: limo },
+];
+// 호치민 밖 지역 쪽(하루 1쪽, 다낭 12-06 → 나트랑 12-07 → 푸꾸옥): 같은 틀에 지역 자료만 넣는다.
+const regionHubs = {
+  danang: {
+    short: "다낭", scope: "다낭·호이안·후에", range: "다낭·호이안 골프장", kicker: "다낭·호이안 골프 · 한국어 상담", stayWord: "풀빌라·호텔",
+    hero: { file: "hero-hoiana", m: [864, 1080], alt: "다낭 남쪽 호이아나 쇼어스 골프클럽 바닷가 코스" },
+    near: ["공항 20~30분", "몽고메리·레전드 다낭"],
+    coursesLead: "다낭 시내 해안 링크스부터 바나힐 산악 코스, 호이안 남쪽 리조트 코스, 후에 쪽 랑꼬·골든샌즈까지. 카드를 누르면 코스·이동시간·확인할 점을 볼 수 있습니다.",
+    airport: "다낭 공항",
+    stayTitle: "다낭 숙소 — 풀빌라·호텔", stayLead: "골프장과 저녁 동선을 보고 숙소 위치를 고릅니다. 아래는 상담하는 다낭 풀빌라 실제 사진입니다.",
+    stays: [
+      { img: "villa-pool.webp", alt: "다낭 4룸 풀빌라 안뜰 수영장", tag: "풀빌라", title: "4~5룸 풀빌라", text: "미케 해변·호쑤언흐엉 길 쪽 단독 빌라. 수영장과 거실이 있어 골프 일행·가족이 한집에 묵기 좋습니다.", who: "4명 넘는 일행·가족" },
+      { img: "villa-room.webp", alt: "다낭 풀빌라 침실", tag: "방 구성", title: "방마다 침대·욕실", text: "방 수와 침대 수, 욕실 수를 사진으로 먼저 보여 드리고 인원에 맞는 집을 고릅니다.", who: "방 나눠 쓰는 일행" },
+      { img: "hotel-room.webp", alt: "다낭 시내 호텔 객실과 창밖 시내 전망", tag: "호텔", title: "해변·시내 호텔", text: "2~4명이 골프 위주로 움직이면 미케 해변·시내 4성 이하 호텔도 함께 비교합니다. 리조트 안 숙박은 골프장별로 확인합니다.", who: "2~4명 골프 위주" },
+    ],
+    stayMore: `골프장 안 리조트에 묵는 방법은 <a href="/guide/danang-golf-resort-stay-on-site.html">다낭 골프 리조트 숙박 글</a>에 정리했습니다.`,
+    carTitle: "다낭 차량 — 공항·골프장·호이안", carLead: "사람 수보다 골프백·캐리어 수로 차를 고릅니다. 공항 픽업, 골프장 왕복, 호이안 저녁·바나힐 이동을 한 차량 일정으로 묶습니다.",
+    cars: hubCars("가족·접대 일정. 호이안·바나힐 하루 이동."),
+    plans: [
+      ["2박 4일 · 2라운드", ["1일차 밤 도착, 미케 해변 숙소", "2일차 몽고메리 링크스, 저녁 시내", "3일차 레전드 다낭, 저녁 호이안", "4일차 새벽 출국"]],
+      ["3박 5일 · 3라운드", ["1일차 밤 도착, 풀빌라 체크인", "2일차 레전드 다낭", "3일차 바나힐스(산악 코스)", "4일차 호이아나 쇼어스, 저녁 호이안", "5일차 새벽 출국"]],
+    ],
+    faq: danangFaq,
+  },
+  // 12-07: 숙소 사진은 WDR 이미지(원본)\숙소\호텔 리스트\Nha Trang(임페리얼·머큐어), 첫 화면은 골프장사진\나트랑 Anara Bình Tiên 실사. 나트랑 풀빌라 실사는 없어 풀빌라를 내세우지 않는다.
+  nhatrang: {
+    short: "나트랑", scope: "나트랑·깜란", range: "나트랑·깜란 골프장", kicker: "나트랑·깜란 골프 · 한국어 상담", stayWord: "호텔·리조트",
+    hero: { file: "hero-anara", m: [1200, 1500], alt: "깜란 남쪽 아나라 빈띠엔 골프클럽 바닷가 그린" },
+    near: ["공항 20~25분", "KN 골프 링크스 깜란"],
+    coursesLead: "깜란 공항 옆 해안 링크스, 시내 남쪽 다이아몬드베이, 배나 케이블카로 건너가는 혼째섬 빈펄, 남쪽 해안 아나라 빈띠엔까지. 카드를 누르면 코스·이동시간·확인할 점을 볼 수 있습니다.",
+    airport: "깜란 공항",
+    stayTitle: "나트랑 숙소 — 시내·깜란·혼째섬", stayLead: "치는 골프장에 맞춰 숙소 위치부터 고릅니다. KN을 치면 깜란 쪽, 빈펄을 치면 선착장이 가까운 시내나 혼째섬, 여러 곳을 돌면 시내가 편합니다.",
+    stays: [
+      { img: "hotel-twin.webp", alt: "머큐어 나트랑 비치 호텔 트윈룸", tag: "트윈룸", title: "침대 두 개 시내 호텔", text: "친구끼리 방을 나눠 쓸 때 고르는 방입니다. 침대 수와 방 크기를 사진으로 먼저 보여 드립니다. 사진은 머큐어 나트랑 비치.", who: "2~4명 친구 일행" },
+      { img: "hotel-sea.webp", alt: "머큐어 나트랑 비치 호텔 바다 전망 객실", tag: "바다 전망", title: "바다가 보이는 방", text: "부부·가족 일정은 바다 전망 객실과 조식을 함께 비교합니다. 사진은 머큐어 나트랑 비치 스위트.", who: "부부·가족" },
+      { img: "hotel-pool.webp", alt: "임페리얼 나트랑 호텔 옥상 수영장과 바다 전망", tag: "수영장", title: "수영장 있는 호텔", text: "라운드 안 하는 일행이 낮에 쉴 곳이 필요할 때 봅니다. 사진은 임페리얼 나트랑 옥상 수영장.", who: "골프 안 치는 일행이 있을 때" },
+    ],
+    stayMore: `숙소 위치를 고르는 기준은 <a href="/guide/nha-trang-golf-stay-area-cam-ranh-city-island.html">나트랑 골프 숙소 위치 글</a>에 정리했습니다.`,
+    carTitle: "나트랑 차량 — 공항·골프장·선착장", carLead: "깜란 공항과 나트랑 시내는 떨어져 있어 공항 픽업부터 정합니다. 공항·골프장·빈펄 선착장·시내 저녁 이동을 한 차량 일정으로 묶습니다.",
+    cars: hubCars("가족·접대 일정. 공항 픽업과 시내 이동."),
+    plans: [
+      ["2박 4일 · 2라운드", ["1일차 밤 도착, 시내 숙소", "2일차 다이아몬드베이, 저녁 시내", "3일차 KN 골프 링크스, 라운드 뒤 공항 쪽", "4일차 새벽 출국"]],
+      ["3박 5일 · 3라운드", ["1일차 밤 도착, 시내 숙소", "2일차 다이아몬드베이", "3일차 빈펄(혼째섬, 배·케이블카 시간 더함)", "4일차 KN 골프 링크스, 라운드 뒤 공항 쪽", "5일차 새벽 출국"]],
+    ],
+    faq: [
+      ["깜란 공항에 도착한 날에도 골프를 칠 수 있나요?", "KN 골프 링크스 깜란이 공항에서 차로 20~25분이라 도착일 라운드에 많이 씁니다. 입국 심사와 골프백 찾는 시간을 더해 티오프를 잡아야 하니 항공편 도착 시각을 같이 알려 주세요."],
+      ["빈펄 골프 나트랑은 차로 바로 가나요?", "골프장이 나트랑 앞바다 혼째섬에 있어 선착장까지 차로 간 뒤 케이블카나 배로 건너갑니다. 공항에서는 섬 안 이동까지 70~90분을 잡습니다. 골프백을 싣는 방법과 배 시간은 예약 날짜 기준으로 확인해 드립니다."],
+      ["숙소는 시내와 깜란 중 어디가 편한가요?", "KN만 치고 돌아가면 깜란 쪽이 이동이 짧고, 두 곳 이상 치거나 저녁을 시내에서 먹으면 시내가 편합니다. 치고 싶은 골프장을 알려 주시면 이동 시간을 넣어 두 가지를 함께 견적으로 비교해 드립니다."],
+      ["골프백이 많은데 차량은 어떻게 고르나요?", "2명과 골프백 2개면 7인승, 3명 이상이면 짐 공간이 넉넉한 16인승이 기본입니다. 고급 차량을 원하시면 리무진 밴으로 바꿀 수 있고, 17명부터는 16인승 여러 대로 나눕니다."],
+    ],
+  },
+};
+
+function regionHubPage(board) {
+  const hub = regionHubs[board.key];
+  const photos = `/assets/images/${board.key}`;
+  const { file, m, alt } = hub.hero;
   const list = courses.filter((course) => boardOf(course) === board.key);
   const items = regionBoardItems(board);
   const others = regionBoards.filter((item) => item.key !== board.key).map((item) => `<a class="button button-quiet" href="/regions/${item.key}.html">${item.name}</a>`).join("");
   const rows = list.map((course) => `<tr><th scope="row"><a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a></th><td>${escapeHtml(course.region)}</td><td>${escapeHtml(course.holes)}</td><td>${escapeHtml(airportShort(course))}에서 <strong>${escapeHtml(course.drive)}</strong>${course.driveKm ? ` <small>(${escapeHtml(course.driveKm)})</small>` : ""}</td></tr>`).join("");
-  const stays = [
-    { img: "villa-pool.webp", alt: "다낭 4룸 풀빌라 안뜰 수영장", tag: "풀빌라", title: "4~5룸 풀빌라", text: "미케 해변·호쑤언흐엉 길 쪽 단독 빌라. 수영장과 거실이 있어 골프 일행·가족이 한집에 묵기 좋습니다.", who: "4명 넘는 일행·가족" },
-    { img: "villa-room.webp", alt: "다낭 풀빌라 침실", tag: "방 구성", title: "방마다 침대·욕실", text: "방 수와 침대 수, 욕실 수를 사진으로 먼저 보여 드리고 인원에 맞는 집을 고릅니다.", who: "방 나눠 쓰는 일행" },
-    { img: "hotel-room.webp", alt: "다낭 시내 호텔 객실과 창밖 시내 전망", tag: "호텔", title: "해변·시내 호텔", text: "2~4명이 골프 위주로 움직이면 미케 해변·시내 4성 이하 호텔도 함께 비교합니다. 리조트 안 숙박은 골프장별로 확인합니다.", who: "2~4명 골프 위주" },
-  ];
-  const cars = [
-    { img: "vehicle-7seat.webp", title: "7인승", text: "2~3명 + 골프백. 공항 픽업, 골프장 왕복." },
-    { img: "vehicle-16seat.webp", title: "16인승", text: "4~8명 + 골프백·캐리어. 단체 라운드 이동." },
-    { img: "vehicle-limousine.webp", title: "리무진 밴", text: "가족·접대 일정. 호이안·바나힐 하루 이동." },
-  ];
   const content = `<section class="hero-x dn-hero" aria-labelledby="dn-title">
-      <picture class="hero-photo"><source media="(max-width: 760px)" srcset="/assets/images/danang/hero-hoiana-m.webp" width="864" height="1080"><source media="(min-width: 761px)" srcset="/assets/images/danang/hero-hoiana-1920.webp" width="1920" height="1080"><img src="/assets/images/danang/hero-hoiana-1920.webp" width="1920" height="1080" fetchpriority="high" alt="다낭 남쪽 호이아나 쇼어스 골프클럽 바닷가 코스"></picture>
+      <picture class="hero-photo"><source media="(max-width: 760px)" srcset="${photos}/${file}-m.webp" width="${m[0]}" height="${m[1]}"><source media="(min-width: 761px)" srcset="${photos}/${file}-1920.webp" width="1920" height="1080"><img src="${photos}/${file}-1920.webp" width="1920" height="1080" fetchpriority="high" alt="${alt}"></picture>
       <div class="shell hero-x-inner">
-        <p class="hero-x-kicker">다낭·호이안 골프 · 한국어 상담</p>
-        <h1 id="dn-title">다낭 골프,<br>숙소·차량까지 한 번에</h1>
-        <p class="hero-x-lead">다낭·호이안·후에 골프장 ${list.length}곳과 풀빌라·호텔, 공항·골프장 차량을 카톡 한 번으로 맞춥니다.</p>
-        <div class="hero-x-actions"><button class="button button-kakao button-lg js-consult" type="button" data-interest="다낭 골프 일정 상담">카톡으로 다낭 일정 묻기</button><a class="button button-glass button-lg" href="#region-courses">다낭 골프장 ${list.length}곳 보기</a></div>
+        <p class="hero-x-kicker">${hub.kicker}</p>
+        <h1 id="dn-title">${hub.short} 골프,<br>숙소·차량까지 한 번에</h1>
+        <p class="hero-x-lead">${hub.scope} 골프장 ${list.length}곳과 ${hub.stayWord}, <span>공항·골프장 차량</span>을 카톡 한 번으로 맞춥니다.</p>
+        <div class="hero-x-actions"><button class="button button-kakao button-lg js-consult" type="button" data-interest="${hub.short} 골프 일정 상담">카톡으로 ${hub.short} 일정 묻기</button><a class="button button-glass button-lg" href="#region-courses">${hub.short} 골프장 ${list.length}곳 보기</a></div>
       </div>
     </section>
     <nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/regions">지역별 골프</a><span>›</span><span aria-current="page">${board.name}</span></nav>
     <section class="section shell dn-page">
-      <ul class="dn-facts" aria-label="다낭 상담 범위"><li><strong>골프장 ${list.length}곳</strong><span>다낭·호이안·후에</span></li><li><strong>공항 20~30분</strong><span>몽고메리·레전드 다낭</span></li><li><strong>숙소·차량</strong><span>풀빌라·호텔·공항 픽업</span></li></ul>
+      <ul class="dn-facts" aria-label="${hub.short} 상담 범위"><li><strong>골프장 ${list.length}곳</strong><span>${hub.scope}</span></li><li><strong>${hub.near[0]}</strong><span>${hub.near[1]}</span></li><li><strong>숙소·차량</strong><span>${hub.stayWord}·공항 픽업</span></li></ul>
       <nav class="dn-jump" aria-label="이 쪽 차례"><a href="#region-courses">골프장</a><a href="#dn-stay">숙소</a><a href="#dn-car">차량</a><a href="#region-plans">일정 예시</a><a href="#region-booking">예약 순서</a></nav>
-      <section class="guide-group" id="region-courses"><h2>다낭·호이안 골프장 <span>${list.length}곳</span></h2><p>다낭 시내 해안 링크스부터 바나힐 산악 코스, 호이안 남쪽 리조트 코스, 후에 쪽 랑꼬·골든샌즈까지. 카드를 누르면 코스·이동시간·확인할 점을 볼 수 있습니다.</p><div class="course-grid">${list.map((course) => courseCard(course, { price: false, compare: false })).join("")}</div></section>
-      <section class="guide-group course-guide" id="region-airport"><h2>다낭 공항에서 골프장까지</h2><div class="table-scroll"><table class="airport-table"><caption>평소 교통 기준 차량 이동 시간입니다. 출퇴근 시간·비 오는 날에는 더 걸릴 수 있습니다.</caption><thead><tr><th scope="col">골프장</th><th scope="col">지역</th><th scope="col">규모</th><th scope="col">공항에서 이동</th></tr></thead><tbody>${rows}</tbody></table></div></section>
-      <section class="guide-group dn-stay" id="dn-stay"><h2>다낭 숙소 — 풀빌라·호텔</h2><p>골프장과 저녁 동선을 보고 숙소 위치를 고릅니다. 아래는 상담하는 다낭 풀빌라 실제 사진입니다.</p><div class="dn-cards">${stays.map((s) => `<article class="dn-card"><img src="/assets/images/danang/${s.img}" width="900" height="600" loading="lazy" decoding="async" alt="${s.alt}"><div><p class="dn-tag">${s.tag}</p><h3>${s.title}</h3><p>${s.text}</p><p class="dn-who">이런 분께: ${s.who}</p></div></article>`).join("")}</div><p>골프장 안 리조트에 묵는 방법은 <a href="/guide/danang-golf-resort-stay-on-site.html">다낭 골프 리조트 숙박 글</a>에 정리했습니다.</p></section>
-      <section class="guide-group dn-car" id="dn-car"><h2>다낭 차량 — 공항·골프장·호이안</h2><p>사람 수보다 골프백·캐리어 수로 차를 고릅니다. 공항 픽업, 골프장 왕복, 호이안 저녁·바나힐 이동을 한 차량 일정으로 묶습니다.</p><div class="dn-cars">${cars.map((c) => `<article class="dn-car-item"><img src="/assets/images/${c.img}" width="1200" height="900" loading="lazy" decoding="async" alt="${c.title} 차량"><h3>${c.title}</h3><p>${c.text}</p></article>`).join("")}</div><p><a class="text-link" href="/rent">상황별 차량 보기 →</a></p></section>
-      <section class="guide-group course-guide" id="region-plans"><h2>다낭 골프 일정 예시</h2><div class="dn-plans"><article><h3>2박 4일 · 2라운드</h3><ol><li>1일차 밤 도착, 미케 해변 숙소</li><li>2일차 몽고메리 링크스, 저녁 시내</li><li>3일차 레전드 다낭, 저녁 호이안</li><li>4일차 새벽 출국</li></ol></article><article><h3>3박 5일 · 3라운드</h3><ol><li>1일차 밤 도착, 풀빌라 체크인</li><li>2일차 레전드 다낭</li><li>3일차 바나힐스(산악 코스)</li><li>4일차 호이아나 쇼어스, 저녁 호이안</li><li>5일차 새벽 출국</li></ol></article></div><p>항공편·인원에 맞춰 골프장 순서와 티오프를 바꿔 드립니다. 위 일정은 예시입니다.</p></section>
-      <section class="guide-group course-guide" id="region-price"><h2>다낭 골프 요금 안내</h2><p>${escapeHtml(pricingSummary)}</p><p>${escapeHtml(pricing.split)} 골프·숙소·차량을 함께 물으시면 한 장의 견적으로 받아 볼 수 있습니다.</p></section>
-      <section class="guide-group course-guide" id="region-booking"><h2>다낭 골프 예약 순서</h2><ol><li>날짜·인원·희망 골프장(또는 "추천")·숙소 종류를 카카오톡으로 보냅니다.</li><li>가능한 티타임과 숙소·차량, 포함 조건이 적힌 견적을 받습니다.</li><li>입금 후 예약이 확정되면 바우처를 받습니다.</li></ol><p>${escapeHtml(pricing.howTo)} ${escapeHtml(pricing.reply)}</p></section>
-      <section class="guide-group dn-faq" id="dn-faq"><h2>다낭 골프 자주 묻는 질문</h2>${danangFaq.map(([q, a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join("")}</section>
+      <section class="guide-group" id="region-courses"><h2>${hub.range} <span>${list.length}곳</span></h2><p>${hub.coursesLead}</p><div class="course-grid${list.length === 4 ? " dn-grid-2x2" : ""}">${list.map((course) => courseCard(course, { price: false, compare: false })).join("")}</div></section>
+      <section class="guide-group course-guide" id="region-airport"><h2>${hub.airport}에서 골프장까지</h2><div class="table-scroll"><table class="airport-table"><caption>평소 교통 기준 차량 이동 시간입니다. 출퇴근 시간·비 오는 날에는 더 걸릴 수 있습니다.</caption><thead><tr><th scope="col">골프장</th><th scope="col">지역</th><th scope="col">규모</th><th scope="col">공항에서 이동</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+      <section class="guide-group dn-stay" id="dn-stay"><h2>${hub.stayTitle}</h2><p>${hub.stayLead}</p><div class="dn-cards">${hub.stays.map((s) => `<article class="dn-card"><img src="${photos}/${s.img}" width="900" height="600" loading="lazy" decoding="async" alt="${s.alt}"><div><p class="dn-tag">${s.tag}</p><h3>${s.title}</h3><p>${s.text}</p><p class="dn-who">이런 분께: ${s.who}</p></div></article>`).join("")}</div><p>${hub.stayMore}</p></section>
+      <section class="guide-group dn-car" id="dn-car"><h2>${hub.carTitle}</h2><p>${hub.carLead}</p><div class="dn-cars">${hub.cars.map((c) => `<article class="dn-car-item"><img src="/assets/images/${c.img}" width="1200" height="900" loading="lazy" decoding="async" alt="${c.title} 차량"><h3>${c.title}</h3><p>${c.text}</p></article>`).join("")}</div><p><a class="text-link" href="/rent">상황별 차량 보기 →</a></p></section>
+      <section class="guide-group course-guide" id="region-plans"><h2>${hub.short} 골프 일정 예시</h2><div class="dn-plans">${hub.plans.map(([name, days]) => `<article><h3>${name}</h3><ol>${days.map((day) => `<li>${day}</li>`).join("")}</ol></article>`).join("")}</div><p>항공편·인원에 맞춰 골프장 순서와 티오프를 바꿔 드립니다. 위 일정은 예시입니다.</p></section>
+      <section class="guide-group course-guide" id="region-price"><h2>${hub.short} 골프 요금 안내</h2><p>${escapeHtml(pricingSummary)}</p><p>${escapeHtml(pricing.split)} 골프·숙소·차량을 함께 물으시면 한 장의 견적으로 받아 볼 수 있습니다.</p></section>
+      <section class="guide-group course-guide" id="region-booking"><h2>${hub.short} 골프 예약 순서</h2><ol><li>날짜·인원·희망 골프장(또는 "추천")·숙소 종류를 카카오톡으로 보냅니다.</li><li>가능한 티타임과 숙소·차량, 포함 조건이 적힌 견적을 받습니다.</li><li>입금 후 예약이 확정되면 바우처를 받습니다.</li></ol><p>${escapeHtml(pricing.howTo)} ${escapeHtml(pricing.reply)}</p></section>
+      <section class="guide-group dn-faq" id="dn-faq"><h2>${hub.short} 골프 자주 묻는 질문</h2>${hub.faq.map(([q, a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join("")}</section>
       <section class="guide-group"><h2>${board.name} 골프 글 <span>${items.length}</span></h2>${items.length ? `<ul class="guide-list">${items.map((item) => `<li><a href="${item.href}"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.text || "")}</span></a></li>`).join("")}</ul>` : ""}</section>
       <section class="guide-group"><h2>다른 지역 골프</h2><div class="guide-jump">${others}</div></section>
     </section>`;
-  const title = `다낭 골프 — 골프장 ${list.length}곳 예약·풀빌라·차량 한 번에`;
-  const description = `다낭·호이안 골프장 ${list.length}곳의 공항 이동시간과 예약 방법, 다낭 풀빌라·호텔, 공항·골프장 차량까지 한국어로 한 번에 상담합니다. 견적은 날짜·인원에 맞춰 카카오톡으로 드립니다.`;
-  return layout({ title, description, pathname: `/regions/${board.key}.html`, active: "regions", content, image: "danang/hero-hoiana-1280.webp", schema: [breadcrumbSchema([["홈", "/"], ["지역별 골프", "/regions"], [board.name, `/regions/${board.key}.html`]]), faqSchema(danangFaq), { "@context": "https://schema.org", "@type": "ItemList", name: `${board.name} 골프장 ${list.length}곳`, itemListElement: list.map((course, i) => ({ "@type": "ListItem", position: i + 1, name: course.name, url: `${site.siteUrl}/golf/${course.slug}.html` })) }] });
+  const title = `${hub.short} 골프 — 골프장 ${list.length}곳 예약·${hub.stayWord.split("·")[0]}·차량 한 번에`;
+  const description = `${hub.range} ${list.length}곳의 공항 이동시간과 예약 방법, ${hub.short} ${hub.stayWord}, 공항·골프장 차량까지 한국어로 한 번에 상담합니다. 견적은 날짜·인원에 맞춰 카카오톡으로 드립니다.`;
+  return layout({ title, description, pathname: `/regions/${board.key}.html`, active: "regions", content, image: `${board.key}/${file}-1280.webp`, schema: [breadcrumbSchema([["홈", "/"], ["지역별 골프", "/regions"], [board.name, `/regions/${board.key}.html`]]), faqSchema(hub.faq), { "@context": "https://schema.org", "@type": "ItemList", name: `${board.name} 골프장 ${list.length}곳`, itemListElement: list.map((course, i) => ({ "@type": "ListItem", position: i + 1, name: course.name, url: `${site.siteUrl}/golf/${course.slug}.html` })) }] });
 }
 
 function regionBoardPage(board) {
-  if (board.key === "danang") return danangPage(board);
+  if (regionHubs[board.key]) return regionHubPage(board);
   const items = regionBoardItems(board);
   const courseCount = courses.filter((course) => boardOf(course) === board.key).length;
   // 12-03 전체점검 1주차 7번: 권역(홈·/golf, 예: 호치민권 15)과 게시판(예: 호치민 12) 숫자가 달라 보임 → 제목에 범위를 적는다.
