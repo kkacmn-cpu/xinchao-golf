@@ -304,11 +304,11 @@ export const courseGuides = {
     related: ["dalat-1200-invitation-booking-guide.html", "guide/dalat-golf-2-night-3-day-two-course-schedule.html"]
   },
   "vinpearl-golf-phu-quoc": {
-    checkedAt: "2026-11-14",
+    checkedAt: "2026-12-07",
     sources: [["빈펄 골프 푸꾸옥 공식 소개", "https://vinpearl.com/en/vinpearl-golf-phu-quoc"]],
     faqs: [
       ["푸꾸옥 도착 당일에 빈펄 골프를 칠 수 있나요?", "공항에서 섬 북쪽 골프장까지 차량 35~50분이 걸립니다. 오전 도착 항공이라면 오후 티오프를 검토할 수 있지만, 항공 지연과 체크인 시간을 생각해 대체 시간도 함께 정해 두세요."],
-      ["빈펄 푸꾸옥은 몇 홀인가요?", "빈펄 골프 푸꾸옥은 27홀로 운영됩니다. 18홀로 적은 오래된 자료도 있으니 예약할 때 실제 배정 코스와 이용 홀 수를 확정서에서 확인하세요."]
+      ["빈펄 푸꾸옥은 몇 홀인가요?", "빈펄 공식 코스 안내는 7,038야드·파72의 18홀 코스로 소개합니다. 예약할 때 이용 홀 수와 티오프를 확정서에서 함께 확인하세요."]
     ],
     related: ["vinpearl-golf-phu-quoc-booking-checklist.html", "guide/vinpearl-phu-quoc-arrival-day-3pm-tee-window.html"]
   },
