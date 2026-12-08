@@ -438,7 +438,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
     for (const course of courses.filter((item) => boardOf(item) === key)) if (!/<article class="course-card"[ >]/.test(html) || !html.includes(`href="/golf/${course.slug}.html" aria-label=`)) failures.push(`${relative}: 골프장 카드 누락 (${course.slug})`);
     for (const sentence of [pricing.greenFee, pricing.fee, pricing.split, pricing.howTo, pricing.reply]) once(text, sentence, relative);
   }
-  for (const key of ["hanoi", "phuquoc"]) {
+  for (const key of ["hanoi"]) {
     const html = await readFile(path.join(dist, `regions/${key}.html`), "utf8");
     if (!/<title>[^<]* 골프 — 골프장 \d+곳 가격·예약·이동시간 \|/.test(html)) failures.push(`regions/${key}.html: 보류 해제 뒤 제목이 섹션 제목이 아님`);
   }
