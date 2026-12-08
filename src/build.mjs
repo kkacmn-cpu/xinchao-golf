@@ -513,6 +513,7 @@ function golfIndexPage() {
         <button class="filter-button is-active" type="button" data-filter="all">전체 ${courses.length}</button>
         ${golfAreas.filter((area) => courses.some((course) => course.area === area.key)).map((area) => `<button class="filter-button" type="button" data-filter="${area.key}">${escapeHtml(area.name)} ${courses.filter((course) => course.area === area.key).length}</button>`).join("")}
       </div>
+      <p class="ranking-line">어디부터 볼지 고민이면 구글 후기 수와 평점으로 줄 세운 <a href="${rankingPath}">베트남 골프장 순위 TOP 10</a>을 먼저 보세요.</p>
       <div id="course-list">${areaSections}</div>
     </section>
     <section class="section section-tint" id="airport-times"><div class="shell">
@@ -842,6 +843,16 @@ const regionBoards = [
   { key: "dalat", sections: true, name: "달랏", lead: "달랏 골프장 예약과 일정 글을 모았습니다.", words: ["달랏"] },
 ];
 
+// 12-08 총괄(검색 노출 원인 파일 초안 1): 순위 글로 가는 안쪽 링크. 쪽마다 1개. 다낭·호치민 쪽은 글 목록에 이미 있어 넣지 않는다.
+const rankingPath = "/guide/vietnam-golf-course-ranking-google-reviews.html";
+const rankingLines = {
+  hanoi: `롱비엔·피닉스·땀다오·스카이레이크가 구글 후기 수로 몇 위인지는 <a href="${rankingPath}">베트남 골프장 순위 TOP 10</a>에서 볼 수 있습니다.`,
+  vungtau: `호짬 더 블러프스가 구글 평점으로 몇 위인지는 <a href="${rankingPath}">베트남 골프장 순위 TOP 10</a>에서 볼 수 있습니다.`,
+  nhatrang: `빈펄 나트랑과 KN 골프 링크스가 구글 평점으로 몇 위인지는 <a href="${rankingPath}">베트남 골프장 순위 TOP 10</a>에서 볼 수 있습니다.`,
+  phuquoc: `빈펄 푸꾸옥이 구글 평점으로 몇 위인지는 <a href="${rankingPath}">베트남 골프장 순위 TOP 10</a>에서 볼 수 있습니다.`,
+};
+const rankingLine = (key) => (rankingLines[key] ? `<p class="ranking-line">${rankingLines[key]}</p>` : "");
+
 // 게시판 숫자의 범위: 다른 권역을 더했으면 "(하이퐁·하롱 8곳 포함)", 권역 일부를 다른 게시판으로 뺐으면 "(붕따우 3곳 제외)"·"(호치민권 15곳 중)".
 function boardScope(board) {
   const mine = courses.filter((course) => boardOf(course) === board.key);
@@ -882,7 +893,7 @@ function regionKeywordSections(board) {
   if (!list.length) return "";
   const hasFloor = list.some((course) => floorOf(course));
   const rows = list.map((course) => `<tr><th scope="row"><a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a></th><td>${escapeHtml(course.region)}</td><td>${escapeHtml(course.holes)}</td><td>${escapeHtml(airportShort(course))}에서 <strong>${escapeHtml(course.drive)}</strong>${course.driveKm ? ` <small>(${escapeHtml(course.driveKm)})</small>` : ""}</td>${hasFloor ? `<td class="floor-cell">${floorOf(course) ? `<strong>${dec(floorOf(course).man, nextOf(course)?.man)}만 원~</strong>` : "견적 문의"}</td>` : ""}</tr>`).join("");
-  return `<section class="guide-group" id="region-courses"><h2>${board.name} 골프장 <span>${list.length}곳</span></h2>${boardScope(board) ? `<p class="board-scope">${boardScope(board).trim().replace(/^\(|\)$/g, "")}</p>` : ""}${vungtau}<div class="course-grid">${list.map(courseCard).join("")}</div>${priceBasis(list)}</section>
+  return `<section class="guide-group" id="region-courses"><h2>${board.name} 골프장 <span>${list.length}곳</span></h2>${boardScope(board) ? `<p class="board-scope">${boardScope(board).trim().replace(/^\(|\)$/g, "")}</p>` : ""}${vungtau}<div class="course-grid">${list.map(courseCard).join("")}</div>${priceBasis(list)}${rankingLine(board.key)}</section>
     <section class="guide-group course-guide" id="region-airport"><h2>${board.name} 골프장 이동시간</h2><div class="table-scroll"><table class="airport-table"><caption>평소 교통 기준 이동 시간입니다. 출퇴근 시간·주말·비 오는 날에는 더 걸릴 수 있습니다.</caption><thead><tr><th scope="col">골프장</th><th scope="col">지역</th><th scope="col">규모</th><th scope="col">공항에서 이동</th>${hasFloor ? '<th scope="col">1인 1라운드</th>' : ""}</tr></thead><tbody>${rows}</tbody></table></div><p>도착일 라운드는 입국 심사·짐 찾기 시간을 더해 티오프를 잡으세요. 골프장 왕복 차량은 <a href="/services/vehicle.html">차량 상담</a>, 하루 동선은 <a href="/golf-itinerary">일정 짜기 글 모음</a>에서 볼 수 있습니다.</p></section>
     <section class="guide-group course-guide" id="region-price"><h2>${board.name} 골프 가격 안내</h2>${hasFloor ? (() => { const m = list.map(floorOf).filter(Boolean).map((f) => f.man); const nm = decLive ? m : list.map(nextOf).filter(Boolean).map((f) => f.man); return `<p class="region-floor">${decLabel(" · ")}${board.name} 골프장 1인 1라운드 <strong>${dec(Math.min(...m), Math.min(...nm))}만~${dec(Math.max(...m), Math.max(...nm))}만 원대부터</strong>입니다. ${floorNote}</p>`; })() : ""}<p>${escapeHtml(pricingSummary)}</p><p>${escapeHtml(pricing.split)} 골프장끼리 비교할 때는 같은 날짜·인원·홀 수·티타임으로 견적을 받으세요. 골프장별 확인 항목은 <a href="/golf-price">골프장별 가격 글 모음</a>에 정리했습니다.</p></section>
     <section class="guide-group course-guide" id="region-booking"><h2>${board.name} 골프 예약 방법</h2><ol><li>날짜·인원·홀 수·희망 골프장과 티타임을 카카오톡으로 보냅니다.</li><li>가능한 티타임과 포함 조건, 견적을 확인합니다.</li><li>입금 후 예약이 확정되면 바우처를 받습니다.</li></ol><p>${escapeHtml(pricing.howTo)} ${escapeHtml(pricing.reply)} <a href="/golf-booking">예약 방법 글 모음</a></p></section>`;
@@ -1029,7 +1040,7 @@ function regionHubPage(board) {
     <section class="section shell dn-page">
       <ul class="dn-facts" aria-label="${hub.short} 상담 범위"><li><strong>골프장 ${list.length}곳</strong><span>${hub.scope}</span></li><li><strong>${hub.near[0]}</strong><span>${hub.near[1]}</span></li><li><strong>숙소·차량</strong><span>${hub.stayWord}·공항 픽업</span></li></ul>
       <nav class="dn-jump" aria-label="이 쪽 차례"><a href="#region-courses">골프장</a><a href="#dn-stay">숙소</a><a href="#dn-car">차량</a><a href="#region-plans">일정 예시</a><a href="#region-booking">예약 순서</a></nav>
-      <section class="guide-group" id="region-courses"><h2>${hub.range} <span>${list.length}곳</span></h2><p>${hub.coursesLead}</p><div class="course-grid${list.length === 4 ? " dn-grid-2x2" : list.length === 2 ? " dn-grid-2x2 dn-full-text" : ""}">${list.map((course) => courseCard(course, { price: false, compare: false })).join("")}</div></section>
+      <section class="guide-group" id="region-courses"><h2>${hub.range} <span>${list.length}곳</span></h2><p>${hub.coursesLead}</p><div class="course-grid${list.length === 4 ? " dn-grid-2x2" : list.length === 2 ? " dn-grid-2x2 dn-full-text" : ""}">${list.map((course) => courseCard(course, { price: false, compare: false })).join("")}</div>${rankingLine(board.key)}</section>
       <section class="guide-group course-guide" id="region-airport"><h2>${hub.airport}에서 골프장까지</h2><div class="table-scroll"><table class="airport-table"><caption>평소 교통 기준 차량 이동 시간입니다. 출퇴근 시간·비 오는 날에는 더 걸릴 수 있습니다.</caption><thead><tr><th scope="col">골프장</th><th scope="col">지역</th><th scope="col">규모</th><th scope="col">공항에서 이동</th></tr></thead><tbody>${rows}</tbody></table></div></section>
       <section class="guide-group dn-stay" id="dn-stay"><h2>${hub.stayTitle}</h2><p>${hub.stayLead}</p><div class="dn-cards">${hub.stays.map((s) => `<article class="dn-card"><img src="${photos}/${s.img}" width="900" height="600" loading="lazy" decoding="async" alt="${s.alt}"><div><p class="dn-tag">${s.tag}</p><h3>${s.title}</h3><p>${s.text}</p><p class="dn-who">이런 분께: ${s.who}</p></div></article>`).join("")}</div><p>${hub.stayMore}</p></section>
       <section class="guide-group dn-car" id="dn-car"><h2>${hub.carTitle}</h2><p>${hub.carLead}</p><div class="dn-cars">${hub.cars.map((c) => `<article class="dn-car-item"><img src="/assets/images/${c.img}" width="1200" height="900" loading="lazy" decoding="async" alt="${c.title} 차량"><h3>${c.title}</h3><p>${c.text}</p></article>`).join("")}</div><p><a class="text-link" href="/rent">상황별 차량 보기 →</a></p></section>
@@ -1400,7 +1411,7 @@ function guideIndexPage() {
     const items = guides.filter((guide) => guide.category === category);
     return `<section class="guide-group" id="guide-${guideCategories.indexOf(category) + 1}"><h2>${category} <span>${items.length}</span></h2><ul class="guide-list">${items.map((guide) => `<li><a href="/guide/${guide.slug}.html"><strong>${escapeHtml(guide.title)}</strong><span>${escapeHtml(guide.sub)}</span></a></li>`).join("")}</ul></section>`;
   }).join("");
-  const content = `<section class="page-hero"><div class="shell"><p class="eyebrow">예약 가이드</p><h1>베트남 골프 예약 가이드</h1><p>예약 준비, 일정 짜기, 비용 확인까지 상담 전에 알아두면 좋은 내용을 모았습니다.</p><div class="guide-jump">${guideCategories.map((category, index) => `<a class="button button-quiet" href="#guide-${index + 1}">${category}</a>`).join("")}</div></div></section><section class="section shell"><section class="guide-group"><h2>주제별로 모아 보기</h2><ul class="guide-list">${topicHubs.map((hub) => `<li><a href="${hub.path}"><em>${hub.category} ${guides.filter((guide) => guide.category === hub.category).length}개 글</em><strong>${escapeHtml(hub.title)}</strong><span>${escapeHtml(hub.lead)}</span></a></li>`).join("")}</ul></section>${sections}</section><section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">찾는 내용이 없나요?</p><h2>날짜와 인원만 알려주세요</h2><p>골프장과 차량·숙소를 함께 확인합니다.</p></div><button class="button button-light js-consult" type="button" data-interest="골프 예약 가이드 상담">상담하기</button></div></section>`;
+  const content = `<section class="page-hero"><div class="shell"><p class="eyebrow">예약 가이드</p><h1>베트남 골프 예약 가이드</h1><p>예약 준비, 일정 짜기, 비용 확인까지 상담 전에 알아두면 좋은 내용을 모았습니다.</p><div class="guide-jump">${guideCategories.map((category, index) => `<a class="button button-quiet" href="#guide-${index + 1}">${category}</a>`).join("")}</div></div></section><section class="section shell"><section class="guide-group"><h2>주제별로 모아 보기</h2><ul class="guide-list">${topicHubs.map((hub) => `<li><a href="${hub.path}"><em>${hub.category} ${guides.filter((guide) => guide.category === hub.category).length}개 글</em><strong>${escapeHtml(hub.title)}</strong><span>${escapeHtml(hub.lead)}</span></a></li>`).join("")}<li><a href="${rankingPath}"><em>골프장 고르기</em><strong>베트남 골프장 순위 TOP 10</strong><span>구글 지도 후기 수와 평점, 두 가지로 줄 세운 표입니다.</span></a></li></ul></section>${sections}</section><section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">찾는 내용이 없나요?</p><h2>날짜와 인원만 알려주세요</h2><p>골프장과 차량·숙소를 함께 확인합니다.</p></div><button class="button button-light js-consult" type="button" data-interest="골프 예약 가이드 상담">상담하기</button></div></section>`;
   return layout({ title: "베트남 골프 예약 가이드", description: "베트남 골프 예약 가이드: 예약 준비(영문명·티오프·바우처), 일정 짜기(항공·도착일·출국일 라운드), 비용 확인(그린피 포함 항목·취소수수료)을 주제별로 모았습니다. 상담 전에 확인할 순서대로 읽어 보세요.", pathname: "/guide", active: "guide", content });
 }
 
