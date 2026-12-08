@@ -1423,7 +1423,10 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .dn-facts li{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--ivory)}
 .dn-facts strong{display:block;font-size:1.2rem;font-weight:800;color:var(--forest)}
 .dn-facts span{display:block;margin-top:4px;font-size:15px;color:var(--muted)}
-.dn-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.dn-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 32px}
+.dn-hero .hero-x-lead span{white-space:nowrap}
+.dn-plans+p{margin-top:16px}
+@media (min-width:761px){.course-grid.dn-grid-2x2{grid-template-columns:repeat(2,1fr)}}
 .dn-jump a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--forest);font-weight:600;text-decoration:none;font-size:15px}
 .dn-cards,.dn-cars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
 .dn-card,.dn-car-item{margin:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
