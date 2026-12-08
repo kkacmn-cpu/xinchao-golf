@@ -979,6 +979,33 @@ const regionHubs = {
       ["골프백이 많은데 차량은 어떻게 고르나요?", "2명과 골프백 2개면 7인승, 3명 이상이면 짐 공간이 넉넉한 16인승이 기본입니다. 고급 차량을 원하시면 리무진 밴으로 바꿀 수 있고, 17명부터는 16인승 여러 대로 나눕니다."],
     ],
   },
+  // 12-08: 첫 화면은 골프장사진\Eschuri Vũng Bầu 실사(조감도 2장은 안 씀), 숙소 사진은 호텔 리스트\Phu Quoc(빈홀리데이 피에스타·선셋비치·오션펄). 푸꾸옥 풀빌라 실사는 없어 풀빌라를 내세우지 않는다.
+  phuquoc: {
+    dim: true, short: "푸꾸옥", scope: "푸꾸옥 북쪽", range: "푸꾸옥 골프장", kicker: "푸꾸옥 골프 · 한국어 상담", stayWord: "호텔·리조트",
+    hero: { file: "hero-eschuri", m: [1200, 1500], alt: "푸꾸옥 에스츄리 붕바우 골프장 페어웨이와 바다 노을" },
+    near: ["공항 35~50분", "빈펄 골프 푸꾸옥"],
+    coursesLead: "숲 사이로 치는 빈펄, 바닷가에서 노을을 보며 치는 에스츄리 붕바우. 두 곳 모두 섬 북쪽에 있어 하루씩 나눠 치기 좋습니다. 카드를 누르면 코스·이동시간·확인할 점을 볼 수 있습니다.",
+    airport: "푸꾸옥 공항",
+    stayTitle: "푸꾸옥 숙소 — 섬 북쪽·즈엉동", stayLead: "골프장은 섬 북쪽, 야시장과 식당이 많은 즈엉동은 섬 가운데 서쪽입니다. 골프 이동을 줄이려면 북쪽, 저녁 식사와 야시장을 즐기려면 즈엉동이 편합니다.",
+    stays: [
+      { img: "hotel-twin.webp", alt: "빈홀리데이 피에스타 푸꾸옥 트윈룸", tag: "섬 북쪽", title: "골프장 쪽 트윈룸", text: "친구끼리 침대를 따로 쓰고, 아침 티오프에 맞추기 좋은 위치입니다. 사진은 빈홀리데이 피에스타 푸꾸옥.", who: "2~4명 골프 위주" },
+      { img: "hotel-sea.webp", alt: "선셋비치 리조트 푸꾸옥 바다 전망 객실", tag: "즈엉동 바다 쪽", title: "바다가 보이는 방", text: "부부·가족 일정은 바다 전망 객실과 조식을 함께 비교합니다. 사진은 선셋비치 리조트.", who: "부부·가족" },
+      { img: "hotel-pool.webp", alt: "푸꾸옥 오션펄 호텔 야외 수영장", tag: "즈엉동 수영장", title: "수영장 있는 호텔", text: "라운드 안 하는 일행이 낮에 쉴 곳이 필요할 때 봅니다. 사진은 푸꾸옥 오션펄 호텔.", who: "골프 안 치는 일행이 있을 때" },
+    ],
+    stayMore: `부모님과 함께라면 <a href="/guide/phu-quoc-parents-golf-stay.html">푸꾸옥 부모님 골프여행 숙소 글</a>에서 방 나누는 방법을 볼 수 있습니다.`,
+    carTitle: "푸꾸옥 차량 — 공항·골프장·즈엉동", carLead: "골프장 두 곳이 공항에서 섬 북쪽으로 올라간 곳에 있어 공항 픽업과 골프장 왕복부터 정합니다. 야시장·빈원더스 이동도 한 차량 일정으로 묶습니다.",
+    cars: hubCars("가족·접대 일정. 공항 픽업과 섬 안 이동."),
+    plans: [
+      ["2박 4일 · 2라운드", ["1일차 밤 도착, 숙소 체크인", "2일차 오전 빈펄, 저녁 즈엉동 야시장", "3일차 오후 에스츄리 붕바우, 저녁 식사 뒤 밤에 공항으로", "4일차 새벽 비행기로 출국"]],
+      ["3박 5일 · 2라운드 + 쉬는 날", ["1일차 밤 도착, 숙소 체크인", "2일차 오전 빈펄, 오후 휴식", "3일차 빈원더스·사파리 또는 바다", "4일차 오후 에스츄리 붕바우, 저녁 식사 뒤 밤에 공항으로", "5일차 새벽 비행기로 출국"]],
+    ],
+    faq: [
+      ["푸꾸옥에 도착한 날에도 골프를 칠 수 있나요?", "빈펄은 공식 안내 티타임이 오전 6시부터 오후 3시까지이고 공항에서 차로 35~50분 걸립니다. 오전에 도착하는 항공편이면 오후 티오프를 알아볼 수 있습니다. 입국 심사와 골프백 찾는 시간을 더해야 하니 항공편 도착 시각을 같이 알려 주세요."],
+      ["빈펄과 에스츄리 붕바우는 어떻게 다른가요?", "빈펄은 숲 사이를 지나는 18홀 파72 코스이고, 에스츄리 붕바우는 2024년에 문을 연 바닷가 18홀 코스입니다. 에스츄리는 조명이 있어 늦은 오후나 야간 라운드도 물어볼 수 있습니다. 야간 운영 날짜와 티타임은 예약 날짜 기준으로 확인해 드립니다."],
+      ["빈펄 리조트에 묵지 않아도 빈펄 골프를 예약할 수 있나요?", "숙박과 골프 예약은 따로 확인합니다. 묵는 곳과 날짜·인원을 알려 주시면 외부 투숙객 조건으로 가능한 티타임을 확인해 드립니다."],
+      ["골프백이 많은데 차량은 어떻게 고르나요?", "2명과 골프백 2개면 7인승, 3명 이상이면 짐 공간이 넉넉한 16인승이 기본입니다. 고급 차량을 원하시면 리무진 밴으로 바꿀 수 있고, 17명부터는 16인승 여러 대로 나눕니다."],
+    ],
+  },
 };
 
 function regionHubPage(board) {
@@ -989,7 +1016,7 @@ function regionHubPage(board) {
   const items = regionBoardItems(board);
   const others = regionBoards.filter((item) => item.key !== board.key).map((item) => `<a class="button button-quiet" href="/regions/${item.key}.html">${item.name}</a>`).join("");
   const rows = list.map((course) => `<tr><th scope="row"><a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a></th><td>${escapeHtml(course.region)}</td><td>${escapeHtml(course.holes)}</td><td>${escapeHtml(airportShort(course))}에서 <strong>${escapeHtml(course.drive)}</strong>${course.driveKm ? ` <small>(${escapeHtml(course.driveKm)})</small>` : ""}</td></tr>`).join("");
-  const content = `<section class="hero-x dn-hero" aria-labelledby="dn-title">
+  const content = `<section class="hero-x dn-hero${hub.dim ? " dn-dim" : ""}" aria-labelledby="dn-title">
       <picture class="hero-photo"><source media="(max-width: 760px)" srcset="${photos}/${file}-m.webp" width="${m[0]}" height="${m[1]}"><source media="(min-width: 761px)" srcset="${photos}/${file}-1920.webp" width="1920" height="1080"><img src="${photos}/${file}-1920.webp" width="1920" height="1080" fetchpriority="high" alt="${alt}"></picture>
       <div class="shell hero-x-inner">
         <p class="hero-x-kicker">${hub.kicker}</p>
@@ -1002,7 +1029,7 @@ function regionHubPage(board) {
     <section class="section shell dn-page">
       <ul class="dn-facts" aria-label="${hub.short} 상담 범위"><li><strong>골프장 ${list.length}곳</strong><span>${hub.scope}</span></li><li><strong>${hub.near[0]}</strong><span>${hub.near[1]}</span></li><li><strong>숙소·차량</strong><span>${hub.stayWord}·공항 픽업</span></li></ul>
       <nav class="dn-jump" aria-label="이 쪽 차례"><a href="#region-courses">골프장</a><a href="#dn-stay">숙소</a><a href="#dn-car">차량</a><a href="#region-plans">일정 예시</a><a href="#region-booking">예약 순서</a></nav>
-      <section class="guide-group" id="region-courses"><h2>${hub.range} <span>${list.length}곳</span></h2><p>${hub.coursesLead}</p><div class="course-grid${list.length === 4 ? " dn-grid-2x2" : ""}">${list.map((course) => courseCard(course, { price: false, compare: false })).join("")}</div></section>
+      <section class="guide-group" id="region-courses"><h2>${hub.range} <span>${list.length}곳</span></h2><p>${hub.coursesLead}</p><div class="course-grid${list.length === 4 ? " dn-grid-2x2" : list.length === 2 ? " dn-grid-2x2 dn-full-text" : ""}">${list.map((course) => courseCard(course, { price: false, compare: false })).join("")}</div></section>
       <section class="guide-group course-guide" id="region-airport"><h2>${hub.airport}에서 골프장까지</h2><div class="table-scroll"><table class="airport-table"><caption>평소 교통 기준 차량 이동 시간입니다. 출퇴근 시간·비 오는 날에는 더 걸릴 수 있습니다.</caption><thead><tr><th scope="col">골프장</th><th scope="col">지역</th><th scope="col">규모</th><th scope="col">공항에서 이동</th></tr></thead><tbody>${rows}</tbody></table></div></section>
       <section class="guide-group dn-stay" id="dn-stay"><h2>${hub.stayTitle}</h2><p>${hub.stayLead}</p><div class="dn-cards">${hub.stays.map((s) => `<article class="dn-card"><img src="${photos}/${s.img}" width="900" height="600" loading="lazy" decoding="async" alt="${s.alt}"><div><p class="dn-tag">${s.tag}</p><h3>${s.title}</h3><p>${s.text}</p><p class="dn-who">이런 분께: ${s.who}</p></div></article>`).join("")}</div><p>${hub.stayMore}</p></section>
       <section class="guide-group dn-car" id="dn-car"><h2>${hub.carTitle}</h2><p>${hub.carLead}</p><div class="dn-cars">${hub.cars.map((c) => `<article class="dn-car-item"><img src="/assets/images/${c.img}" width="1200" height="900" loading="lazy" decoding="async" alt="${c.title} 차량"><h3>${c.title}</h3><p>${c.text}</p></article>`).join("")}</div><p><a class="text-link" href="/rent">상황별 차량 보기 →</a></p></section>

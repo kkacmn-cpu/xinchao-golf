@@ -1458,3 +1458,9 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
   .dn-hero h1{font-size:2.1rem}
   .dn-hero .hero-x-actions{gap:10px}
 }
+/* 12-08 푸꾸옥: 밝은 노을·나무 줄 위 작은 글자가 흐려 그라데이션을 글자 자리부터 진하게 */
+.dn-dim .hero-x-kicker,.dn-dim .hero-x-lead{color:#fff;opacity:1;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 12px rgba(0,0,0,.55)}
+@media (max-width:760px){.dn-dim.hero-x::after{background:linear-gradient(180deg,rgba(10,16,13,.3) 0%,rgba(10,16,13,0) 18%,rgba(10,16,13,0) 30%,rgba(10,16,13,.42) 46%,rgba(10,16,13,.5) 68%,rgba(10,16,13,.62) 100%)}}
+@media (min-width:761px){.dn-dim.hero-x::after{background:linear-gradient(90deg,rgba(10,16,13,.5) 0%,rgba(10,16,13,.42) 22%,rgba(10,16,13,0) 52%),linear-gradient(180deg,rgba(10,16,13,.36) 0%,rgba(10,16,13,0) 24%,rgba(10,16,13,0) 46%,rgba(10,16,13,.5) 76%,rgba(10,16,13,.72) 100%)}}
+/* 카드가 2장뿐인 지역: 설명을 두 줄에서 자르지 않음 */
+.dn-full-text .card-body > p:not(.english-name){display:block;overflow:visible;-webkit-line-clamp:none}
