@@ -996,8 +996,8 @@ const regionHubs = {
     carTitle: "푸꾸옥 차량 — 공항·골프장·즈엉동", carLead: "골프장 두 곳이 공항에서 섬 북쪽으로 올라간 곳에 있어 공항 픽업과 골프장 왕복부터 정합니다. 야시장·빈원더스 이동도 한 차량 일정으로 묶습니다.",
     cars: hubCars("가족·접대 일정. 공항 픽업과 섬 안 이동."),
     plans: [
-      ["2박 4일 · 2라운드", ["1일차 밤 도착, 숙소 체크인", "2일차 오전 빈펄, 저녁 즈엉동 야시장", "3일차 오후 에스츄리 붕바우, 라운드 뒤 공항", "4일차 새벽 출국"]],
-      ["3박 5일 · 2라운드 + 쉬는 날", ["1일차 밤 도착, 숙소 체크인", "2일차 오전 빈펄, 오후 휴식", "3일차 빈원더스·사파리 또는 바다", "4일차 오후 에스츄리 붕바우, 라운드 뒤 공항", "5일차 새벽 출국"]],
+      ["2박 4일 · 2라운드", ["1일차 밤 도착, 숙소 체크인", "2일차 오전 빈펄, 저녁 즈엉동 야시장", "3일차 오후 에스츄리 붕바우, 저녁 식사 뒤 밤에 공항으로", "4일차 새벽 비행기로 출국"]],
+      ["3박 5일 · 2라운드 + 쉬는 날", ["1일차 밤 도착, 숙소 체크인", "2일차 오전 빈펄, 오후 휴식", "3일차 빈원더스·사파리 또는 바다", "4일차 오후 에스츄리 붕바우, 저녁 식사 뒤 밤에 공항으로", "5일차 새벽 비행기로 출국"]],
     ],
     faq: [
       ["푸꾸옥에 도착한 날에도 골프를 칠 수 있나요?", "빈펄은 공식 안내 티타임이 오전 6시부터 오후 3시까지이고 공항에서 차로 35~50분 걸립니다. 오전에 도착하는 항공편이면 오후 티오프를 알아볼 수 있습니다. 입국 심사와 골프백 찾는 시간을 더해야 하니 항공편 도착 시각을 같이 알려 주세요."],
@@ -1029,7 +1029,7 @@ function regionHubPage(board) {
     <section class="section shell dn-page">
       <ul class="dn-facts" aria-label="${hub.short} 상담 범위"><li><strong>골프장 ${list.length}곳</strong><span>${hub.scope}</span></li><li><strong>${hub.near[0]}</strong><span>${hub.near[1]}</span></li><li><strong>숙소·차량</strong><span>${hub.stayWord}·공항 픽업</span></li></ul>
       <nav class="dn-jump" aria-label="이 쪽 차례"><a href="#region-courses">골프장</a><a href="#dn-stay">숙소</a><a href="#dn-car">차량</a><a href="#region-plans">일정 예시</a><a href="#region-booking">예약 순서</a></nav>
-      <section class="guide-group" id="region-courses"><h2>${hub.range} <span>${list.length}곳</span></h2><p>${hub.coursesLead}</p><div class="course-grid${list.length === 4 || list.length === 2 ? " dn-grid-2x2" : ""}">${list.map((course) => courseCard(course, { price: false, compare: false })).join("")}</div></section>
+      <section class="guide-group" id="region-courses"><h2>${hub.range} <span>${list.length}곳</span></h2><p>${hub.coursesLead}</p><div class="course-grid${list.length === 4 ? " dn-grid-2x2" : list.length === 2 ? " dn-grid-2x2 dn-full-text" : ""}">${list.map((course) => courseCard(course, { price: false, compare: false })).join("")}</div></section>
       <section class="guide-group course-guide" id="region-airport"><h2>${hub.airport}에서 골프장까지</h2><div class="table-scroll"><table class="airport-table"><caption>평소 교통 기준 차량 이동 시간입니다. 출퇴근 시간·비 오는 날에는 더 걸릴 수 있습니다.</caption><thead><tr><th scope="col">골프장</th><th scope="col">지역</th><th scope="col">규모</th><th scope="col">공항에서 이동</th></tr></thead><tbody>${rows}</tbody></table></div></section>
       <section class="guide-group dn-stay" id="dn-stay"><h2>${hub.stayTitle}</h2><p>${hub.stayLead}</p><div class="dn-cards">${hub.stays.map((s) => `<article class="dn-card"><img src="${photos}/${s.img}" width="900" height="600" loading="lazy" decoding="async" alt="${s.alt}"><div><p class="dn-tag">${s.tag}</p><h3>${s.title}</h3><p>${s.text}</p><p class="dn-who">이런 분께: ${s.who}</p></div></article>`).join("")}</div><p>${hub.stayMore}</p></section>
       <section class="guide-group dn-car" id="dn-car"><h2>${hub.carTitle}</h2><p>${hub.carLead}</p><div class="dn-cars">${hub.cars.map((c) => `<article class="dn-car-item"><img src="/assets/images/${c.img}" width="1200" height="900" loading="lazy" decoding="async" alt="${c.title} 차량"><h3>${c.title}</h3><p>${c.text}</p></article>`).join("")}</div><p><a class="text-link" href="/rent">상황별 차량 보기 →</a></p></section>
