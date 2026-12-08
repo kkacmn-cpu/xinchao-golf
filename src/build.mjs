@@ -981,7 +981,7 @@ const regionHubs = {
   },
   // 12-08: 첫 화면은 골프장사진\Eschuri Vũng Bầu 실사(조감도 2장은 안 씀), 숙소 사진은 호텔 리스트\Phu Quoc(빈홀리데이 피에스타·선셋비치·오션펄). 푸꾸옥 풀빌라 실사는 없어 풀빌라를 내세우지 않는다.
   phuquoc: {
-    short: "푸꾸옥", scope: "푸꾸옥 북쪽", range: "푸꾸옥 골프장", kicker: "푸꾸옥 골프 · 한국어 상담", stayWord: "호텔·리조트",
+    dim: true, short: "푸꾸옥", scope: "푸꾸옥 북쪽", range: "푸꾸옥 골프장", kicker: "푸꾸옥 골프 · 한국어 상담", stayWord: "호텔·리조트",
     hero: { file: "hero-eschuri", m: [864, 1080], alt: "푸꾸옥 에스츄리 붕바우 골프장 페어웨이와 바다 노을" },
     near: ["공항 35~50분", "빈펄 골프 푸꾸옥"],
     coursesLead: "숲 사이로 치는 빈펄, 바닷가에서 노을을 보며 치는 에스츄리 붕바우. 두 곳 모두 섬 북쪽에 있어 하루씩 나눠 치기 좋습니다. 카드를 누르면 코스·이동시간·확인할 점을 볼 수 있습니다.",
@@ -1016,7 +1016,7 @@ function regionHubPage(board) {
   const items = regionBoardItems(board);
   const others = regionBoards.filter((item) => item.key !== board.key).map((item) => `<a class="button button-quiet" href="/regions/${item.key}.html">${item.name}</a>`).join("");
   const rows = list.map((course) => `<tr><th scope="row"><a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a></th><td>${escapeHtml(course.region)}</td><td>${escapeHtml(course.holes)}</td><td>${escapeHtml(airportShort(course))}에서 <strong>${escapeHtml(course.drive)}</strong>${course.driveKm ? ` <small>(${escapeHtml(course.driveKm)})</small>` : ""}</td></tr>`).join("");
-  const content = `<section class="hero-x dn-hero" aria-labelledby="dn-title">
+  const content = `<section class="hero-x dn-hero${hub.dim ? " dn-dim" : ""}" aria-labelledby="dn-title">
       <picture class="hero-photo"><source media="(max-width: 760px)" srcset="${photos}/${file}-m.webp" width="${m[0]}" height="${m[1]}"><source media="(min-width: 761px)" srcset="${photos}/${file}-1920.webp" width="1920" height="1080"><img src="${photos}/${file}-1920.webp" width="1920" height="1080" fetchpriority="high" alt="${alt}"></picture>
       <div class="shell hero-x-inner">
         <p class="hero-x-kicker">${hub.kicker}</p>
