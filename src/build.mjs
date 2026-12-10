@@ -10,6 +10,7 @@ import { legacyGolfDestination, legacyGolfPaths } from "./legacy-golf-paths.mjs"
 import { retiredGuides } from "./retired-guides.mjs";
 import { pricing, pricingGuideHtml, pricingSummary } from "./pricing-guide.mjs";
 import { readFileSync } from "node:fs";
+import { blockFrequency, ownBlocks, ownHash } from "./own-text.mjs";
 import { chooseRows, courseLabel, dayTripRoutes, directionOf, golfRentFaqs, golfRentPath, hcmCourses, longDistance, luggageNote, rentGo, rentPages, vehicleTypes, vietnambam } from "./rent-data.mjs";
 
 const flatName = (name) => name.replace(/\s*\(([^)]+)\)/g, "·$1");
@@ -1742,21 +1743,21 @@ async function build() {
   if (process.env.VERCEL) {
     try { const { execSync } = await import("node:child_process"); headDate = execSync("git log -1 --format=%cd --date=short", { cwd: root }).toString().trim() || vnToday; } catch {}
   }
-  const mainHashOf = async (url) => {
-    const rel = url === "/" ? ["index.html"] : url.endsWith(".html") ? [url.slice(1)] : [`${url.slice(1)}/index.html`, `${url.slice(1)}.html`];
-    for (const file of rel) {
-      try {
-        const html = await readFile(path.join(dist, file), "utf8");
-        const start = html.indexOf('<main id="main">'); const end = html.lastIndexOf("</main>");
-        // \r 은 뺀다: 옛 숙소 글 원본(src/legacy-blog)이 윈도 체크아웃은 CRLF·Vercel은 LF라 해시가 갈림.
-        return createHash("sha1").update((start < 0 || end < 0 ? html : html.slice(start + 16, end)).replace(/\r/g, "").replace(/\?v=[0-9a-f]{10}(?=["'),\s])/g, "")).digest("hex").slice(0, 12);
-      } catch {}
+  // 12-10 검색 노출 5칸 건1: <main> 전체가 아니라 그 쪽만의 글(제목 + 공통 칸·링크 글자·5쪽 넘게 같은 문구를 뺀 본문)로 해시한다
+  // (src/own-text.mjs). 공통 칸을 한 번 고칠 때마다 수십 쪽 날짜가 같은 날로 몰리던 것(12-04·12-06·12-08)을 막는다.
+  // \r 은 뺀다: 옛 숙소 글 원본(src/legacy-blog)이 윈도 체크아웃은 CRLF·Vercel은 LF라 해시가 갈림.
+  const fileOfUrl = (url) => (url === "/" ? ["index.html"] : url.endsWith(".html") ? [url.slice(1)] : [`${url.slice(1)}/index.html`, `${url.slice(1)}.html`]);
+  const pageHtml = {};
+  for (const url of urls) {
+    for (const file of fileOfUrl(url)) {
+      try { pageHtml[url] = { file: path.join(dist, file), html: (await readFile(path.join(dist, file), "utf8")).replace(/\r/g, "") }; break; } catch {}
     }
-    return "";
-  };
+  }
+  const pageBlocks = Object.fromEntries(Object.entries(pageHtml).map(([url, { html }]) => [url, ownBlocks(html)]));
+  const blockFreq = blockFrequency(Object.values(pageBlocks));
   const nextLastmod = {};
   for (const url of urls) {
-    const hash = await mainHashOf(url);
+    const hash = pageBlocks[url] ? ownHash(pageBlocks[url], blockFreq) : "";
     const known = lastmodMap[url];
     const stated = blogLastModified.get(url) || "";
     let date;
@@ -1765,6 +1766,18 @@ async function build() {
     else date = headDate;
     if (stated > date) date = stated;
     nextLastmod[url] = { h: hash, d: date };
+  }
+  // 쪽 안 dateModified·article:modified_time을 사이트맵 lastmod와 같은 값으로(구글: 둘이 맞아야 lastmod를 믿고 씀). 처음 낸 날보다 앞이면 처음 낸 날.
+  for (const url of urls) {
+    const page = pageHtml[url];
+    if (!page || !/dateModified|article:modified_time/.test(page.html)) continue;
+    const published = (page.html.match(/"datePublished":"(\d{4}-\d\d-\d\d)/) || [])[1] || "";
+    const date = published > nextLastmod[url].d ? published : nextLastmod[url].d;
+    nextLastmod[url].d = date;
+    const html = page.html
+      .replace(/"dateModified":"\d{4}-\d\d-\d\d[^"]*"/g, `"dateModified":"${date}"`)
+      .replace(/(<meta property="article:modified_time" content=")[^"]*(")/g, `$1${date}$2`);
+    if (html !== page.html) await writeFile(page.file, html);
   }
   const lastmodText = `${JSON.stringify(Object.fromEntries(Object.entries(nextLastmod).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))), null, 1)}\n`;
   if (!process.env.VERCEL && lastmodText !== `${JSON.stringify(lastmodMap, null, 1)}\n`) await writeFile(lastmodPath, lastmodText);
