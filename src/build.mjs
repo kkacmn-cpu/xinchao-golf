@@ -1839,13 +1839,18 @@ async function build() {
       { source: `/services/${type}/${item.slug}.html`, destination: item.moved, permanent: true },
       { source: `/${item.legacy}`, destination: item.moved, permanent: true },
     ]),
-    // 닫힌 골프 사이트 3곳의 골프장 상세 /golf/<지역>/<옛slug> → 새 상세 또는 지역 골프장 목록(대응표: src/legacy-golf-paths.mjs). 끝 / 는 trailingSlash:false가 먼저 떼고 308하므로 규칙은 / 없는 것 하나면 된다
-    // 12-10 검색 노출 5칸 건2: 끝 / 붙은 옛 주소도 바로 최종 주소로 한 번에 308(전: / 떼기 308 → .html 308 두 번).
-    ...legacyGolfPaths.map((entry) => ({ source: `/golf/${entry.from}/`, destination: legacyGolfDestination(entry), permanent: true })),
+    // 닫힌 골프 사이트 3곳의 골프장 상세 /golf/<지역>/<옛slug> → 새 상세 또는 지역 골프장 목록(대응표: src/legacy-golf-paths.mjs). 끝 / 붙은 것은 맨 앞 규칙(12-10)이 한 번에 보낸다
     ...legacyGolfPaths.map((entry) => ({ source: `/golf/${entry.from}`, destination: legacyGolfDestination(entry), permanent: true })),
     // 같은 틀 안내글 42편 거둠(2026-11-27, src/retired-guides.mjs) → 가장 가까운 원래 글·모음·상세로 308
     ...Object.entries(retiredGuides).map(([slug, item]) => ({ source: `/guide/${slug}.html`, destination: item.to, permanent: true })),
   ];
+  // 12-10 검색 노출 5칸 건2: 끝 / 붙은 옛 골프 주소(/golf/<지역>/<옛slug>/)가 / 떼기 308 → .html 308 두 번 이동하던 것을 한 번에.
+  // Vercel trailingSlash:false는 우리 redirects보다 먼저 돌아(build-utils getTransformedRoutes) / 붙은 규칙이 안 걸린다 →
+  // trailingSlash 설정을 빼고, 같은 일(^/(.*)/$ → /$1, 308 — Vercel convertTrailingSlash(false)와 같은 모양)을 옛 호스트 규칙 2개 바로 뒤에 직접 둔다.
+  redirects.splice(2, 0,
+    ...legacyGolfPaths.map((entry) => ({ source: `/golf/${entry.from}/`, destination: legacyGolfDestination(entry), permanent: true })),
+    { source: "/:path(.*)/", destination: "/:path", permanent: true },
+  );
   if (redirects.length > 1024) throw new Error(`Vercel redirects 한도 1024개 초과: ${redirects.length}개`);
   const headers = [
     { source: "/assets/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
@@ -1864,7 +1869,6 @@ async function build() {
     buildCommand: "npm run build && (node scripts/indexnow.mjs --build || true)",
     outputDirectory: "dist",
     cleanUrls: false,
-    trailingSlash: false,
     redirects,
     // /go/<코드> 상담 링크(00_운영본부/상담링크/make_go_pages.py가 public/go/<코드>.html 생성)
     // /zh/price: 위챗으로 보내는 중국어 가격 안내(public/zh/price.html, noindex·사이트맵 제외, 생성기 사업부/신짜오/사이트/도구/make_zh_price.py)

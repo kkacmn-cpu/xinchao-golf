@@ -27,7 +27,7 @@ const expectedContentPages = 31 + courses.length + markdownPosts.length + 1 + gu
 const expectedSitemapUrls = 30 + courses.length + markdownPosts.length + 1 + guideCount + rentPageCount;
 // 붕따우 지역 게시판(/regions/vungtau.html)이 생겨 페이지·사이트맵이 1개씩 늘었다(2026-11-20).
 // 숙소 상세 19쪽(아파트 4·빌라 15)은 호치민풀빌라로 넘겨 페이지·사이트맵에서 빠지고, 상세 주소 19개 이동 규칙이 늘었다(2026-11-20).
-const expectedRedirects = 69 + markdownPosts.length + legacyGolfPaths.length + Object.keys(retiredGuides).length; // 69 = /regions/<키>→.html 1(12-04) + 68 = 기존 45 + 옛 주소→새 주소 2 + 숙소 상세 19 + /zh→/zh/price 1(2026-11-28) + 확장자 없는 영상 /go/ 코드→.html 1(2026-12-04), 닫힌 골프 사이트 옛 상세 주소 74, 거둔 같은 틀 안내글 42(2026-11-27)
+const expectedRedirects = 70 + markdownPosts.length + legacyGolfPaths.length * 2 + Object.keys(retiredGuides).length; // 12-10: 끝 / 떼기 1 + 옛 골프 주소 끝 / 판 74 더함. 그 전: 69 = /regions/<키>→.html 1(12-04) + 68 = 기존 45 + 옛 주소→새 주소 2 + 숙소 상세 19 + /zh→/zh/price 1(2026-11-28) + 확장자 없는 영상 /go/ 코드→.html 1(2026-12-04), 닫힌 골프 사이트 옛 상세 주소 74, 거둔 같은 틀 안내글 42(2026-11-27)
 
 async function collect(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -239,14 +239,16 @@ for (const source of ["/blog/vietnam-golf-caddie-tip-checklist.html", "/vietnam-
   }
 }
 {
-  // 닫힌 골프 사이트 3곳의 옛 상세 주소: 실제 있는 페이지로 308(끝 / 는 Vercel trailingSlash:false가 먼저 뗌)
+  // 닫힌 골프 사이트 3곳의 옛 상세 주소: 실제 있는 페이지로 308(끝 / 붙은 것도 한 번에, 12-10)
+  if (vercel.trailingSlash !== undefined) failures.push("trailingSlash 설정이 다시 생김(옛 주소 / 규칙보다 먼저 돌아 두 번 이동)");
+  if (vercel.redirects.findIndex((rule) => rule.source === "/:path(.*)/" && rule.destination === "/:path") !== legacyGolfPaths.length + 2) failures.push("끝 / 떼기 규칙이 옛 골프 / 규칙 바로 뒤에 없음");
   if (vercel.redirects.length > 1024) failures.push(`Vercel redirects 한도 초과: ${vercel.redirects.length}개`);
   for (const entry of legacyGolfPaths) {
     const destination = legacyGolfDestination(entry);
     const target = destination.split("#")[0];
     const built = target === "/golf" ? "golf/index.html" : target.slice(1);
     if (!files.some((item) => path.relative(dist, item).split(path.sep).join("/") === built)) failures.push(`옛 골프장 주소 도착 페이지 없음: ${entry.from} → ${destination}`);
-    for (const source of [`/golf/${entry.from}`]) {
+    for (const source of [`/golf/${entry.from}`, `/golf/${entry.from}/`]) {
       if (vercel.redirects.filter((rule) => rule.source === source && rule.destination === destination && rule.permanent === true).length !== 1) failures.push(`옛 골프장 주소 이동 규칙 누락 또는 중복: ${source}`);
     }
   }
