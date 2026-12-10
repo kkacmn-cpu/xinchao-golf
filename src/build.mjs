@@ -11,7 +11,7 @@ import { retiredGuides } from "./retired-guides.mjs";
 import { pricing, pricingGuideHtml, pricingSummary } from "./pricing-guide.mjs";
 import { readFileSync } from "node:fs";
 import { blockFrequency, ownBlocks, ownHash } from "./own-text.mjs";
-import { chooseRows, courseLabel, dayTripRoutes, directionOf, golfRentFaqs, golfRentPath, hcmCourses, longDistance, luggageNote, rentGo, rentPages, vehicleTypes, vietnambam } from "./rent-data.mjs";
+import { chooseRows, courseLabel, dayTripRoutes, directionOf, golfRentFacts, golfRentFaqs, golfRentPath, hcmCourses, longDistance, luggageNote, rentGo, rentPages, vehicleTypes, vietnambam } from "./rent-data.mjs";
 
 const flatName = (name) => name.replace(/\s*\(([^)]+)\)/g, "·$1");
 const areaOf = (course) => golfAreas.find((area) => area.key === course.area);
@@ -1360,6 +1360,7 @@ function golfRentPage(course) {
   const direction = directionOf(course);
   const siblings = direction ? hcmCourses.filter((item) => item !== course && directionOf(item) === direction) : [];
   const km = course.driveKm ? ` (${escapeHtml(course.driveKm)})` : "";
+  const facts = golfRentFacts[course.slug];
   const reads = courseGuides[course.slug].related.map((file) => {
     const post = file.startsWith("guide/") ? guides.find((item) => `guide/${item.slug}.html` === file) : blogPosts.find((item) => item.file === file);
     return post ? `<a href="${relatedHref(file)}">${escapeHtml(post.title)}</a>` : "";
@@ -1372,7 +1373,8 @@ function golfRentPage(course) {
     : "라운드 뒤 숙소 복귀, 또는 저녁 식사·시내 일정으로 이동";
   const schedule = [first, "티오프 전에 접수·환복·골프백 하차 시간을 넣어 도착", after, ...(siblings.length ? [`다음 날 같은 ${direction} ${siblings.map(courseLabel).join("·")}${josa(courseLabel(siblings.at(-1)), "과", "와")} 연속 라운드로 묶기`] : [])];
   const body = `
-      <h2>${escapeHtml(courseLabel(course))} 이동 정보</h2><ul><li>위치: ${escapeHtml(course.location)} (${escapeHtml(course.province)})</li><li>공항에서: ${escapeHtml(airport)} 기준 평소 교통 약 ${escapeHtml(course.drive)}${km} — 공항 기준이라 숙소에서 출발하면 숙소 위치에 따라 달라집니다</li><li>이동 안내: ${escapeHtml(course.access)}</li>${direction ? `<li>방면: ${escapeHtml(direction)}${siblings.length ? ` — 같은 방면 ${siblings.map((item) => `<a href="${golfRentPath(item)}">${escapeHtml(courseLabel(item))}</a>`).join(" · ")}` : ""}</li>` : ""}</ul><p class="drive-note">출퇴근·주말·비 오는 날에는 더 걸릴 수 있습니다.</p>
+      <h2>${escapeHtml(courseLabel(course))} 이동 정보</h2><ul><li>위치: ${escapeHtml(course.location)} (${escapeHtml(course.province)})</li><li>공항에서: ${escapeHtml(airport)} 기준 평소 교통 약 ${escapeHtml(course.drive)}${km} — 공항 기준이라 숙소에서 출발하면 숙소 위치에 따라 달라집니다</li><li>이동 안내: ${escapeHtml(course.access)}</li>${direction ? `<li>방면: ${escapeHtml(direction)}${siblings.length ? ` — 같은 방면 ${siblings.map((item) => `<a href="${golfRentPath(item)}">${escapeHtml(courseLabel(item))}</a>`).join(" · ")}` : ""}</li>` : ""}</ul><p class="drive-note">출퇴근·주말·비 오는 날에는 더 걸릴 수 있습니다.</p>${facts ? `
+      <h2>${escapeHtml(facts.title)}</h2><ul>${facts.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : ""}
       <h2>몇 인승을 고를까</h2>${chooseTable(`${courseLabel(course)} 일정에 맞는 차량을 인원과 골프백·캐리어 수로 고르는 기준입니다.`)}${longDistance(course) ? `<p>${escapeHtml(courseLabel(course))}${josa(courseLabel(course), "은", "는")} 호치민에서 이동이 길어 고급 차량을 원하면 <a href="/rent/limousine-van.html">9인승 리무진 밴</a>도 편합니다. 당일 왕복이면 <a href="/rent/vungtau-day-trip.html">붕따우 당일 차량</a>도 함께 보세요.</p>` : ""}
       <h2>일정 예시</h2><ol>${schedule.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
       <h2>함께 묶으면 좋은 것</h2><ul><li>골프: <a href="/golf/${course.slug}.html">${escapeHtml(course.name)} 골프장 안내</a> — ${escapeHtml(course.holes)}, 예약 가능 날짜 상담</li>${stayItems()}${bamItem("hcm")}${reads.length ? `<li>이동·예약 글: ${reads.join(" · ")}</li>` : ""}<li>다른 골프장 차량: <a href="/rent/golf-transfer.html">호치민 골프장 ${hcmCourses.length}곳 이동시간</a></li></ul>`;
