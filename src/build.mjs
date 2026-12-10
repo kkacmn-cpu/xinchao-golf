@@ -1840,6 +1840,8 @@ async function build() {
       { source: `/${item.legacy}`, destination: item.moved, permanent: true },
     ]),
     // 닫힌 골프 사이트 3곳의 골프장 상세 /golf/<지역>/<옛slug> → 새 상세 또는 지역 골프장 목록(대응표: src/legacy-golf-paths.mjs). 끝 / 는 trailingSlash:false가 먼저 떼고 308하므로 규칙은 / 없는 것 하나면 된다
+    // 12-10 검색 노출 5칸 건2: 끝 / 붙은 옛 주소도 바로 최종 주소로 한 번에 308(전: / 떼기 308 → .html 308 두 번).
+    ...legacyGolfPaths.map((entry) => ({ source: `/golf/${entry.from}/`, destination: legacyGolfDestination(entry), permanent: true })),
     ...legacyGolfPaths.map((entry) => ({ source: `/golf/${entry.from}`, destination: legacyGolfDestination(entry), permanent: true })),
     // 같은 틀 안내글 42편 거둠(2026-11-27, src/retired-guides.mjs) → 가장 가까운 원래 글·모음·상세로 308
     ...Object.entries(retiredGuides).map(([slug, item]) => ({ source: `/guide/${slug}.html`, destination: item.to, permanent: true })),
