@@ -12,7 +12,7 @@ import { topicHubs } from "./topic-hubs.mjs";
 import { legacyGolfDestination, legacyGolfPaths } from "./legacy-golf-paths.mjs";
 import { retiredGuides } from "./retired-guides.mjs";
 import { pricing } from "./pricing-guide.mjs";
-import { golfRentPath, hcmCourses, rentGoCodes, rentPages, vietnambam } from "./rent-data.mjs";
+import { golfRentPath, hcmCourses, rentGoCodes, rentPages } from "./rent-data.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
@@ -609,7 +609,6 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
 {
   const decode = (value) => value.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#039;/g, "'").replace(/&amp;/g, "&");
   const plain = (html) => html.replace(/<span class="card-rating"[^>]*>[\s\S]*?<\/small><\/span>/g, " ").replace(/<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\d[\d,.]*\s*k?m(?![a-z])/gi, " ");
-  const bamUrls = { hcm: "https://vietnambam.com/hochiminh/", danang: "https://vietnambam.com/danang/" };
   const rentPaths = ["/rent", ...rentPages.map((page) => `/rent/${page.slug}.html`), ...hcmCourses.map(golfRentPath)];
   const goOf = (pathname) => pathname === "/rent" ? null : (rentPages.find((page) => `/rent/${page.slug}.html` === pathname)?.go ?? "golf");
   if (hcmCourses.length !== 15) failures.push(`골프장별 차량 쪽 ${hcmCourses.length}곳 (호치민권 15곳 예상, 11-21 로얄 아일랜드 추가)`);
@@ -653,33 +652,11 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
     if (!rent.includes(`href="/golf/${course.slug}.html"`)) failures.push(`${golfRentPath(course)}: 골프장 상세 링크 누락`);
     if (!rent.includes(`약 ${course.drive}`) || !rent.includes("공항 기준")) failures.push(`${golfRentPath(course)}: 공항 기준 이동시간(${course.drive}) 누락`);
   }
-  // 베트남밤: 호치민권 골프장 → hochiminh, 다낭권 → danang, 다른 지역 골프장 0. 그 밖에는 렌트 쪽(호치민)만. 모두 새 탭 noopener.
-  let bamCourses = 0;
+  // 12-10 대표님 "빼라"(총괄 10:2x): 골프 사이트 안 베트남밤(밤문화) 링크 0. 링크 문구도 남기지 않는다.
   for (const file of htmlFiles) {
-    const relative = path.relative(dist, file).split(path.sep).join("/");
     const html = await readFile(file, "utf8");
-    const links = [...html.matchAll(/<a\b[^>]*href="(https:\/\/vietnambam\.com[^"]*)"[^>]*>/g)];
-    // 2026-11-23 대표님 '골프→베트남밤 연결 강화': 도시 쪽 + 종류 쪽(마사지·스파·가라오케, 모두 200 확인) 허용, 홈·공항 쪽에도 둔다.
-    const okUrl = (url) => url === "https://vietnambam.com/" || Object.entries(vietnambam).some(([, b]) => url === b.url || b.cats.some(([slug]) => url === `${b.url}${slug}/`));
-    for (const link of links) {
-      if (!okUrl(link[1])) failures.push(`${relative}: 열리지 않은 베트남밤 주소 ${link[1]}`);
-      if (!/target="_blank"/.test(link[0]) || !/rel="[^"]*noopener/.test(link[0])) failures.push(`${relative}: 베트남밤 링크 새 탭 noopener 누락`);
-    }
-    const urls = links.map((link) => link[1]);
-    const course = courses.find((item) => relative === `golf/${item.slug}.html`);
-    if (course) {
-      const expected = bamUrls[course.area];
-      if (!expected) { if (urls.length) failures.push(`${relative}: 호치민·다낭권이 아닌데 베트남밤 링크`); continue; }
-      if (!urls.includes(expected) || urls.some((url) => !url.startsWith(expected))) failures.push(`${relative}: 베트남밤 링크는 ${expected} 쪽만이어야 함 (${urls.join(", ")})`);
-      else bamCourses += 1;
-      continue;
-    }
-    if (urls.length && !relative.startsWith("rent/") && !["index.html", "airport/index.html"].includes(relative)) failures.push(`${relative}: 골프장·렌트·홈·공항 쪽이 아닌데 베트남밤 링크`);
-    if (relative.startsWith("rent/") && urls.some((url) => url !== bamUrls.hcm)) failures.push(`${relative}: 렌트(호치민) 쪽에 호치민 밖 베트남밤 링크`);
-    if (/^go\//.test(relative) && urls.length) failures.push(`${relative}: 상담 이동 쪽에 베트남밤 링크`);
+    if (/vietnambam\.com/.test(html)) failures.push(`${path.relative(dist, file).split(path.sep).join("/")}: 베트남밤 링크·주소가 남음`);
   }
-  const expectedBam = courses.filter((course) => bamUrls[course.area]).length;
-  if (bamCourses !== expectedBam) failures.push(`베트남밤 링크 골프장 ${bamCourses}곳 (예상 ${expectedBam}곳)`);
   // /go/rent-*: 골프 카카오 채널, noindex, tracker, 금액 없음, 사이트맵·llms.txt 제외
   for (const code of rentGoCodes) {
     const goFile = path.join(dist, `go/rent-${code}.html`);
