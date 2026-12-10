@@ -11,7 +11,7 @@ import { retiredGuides } from "./retired-guides.mjs";
 import { pricing, pricingGuideHtml, pricingSummary } from "./pricing-guide.mjs";
 import { readFileSync } from "node:fs";
 import { blockFrequency, ownBlocks, ownHash } from "./own-text.mjs";
-import { chooseRows, courseLabel, dayTripRoutes, directionOf, golfRentFacts, golfRentFaqs, golfRentPath, hcmCourses, longDistance, luggageNote, rentGo, rentPages, vehicleTypes, vietnambam } from "./rent-data.mjs";
+import { chooseRows, courseLabel, dayTripRoutes, directionOf, golfRentFacts, golfRentFaqs, golfRentPath, hcmCourses, longDistance, luggageNote, rentGo, rentPages, vehicleTypes } from "./rent-data.mjs";
 
 const flatName = (name) => name.replace(/\s*\(([^)]+)\)/g, "·$1");
 const areaOf = (course) => golfAreas.find((area) => area.key === course.area);
@@ -480,7 +480,6 @@ function homePage() {
       <div class="service-grid">${services.map((service) => `<article class="service-card"><img src="/assets/images/${service.image}" width="1200" height="700" loading="lazy" decoding="async" alt="${service.name} 상담"><div><h3>${service.name}</h3><p>${service.text}</p>${service.slug === "villa" || service.slug === "apartment" ? `<a class="text-link" href="${service.slug === "villa" ? poolvilla.villaList : poolvilla.apartmentList}" target="_blank" rel="noopener">${poolvilla.name}에서 ${service.name} 목록 보기 →</a><br>` : service.slug === "vehicle" ? `<a class="text-link" href="/rent">상황별 차량 보기 →</a>` : ""}</div></article>`).join("")}</div>
     </section>
     <section class="section process-section"><div class="shell"><div class="section-heading"><div><p class="eyebrow">진행 과정</p><h2>상담부터 바우처까지</h2></div></div><ol class="process-list"><li><span>01</span><strong>일정 상담</strong><p>날짜·인원·희망 지역을 확인합니다.</p></li><li><span>02</span><strong>가능 여부 확인</strong><p>골프장과 차량·숙소 일정을 확인합니다.</p></li><li><span>03</span><strong>예약 진행</strong><p>안내된 조건을 확인한 뒤 예약을 진행합니다.</p></li><li><span>04</span><strong>바우처 안내</strong><p>부킹 완료 후 필요한 내용을 전달합니다.</p></li></ol></div></section>
-    ${homeBam()}
     <section class="ops-section" id="ops" aria-labelledby="ops-title"><div class="shell ops-inner">
       <figure class="ops-shot"><img src="/assets/images/ops/zalo-pickup.webp" alt="손님 전용 단톡방 실제 운영 화면(이름·사진·지도는 가림)" width="440" height="905" loading="lazy"><figcaption>실제 운영 화면(개인정보 가림)</figcaption></figure>
       <div class="ops-copy"><p class="eyebrow">실제 운영 화면</p><h2 id="ops-title">우리가 일하는 방식</h2>
@@ -664,8 +663,6 @@ function courseStayCombo(course) {
   return `<section class="section shell stay-combo" id="stay-combo" aria-labelledby="stay-combo-title"><div class="stay-combo-box"><p class="eyebrow">골프 + 숙소 + 차량</p><h2 id="stay-combo-title">${escapeHtml(course.shortName)} 일정, 숙소·차량까지 한 번에 견적</h2><p>골프·숙소·차량(공항·골프장 이동)을 함께 견적 드립니다. 차량은 기본으로 넣어 드리고 필요 없으면 빼 드립니다. 날짜와 인원을 보내 주시면 한 장의 견적으로 묶어 안내합니다.</p><dl class="stay-combo-list"><div><dt>숙소</dt><dd>자매 사이트 ${poolvilla.name}에서 ${poolvilla.villaRooms} 풀빌라를 룸 수로 골라 볼 수 있습니다.<span class="stay-combo-links"><a href="${poolvilla.villaList}" target="_blank" rel="noopener">룸 수별 풀빌라 목록 →</a><a href="https://hochiminhpoolvilla.com/collection/hochiminh-golf-near-pool-villa.html" target="_blank" rel="noopener">골프장 가까운 호치민 풀빌라 →</a><a href="${poolvilla.apartmentList}" target="_blank" rel="noopener">아파트 목록 →</a></span></dd></div><div><dt>이동</dt><dd>${escapeHtml(airport)}에서 ${escapeHtml(course.name)}까지 차량 약 ${escapeHtml(course.drive)}${course.driveKm ? ` (${escapeHtml(course.driveKm)})` : ""}, 평소 교통 기준입니다. 공항 픽업·샌딩과 숙소·골프장 왕복 차량을 인원과 골프백 수에 맞춰 함께 예약할 수 있습니다.<span class="stay-combo-links"><a href="${golfRentPath(course)}">이 골프장까지 차량 →</a><a href="/rent">상황별 차량 보기 →</a></span></dd></div><div><dt>견적</dt><dd>카카오톡에 날짜·인원·희망 룸 수를 보내 주세요. ${pricing.reply}</dd></div></dl></div></section>`;
 }
 
-// 골프 후 저녁 일정(2026-11-20 차별화: 낮엔 골프, 저녁엔 숙소, 이동은 렌트, 밤엔 베트남밤).
-// 베트남밤은 호치민·다낭만 열려 있어 그 권역 골프장에만 넣는다. 풀빌라 묶음 블록과는 따로 둔다(숙소 사이트 안내에 섞지 않음).
 const cancelPolicyFull = "<div class=\"cancel-policy\" id=\"cancel-policy\"><h3>취소·환불 규정</h3><table class=\"cancel-table\"><thead><tr><th scope=\"col\">취소 시점</th><th scope=\"col\">환불</th></tr></thead><tbody><tr><th scope=\"row\">이용일 31일 전까지</th><td>전액 환불</td></tr><tr><th scope=\"row\">21~30일 전</th><td>10% 공제</td></tr><tr><th scope=\"row\">11~20일 전</th><td>30% 공제</td></tr><tr><th scope=\"row\">6~10일 전</th><td>50% 공제</td></tr><tr><th scope=\"row\">5일 이내(당일 포함)</th><td>100% 공제(환불 없음)</td></tr></tbody></table><p class=\"cancel-note\">날짜는 이용일(라운드·체크인·차량 이용일) 기준입니다. 취소는 카톡으로 말씀해 주세요.</p></div>";
 const cancelPolicyMini = "<details class=\"cancel-policy cancel-mini\"><summary>취소·환불 규정 보기</summary><table class=\"cancel-table\"><thead><tr><th scope=\"col\">취소 시점</th><th scope=\"col\">환불</th></tr></thead><tbody><tr><th scope=\"row\">이용일 31일 전까지</th><td>전액 환불</td></tr><tr><th scope=\"row\">21~30일 전</th><td>10% 공제</td></tr><tr><th scope=\"row\">11~20일 전</th><td>30% 공제</td></tr><tr><th scope=\"row\">6~10일 전</th><td>50% 공제</td></tr><tr><th scope=\"row\">5일 이내(당일 포함)</th><td>100% 공제(환불 없음)</td></tr></tbody></table><p class=\"cancel-note\">날짜는 이용일(라운드·체크인·차량 이용일) 기준입니다. 취소는 카톡으로 말씀해 주세요.</p></details>";
 
@@ -701,14 +698,7 @@ function decemberCta(course) {
   return `<section class="shell dec-cta" aria-label="12월 티타임 문의">${boardOf(course) === "hochiminh" ? xmasWeekendLine : ""}<p class="dec-cta-line">12월은 건기 성수기라 연말 티타임이 먼저 찹니다. 원하는 날짜가 있으면 빨리 알려 주세요.</p><a class="text-link dec-cta-link" href="#booking-steps-title">예약 순서와 견적 문의 보기 ↓</a></section>`;
 }
 
-function courseEvening(course) {
-  const bam = vietnambam[course.area];
-  if (!bam) return "";
-  return `<section class="section shell course-evening" aria-label="골프 후 저녁 일정"><div class="course-evening-line"><p class="eyebrow">라운드 끝나고 저녁</p><strong>${bam.city} 마사지·스파·가라오케는 베트남밤에서</strong><p>구글 평점·지금 영업 중 여부를 보고 카톡으로 예약을 물을 수 있습니다. 숙소까지 차량은 골프 일정과 같이 잡아 드립니다.</p>${bamChips(course.area)}</div></section>`;
-}
-// 베트남밤 종류별 칩(2026-11-23 대표님: 골프→베트남밤 연결 강화). 새 창으로 연다.
-const bamChips = (key) => `<div class="bam-chips">${vietnambam[key].cats.map(([slug, name]) => `<a class="button button-quiet" href="${vietnambam[key].url}${slug}/" target="_blank" rel="noopener">${vietnambam[key].city} ${name}</a>`).join("")}<a class="button button-quiet" href="${vietnambam[key].url}" target="_blank" rel="noopener">전체 보기 →</a></div>`;
-const homeBam = () => `<section class="section shell home-bam" aria-labelledby="home-bam-title"><div class="section-heading"><div><p class="eyebrow">낮엔 골프, 저녁엔</p><h2 id="home-bam-title">라운드 끝나고 저녁은 베트남밤에서</h2></div><a class="text-link" href="https://vietnambam.com/" target="_blank" rel="noopener">베트남밤 바로가기 →</a></div><p class="home-bam-lead">호치민·다낭 마사지·스파·가라오케를 구글 평점과 영업 중 여부로 찾고 카톡으로 예약을 물을 수 있는 자매 사이트입니다. 골프장·숙소·차량과 같은 카톡에서 함께 상담합니다.</p>${["hcm", "danang"].map((key) => `<div class="home-bam-row"><strong>${vietnambam[key].city}</strong>${bamChips(key)}</div>`).join("")}</section>`;
+// 12-10 대표님 "빼라"(총괄 10:2x): 골프 사이트 → 베트남밤(밤문화) 링크 전부 뺌. 골프장 저녁 칸·홈 칸·칩·렌트/가이드 목록 링크 삭제.
 
 // 골프텔·리조트 코스(2026-11-27 총괄 42차: 1위 '골프텔 BEST' 따라잡기). course-info.json 시설에 '숙박(골프텔·리조트)'가 있는 골프장만, 지역 순서대로. 가격은 넣지 않는다.
 function homeGolftel() {
@@ -780,7 +770,7 @@ function courseDetailPage(course) {
     <section class="detail-hero shell${courseGalleryImages(course).length ? "" : " no-media"}">
       ${courseGalleryImages(course).length ? `<div class="detail-media"><div class="detail-gallery" aria-label="${escapeHtml(course.name)} 사진">${courseGalleryImages(course).map((file, index) => `<a href="/assets/images/${file}" target="_blank" rel="noopener"><img src="/assets/images/${file}" width="1200" height="800"${focusStyle(file)} loading="lazy" decoding="async" alt="${escapeHtml(course.name)} 코스 사진 ${index + 2}"></a>`).join("")}</div></div>` : ""}
       <div class="detail-summary"><p class="eyebrow">골프장 기본 정보</p><dl class="fact-list"><div><dt>지역</dt><dd>${course.location}</dd></div><div><dt>규모</dt><dd>${course.holes}</dd></div>${courseInfoRows(course)}<div><dt>공항</dt><dd>${escapeHtml(course.airport || areaOf(course).airport)}에서 차량 약 ${escapeHtml(course.drive)}${course.driveKm ? ` (${escapeHtml(course.driveKm)})` : ""}</dd></div><div><dt>이동</dt><dd>${course.access}</dd></div></dl><p class="drive-note">공항 시간은 평소 교통 기준입니다. 출퇴근·주말·우천 시 더 걸릴 수 있습니다.</p>${courseInfoExtra(course)}<ul class="detail-steps"><li>날짜·인원 보내기</li><li>티타임·조건 확인</li><li>확정 후 바우처</li></ul>${pricingGuideHtml({ variant: "compact" })}<small>홈페이지에서는 결제나 온라인 예약을 진행하지 않습니다.</small></div>
-    </section>${courseStayCombo(course)}${courseEvening(course)}
+    </section>${courseStayCombo(course)}
     <section class="section shell detail-content">
       <article><p class="eyebrow">선택 포인트</p><h2>${course.shortName}, 이런 일정에 검토하세요</h2><ul class="point-list">${course.points.map((point) => `<li>${point}</li>`).join("")}</ul>${courseKeywordSections(course)}${courseGuideContent(course, guide)}</article>
       <aside class="side-consult"><strong>예약 안내</strong><p>${course.shortName} 가능 여부와 이동 일정을 확인해드립니다.</p><a class="button button-outline button-block" href="#booking-steps-title">예약 순서 보기 ↓</a></aside>
@@ -1239,7 +1229,7 @@ function airportPage() {
         <ol class="ops-list"><li><strong>손님 한 팀마다 기사와 전용 단톡방</strong><span>도착 전에 기사 이름·차량 정보를 받고, 같은 방에서 바로 연락합니다.</span></li><li><strong>기사가 실시간 위치 공유</strong><span>출구에 나오기 전부터 기사가 지금 어디쯤인지 보입니다.</span></li><li><strong>픽업부터 귀국 샌딩까지 한 방에서</strong><span>골프장 이동·숙소 연락도 같은 단톡방에서 이어집니다.</span></li></ol></div></div></section>
     <section class="section shell"><div class="section-heading"><div><p class="eyebrow">차량 고르기</p><h2>인원과 골프백 수로 고르세요</h2></div><a class="text-link" href="/rent">상황별 차량 전체 →</a></div>${chooseTable("인원·짐별 공항 차량")}</section>
     <section class="section shell"><div class="section-heading"><div><p class="eyebrow">공항에서 바로 골프</p><h2>도착일 라운드, 이동시간부터 보세요</h2></div></div>
-      <div class="guide-jump"><a class="button button-quiet" href="/golf#airport-times">공항→골프장 시간표</a><a class="button button-quiet" href="/guide/first-day-flight-tee-time-buffer.html">첫날 항공·티오프 간격</a><a class="button button-quiet" href="/rent/family-luggage.html">짐 많은 일정 차량</a><a class="button button-quiet" href="/#combo">골프·숙소·차량 한 번에 견적</a><a class="button button-quiet" href="https://vietnambam.com/hochiminh/" target="_blank" rel="noopener">도착한 날 저녁 — 베트남밤</a></div>
+      <div class="guide-jump"><a class="button button-quiet" href="/golf#airport-times">공항→골프장 시간표</a><a class="button button-quiet" href="/guide/first-day-flight-tee-time-buffer.html">첫날 항공·티오프 간격</a><a class="button button-quiet" href="/rent/family-luggage.html">짐 많은 일정 차량</a><a class="button button-quiet" href="/#combo">골프·숙소·차량 한 번에 견적</a></div>
     </section>
     <section class="section shell">${cancelPolicyFull}</section>
     <section class="section shell"><div class="section-heading"><div><p class="eyebrow">자주 묻는 질문</p><h2>공항 픽업·패스트트랙 FAQ</h2></div></div><dl class="home-faq-list">${faqs.map(([q, a]) => `<div><dt>${escapeHtml(q)}</dt><dd>${escapeHtml(a)}</dd></div>`).join("")}</dl></section>
@@ -1321,7 +1311,6 @@ const rentPageTitle = (pathname) => {
   if (course) return `${courseLabel(course)}까지 차량`;
   return rentPages.find((page) => `/rent/${page.slug}.html` === pathname).h1;
 };
-const bamItem = (key) => `<li><a href="${vietnambam[key].url}" target="_blank" rel="noopener">${escapeHtml(vietnambam[key].label)}</a></li>`;
 const stayItems = () => `<li>숙소: 자매 사이트 ${poolvilla.name}에서 ${poolvilla.villaRooms} 풀빌라를 룸 수로 골라 볼 수 있습니다. <a href="${poolvilla.villaList}" target="_blank" rel="noopener">룸 수별 풀빌라 목록</a> · <a href="${poolvilla.apartmentList}" target="_blank" rel="noopener">아파트 목록</a></li>`;
 const chooseTable = (caption) => `<div class="table-scroll"><table class="airport-table rent-choose"><caption>${escapeHtml(caption)}</caption><thead><tr><th scope="col">인원·짐</th><th scope="col">차량</th></tr></thead><tbody>${chooseRows.map(([who, name, href]) => `<tr><th scope="row">${escapeHtml(who)}</th><td><a href="${href}">${escapeHtml(name)}</a></td></tr>`).join("")}</tbody></table></div><p>${escapeHtml(luggageNote)} 사진은 차량 종류 예시이며, 실제 배정 차량은 날짜와 인원에 따라 달라질 수 있습니다.</p>`;
 const golfTimeTable = (caption) => `<div class="table-scroll"><table class="airport-table"><caption>${caption}</caption><thead><tr><th scope="col">골프장</th><th scope="col">방면</th><th scope="col">공항에서</th></tr></thead><tbody>${hcmCourses.map((course) => `<tr><th scope="row"><a href="${golfRentPath(course)}">${escapeHtml(course.name)}까지 차량</a></th><td>${escapeHtml(directionOf(course) || course.location)}</td><td><strong>${escapeHtml(course.drive)}</strong>${course.driveKm ? ` <small>(${escapeHtml(course.driveKm)})</small>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
@@ -1350,7 +1339,7 @@ function rentSituationPage(page) {
       ${page.slug === "golf-transfer" ? `<h2>골프장까지 이동시간</h2>${golfTimeTable("떤선녓 국제공항(SGN) 기준 평소 교통 시간입니다. 숙소에서 출발하면 숙소 위치에 따라 달라지고, 출퇴근·주말·비 오는 날에는 더 걸릴 수 있습니다.")}` : ""}
       <h2>차량 고르는 기준</h2>${chooseTable("인원과 골프백·캐리어 수로 고르는 기준입니다.")}
       <h2>일정 예시</h2><ol>${page.schedule.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
-      <h2>함께 묶으면 좋은 것</h2><ul>${list.map((course) => `<li>골프: <a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a> — ${escapeHtml(airportShort(course))}에서 약 ${escapeHtml(course.drive)}${course.area === "hcm" ? ` · <a href="${golfRentPath(course)}">이 골프장까지 차량</a>` : ""}</li>`).join("")}${stayItems()}${page.bam ? bamItem("hcm") : ""}<li>다른 차량 안내: ${rentLinks(page.related)}</li></ul>`;
+      <h2>함께 묶으면 좋은 것</h2><ul>${list.map((course) => `<li>골프: <a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a> — ${escapeHtml(airportShort(course))}에서 약 ${escapeHtml(course.drive)}${course.area === "hcm" ? ` · <a href="${golfRentPath(course)}">이 골프장까지 차량</a>` : ""}</li>`).join("")}${stayItems()}<li>다른 차량 안내: ${rentLinks(page.related)}</li></ul>`;
   return rentShell({ pathname, title: page.title, description: page.description, image: page.image, eyebrow: `차량 렌트 · ${page.group}`, h1: page.h1, lead: escapeHtml(page.lead), go: page.go, body, faqs: page.faq });
 }
 
@@ -1377,7 +1366,7 @@ function golfRentPage(course) {
       <h2>${escapeHtml(facts.title)}</h2><ul>${facts.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : ""}
       <h2>몇 인승을 고를까</h2>${chooseTable(`${courseLabel(course)} 일정에 맞는 차량을 인원과 골프백·캐리어 수로 고르는 기준입니다.`)}${longDistance(course) ? `<p>${escapeHtml(courseLabel(course))}${josa(courseLabel(course), "은", "는")} 호치민에서 이동이 길어 고급 차량을 원하면 <a href="/rent/limousine-van.html">9인승 리무진 밴</a>도 편합니다. 당일 왕복이면 <a href="/rent/vungtau-day-trip.html">붕따우 당일 차량</a>도 함께 보세요.</p>` : ""}
       <h2>일정 예시</h2><ol>${schedule.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
-      <h2>함께 묶으면 좋은 것</h2><ul><li>골프: <a href="/golf/${course.slug}.html">${escapeHtml(course.name)} 골프장 안내</a> — ${escapeHtml(course.holes)}, 예약 가능 날짜 상담</li>${stayItems()}${bamItem("hcm")}${reads.length ? `<li>이동·예약 글: ${reads.join(" · ")}</li>` : ""}<li>다른 골프장 차량: <a href="/rent/golf-transfer.html">호치민 골프장 ${hcmCourses.length}곳 이동시간</a></li></ul>`;
+      <h2>함께 묶으면 좋은 것</h2><ul><li>골프: <a href="/golf/${course.slug}.html">${escapeHtml(course.name)} 골프장 안내</a> — ${escapeHtml(course.holes)}, 예약 가능 날짜 상담</li>${stayItems()}${reads.length ? `<li>이동·예약 글: ${reads.join(" · ")}</li>` : ""}<li>다른 골프장 차량: <a href="/rent/golf-transfer.html">호치민 골프장 ${hcmCourses.length}곳 이동시간</a></li></ul>`;
   return rentShell({
     pathname,
     // 11-30 총괄 SEO 점검표 5번: /golf/* 와 같은 골프장 이름·"공항 이동시간"으로 겨루지 않게 차량 쪽은 "가는 차량 렌트·인승"만 앞에 둔다.
@@ -1402,7 +1391,7 @@ function rentHubPage() {
     <section class="section shell"><section class="guide-group" id="rent-vehicles"><h2>차량 종류별 <span>${vehicleTypes.length}</span></h2><div class="vehicle-grid">${vehicleTypes.map((type) => `<article class="vehicle-card"><a href="${type.page}"><img src="/assets/images/${type.image}" width="1200" height="900" loading="lazy" decoding="async" alt="${type.alt}"></a><div><h3><a href="${type.page}">${type.name}</a></h3><p>${type.text}</p></div></article>`).join("")}</div><p class="vehicle-note">사진은 차량 종류 예시입니다. 실제 배정 차량은 날짜와 인원에 따라 달라질 수 있습니다.</p></section>
     <section class="guide-group" id="rent-golf"><h2>골프장까지 차량 <span>${hcmCourses.length}곳</span></h2>${golfTimeTable("떤선녓 국제공항(SGN) 기준 평소 교통 시간입니다. 출퇴근 시간·주말·비 오는 날에는 더 걸릴 수 있습니다.")}<p class="hub-more"><a href="/rent/golf-transfer.html">골프장 이동 차량 안내 전체 →</a></p></section>
     ${groups.map((group) => `<section class="guide-group"><h2>${group}</h2><ul class="guide-list">${rentPages.filter((page) => page.group === group).map(card).join("")}</ul></section>`).join("")}
-    <section class="guide-group"><h2>숙소·저녁 일정과 함께</h2><ul class="guide-list"><li><a href="${poolvilla.villaList}" target="_blank" rel="noopener"><em>숙소</em><strong>${poolvilla.name} 풀빌라 목록</strong><span>${poolvilla.villaRooms} 풀빌라를 룸 수로 골라 보고, 골프장·차량과 함께 견적 받으세요.</span></a></li><li><a href="${vietnambam.hcm.url}" target="_blank" rel="noopener"><em>저녁 일정</em><strong>${escapeHtml(vietnambam.hcm.label)}</strong><span>라운드 뒤 저녁 일정은 자매 사이트 베트남밤에서 볼 수 있습니다.</span></a></li></ul></section></section>
+    <section class="guide-group"><h2>숙소와 함께</h2><ul class="guide-list"><li><a href="${poolvilla.villaList}" target="_blank" rel="noopener"><em>숙소</em><strong>${poolvilla.name} 풀빌라 목록</strong><span>${poolvilla.villaRooms} 풀빌라를 룸 수로 골라 보고, 골프장·차량과 함께 견적 받으세요.</span></a></li></ul></section></section>
     <section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">날짜와 인원만 알려주세요</p><h2>골프·숙소·차량, 한 번에 견적</h2><p>차량은 기본으로 넣어 드리고 필요 없으면 빼 드립니다. 홈페이지에서는 결제하지 않습니다.</p></div><a class="button button-kakao button-lg" href="/go/golf-combo" data-combo="rent-hub">골프·숙소·차량 한 번에 견적</a></div></section>`;
   const itemUrls = [...vehicleTypes.map((type) => type.page), "/rent/golf-transfer.html", ...hcmCourses.map(golfRentPath), ...rentPages.filter((page) => groups.includes(page.group)).map((page) => `/rent/${page.slug}.html`)];
   const itemList = { "@context": "https://schema.org", "@type": "ItemList", name: "호치민 차량 렌트 상황별 안내", itemListElement: itemUrls.map((url, index) => ({ "@type": "ListItem", position: index + 1, url: `${site.siteUrl}${url}` })) };
