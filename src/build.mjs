@@ -242,7 +242,7 @@ function footer(pathname = "") {
       </div>
       <div class="shell copyright">© ${new Date().getFullYear()} ${site.englishName}. All rights reserved.</div>
     </footer>
-    <div class="mobile-cta-bar"><a class="mobile-cta-golf" href="/golf">골프장 ${courses.length}곳</a>${courseOfPath(pathname) ? `<a class="mobile-cta-kakao" href="/go/quick-golf?from=${courseOfPath(pathname).slug}" data-one-tap="${escapeHtml(`[신짜오골프] ${courseOfPath(pathname).name} 견적 문의\n날짜·인원·티오프 희망 시간은 이어서 알려 드릴게요.`)}">12월 티타임·견적 카톡</a>` : `<button class="mobile-cta-kakao js-consult" type="button" data-interest="모바일 하단 상담">카카오톡 예약 문의</button>`}</div>
+    <div class="mobile-cta-bar"><a class="mobile-cta-golf" href="/golf">골프장 ${courses.length}곳</a>${topicKakao(pathname) || (courseOfPath(pathname) ? `<a class="mobile-cta-kakao" href="/go/quick-golf?from=${courseOfPath(pathname).slug}" data-one-tap="${escapeHtml(`[신짜오골프] ${courseOfPath(pathname).name} 견적 문의\n날짜·인원·티오프 희망 시간은 이어서 알려 드릴게요.`)}">12월 티타임·견적 카톡</a>` : `<button class="mobile-cta-kakao js-consult" type="button" data-interest="모바일 하단 상담">카카오톡 예약 문의</button>`)}</div>
     <script src="/assets/js/site.js?v=${scriptVersion}" defer></script>
     <script src="/assets/js/req-card.js?v=${reqCardVersion}" defer></script>
     <script src="https://company-site-monitor.vercel.app/tracker.js?site=xinchao-golf" defer></script>`;
@@ -1241,6 +1241,19 @@ function airportPage() {
 
 // 호치민 골프채 대여(2026-11-25 대표님 새 상품, 총괄 지시): 호치민 라운드 전용·남성용 4세트. 금액 숫자·타사 비교 없음.
 // 자료 = 총괄연락/골프채대여_상담용_20261125/골프채대여_상담안내.md. 세트 사진은 제조사 카탈로그라 싣지 않고 구성만 글로 보여 준다(실물 사진 오면 넣음).
+// 12-12 총괄(사업부\공통\검색노출\유입문의_끊김_20261212.md): 검색 손님 3명·카톡 열기 0인 4쪽만 아래 띠 카톡 단추를 그 쪽 주제 글로 바꾸고,
+// /go/quick-golf 중간 쪽 없이 카톡으로 바로 보내 그 쪽 '카톡 열기'로 셈(중간 쪽 자동 열기는 kakao_auto라 안 셈). data-cta로 어느 쪽 단추인지 남김. 요약 복사(data-one-tap)는 그대로.
+const TOPIC_KAKAO = {
+  "/golf/thu-duc-country-club.html": ["course-thu-duc", "투득CC 티타임·견적 카톡", "[신짜오골프] 투득 컨트리클럽 견적 문의\n날짜·인원·티오프 희망 시간은 이어서 알려 드릴게요."],
+  "/golf/leman-golf-club.html": ["course-leman", "레만CC 티타임·견적 카톡", "[신짜오골프] 빈펄 레만 골프클럽 견적 문의\n날짜·인원·티오프 희망 시간은 이어서 알려 드릴게요."],
+  "/club-rental": ["club-rental", "골프채 대여 카톡 문의", "[신짜오골프] 골프채 대여 문의\n세트 번호·날짜·라운드 수는 이어서 알려 드릴게요."],
+  "/blog/hochiminh-golf-clothing-guide.html": ["clothing-guide", "골프 준비물·예약 카톡", "[신짜오골프] 골프 라운드 준비·예약 문의\n날짜·인원·골프장은 이어서 알려 드릴게요."],
+};
+function topicKakao(pathname) {
+  const key = String(pathname || "").replace(/index\.html$/, "").replace(/(.)\/$/, "$1");
+  const t = TOPIC_KAKAO[key];
+  return t ? `<a class="mobile-cta-kakao" href="${site.kakaoUrl}" data-cta="${t[0]}" data-one-tap="${escapeHtml(t[2])}">${t[1]}</a>` : "";
+}
 const clubGo = "/go/quick-golf?from=club";
 const clubSets = [
   ["SET 1", "테일러메이드 M4 세트", "한 브랜드로 맞춘 세트, 웨지까지", [["드라이버", "테일러메이드 M4"], ["우드", "테일러메이드 제트스피드 3번(15°)"], ["유틸리티", "테일러메이드 M4 레스큐 3번(19°)"], ["아이언", "테일러메이드 M4"], ["웨지", "테일러메이드 M4"], ["퍼터", "오디세이 VERSA #2 또는 도깨비 KDX-333P"]]],
