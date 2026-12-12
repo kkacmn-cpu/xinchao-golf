@@ -437,6 +437,7 @@ function homePage() {
       <div class="shell">
         <div class="section-heading"><div><p class="eyebrow">대표 코스</p><h2 id="signature-title">한 번은 꼭 쳐봐야 할 베트남 대표 코스</h2></div><a class="text-link" href="/golf">${courses.length}곳 모두 보기 →</a></div>
         <div class="signature-grid">${["the-bluffs-grand-ho-tram", "hoiana-shores-golf-club", "montgomerie-links-vietnam", "kn-golf-links-cam-ranh", "ba-na-hills-golf-club", "dalat-at-1200"].map((slug, index) => { const course = courses.find((item) => item.slug === slug); const img = course.image?.startsWith("courses/") ? course.image : (course.gallery?.[0] || course.image); return `<a class="signature-card${index === 0 ? " is-feature" : ""}" href="/golf/${course.slug}.html" style="--card-img:url('/assets/images/${img}')"><span class="signature-region">${escapeHtml(areaOf(course).name)}</span><strong>${escapeHtml(course.name)}</strong><em>${escapeHtml(course.holes.split(" ")[0])} · 공항에서 ${escapeHtml(course.drive)}</em></a>`; }).join("")}</div>
+        <p class="ranking-line">어느 골프장부터 볼지 고민이면 구글 후기 수와 평점으로 줄 세운 <a href="${rankingPath}">베트남 골프장 순위 TOP 10</a>을 먼저 보세요.</p>
       </div>
     </section>
     <section class="section prep-section">
@@ -834,6 +835,7 @@ const regionBoards = [
   { key: "dalat", sections: true, name: "달랏", lead: "달랏 골프장 예약과 일정 글을 모았습니다.", words: ["달랏"] },
 ];
 
+// 12-12 총괄(5칸초안_구글첫쪽0 B안): 첫 화면 대표 코스 아래·/blog 글 목록 위에도 1개씩.
 // 12-08 총괄(검색 노출 원인 파일 초안 1): 순위 글로 가는 안쪽 링크. 쪽마다 1개. 다낭·호치민 쪽은 글 목록에 이미 있어 넣지 않는다.
 const rankingPath = "/guide/vietnam-golf-course-ranking-google-reviews.html";
 const rankingLines = {
@@ -1471,7 +1473,7 @@ ${courseRows.length ? `<section class="guide-group"><h2>${escapeHtml(hub.courseT
 
 function blogPage() {
   const cards = blogPosts.map((post) => `<article class="post-card"><a href="/blog/${post.file}"><img src="/assets/blog/${post.cover}" width="1200" height="800" loading="lazy" decoding="async" alt="${escapeHtml(post.title)}"></a><div><span>${post.category}</span><h2><a href="/blog/${post.file}">${escapeHtml(post.title)}</a></h2><p>${escapeHtml(post.description)}</p><a class="text-link" href="/blog/${post.file}">내용 보기 →</a></div></article>`).join("");
-  const content = `<section class="page-hero"><div class="shell"><p class="eyebrow">골프·숙소 정보</p><h1>베트남 골프·숙소 정보</h1><p>골프장 고르기, 숙소 이용, 이동과 일정 준비까지 베트남 골프여행 전에 알아 두면 좋은 정보를 모았습니다.</p></div></section><section class="section shell"><div class="post-grid">${cards}</div></section><section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">찾는 정보가 없나요?</p><h2>날짜와 인원만 알려주세요</h2><p>골프장과 숙소·차량을 함께 확인합니다.</p></div><button class="button button-light js-consult" type="button" data-interest="골프 및 숙소 상담">상담하기</button></div></section>`;
+  const content = `<section class="page-hero"><div class="shell"><p class="eyebrow">골프·숙소 정보</p><h1>베트남 골프·숙소 정보</h1><p>골프장 고르기, 숙소 이용, 이동과 일정 준비까지 베트남 골프여행 전에 알아 두면 좋은 정보를 모았습니다.</p></div></section><section class="section shell"><p class="ranking-line blog-ranking-line">골프장 고르기가 처음이면 구글 후기 수와 평점으로 줄 세운 <a href="${rankingPath}">베트남 골프장 순위 TOP 10</a>부터 보세요.</p><div class="post-grid">${cards}</div></section><section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">찾는 정보가 없나요?</p><h2>날짜와 인원만 알려주세요</h2><p>골프장과 숙소·차량을 함께 확인합니다.</p></div><button class="button button-light js-consult" type="button" data-interest="골프 및 숙소 상담">상담하기</button></div></section>`;
   return layout({ title: "베트남 골프·숙소 정보", description: "호치민을 중심으로 베트남 골프장 고르기·예약, 공항과 골프장 차량, 풀빌라·아파트 숙소, 우천·복장까지 상담 전에 알아둘 정보를 한국어로 정리한 글 모음입니다. 날짜·인원을 보내 주시면 카카오톡으로 확인해 드립니다.", pathname: "/blog", active: "blog", content });
 }
 

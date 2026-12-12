@@ -1465,4 +1465,4 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 /* 카드가 2장뿐인 지역: 설명을 두 줄에서 자르지 않음 */
 .dn-full-text .card-body > p:not(.english-name){display:block;overflow:visible;-webkit-line-clamp:none}
 /* 12-08 순위 글로 가는 한 줄 */
-.ranking-line{margin:18px 0 0;font-size:15px;line-height:1.7;word-break:keep-all}.ranking-line a{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:3px}.filter-bar+.ranking-line{margin:0 0 20px}
+.ranking-line{margin:18px 0 0;font-size:15px;line-height:1.7;word-break:keep-all}.ranking-line a{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:3px}.filter-bar+.ranking-line{margin:0 0 20px}.blog-ranking-line{margin:0 0 20px}
