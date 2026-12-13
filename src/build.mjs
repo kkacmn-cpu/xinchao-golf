@@ -1387,7 +1387,7 @@ function golfRentPage(course) {
     // 11-30 총괄 SEO 점검표 5번: /golf/* 와 같은 골프장 이름·"공항 이동시간"으로 겨루지 않게 차량 쪽은 "가는 차량 렌트·인승"만 앞에 둔다.
     title: `${flatName(course.name)} 가는 차량 렌트 — 호치민 출발 7·16인승 고르기`,
     description: `${flatName(course.name)} 가는 차량 렌트. 2명은 7인승, 3명 이상은 16인승이 기본이고 인원·골프백·캐리어 수에 맞춰 고릅니다. ${airportShort(course)} 기준 약 ${course.drive} 거리이며 숙소·골프 일정을 함께 한국어로 상담합니다.`,
-    image: course.image && !course.aiStaged ? course.image : "service-vehicle.webp", // AI 연출 사진은 차량 쪽에 쓰지 않는다
+    image: course.image && !course.aiStaged ? courseHeroImage(course) : "service-vehicle.webp", // AI 연출 사진은 차량 쪽에 쓰지 않는다 · 12-13 총괄: 첫 화면은 골프장 쪽과 같은 큰 사진(하모니 672→1200, 1280폭 흐림)
     eyebrow: `차량 렌트 · ${course.region} 골프장`,
     h1: `${courseLabel(course)}까지 차량`,
     lead: `${escapeHtml(course.name)}(${escapeHtml(course.location)})까지 차량을 상담합니다. ${escapeHtml(airportShort(course))}에서 평소 교통 약 ${escapeHtml(course.drive)}${km}입니다.`,
