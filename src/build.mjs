@@ -1426,8 +1426,24 @@ function guideIndexPage() {
 const clubRentalSideLink = '<a class="side-link" href="/club-rental">호치민 골프채 대여·렌탈 예약 →</a>';
 const hcmGolfGuide = (guide) => (guide.title.includes("호치민") || guide.slug.includes("hochiminh")) && guide.slug !== "hochiminh-golf-club-rental-available";
 const hcmGolfPost = (post) => String(post.region || "").startsWith("호치민") && String(post.category || "").includes("골프");
+// 12-14 총괄: '같이 보면 좋은 글'은 같은 지역 글 먼저(다낭 글에 하노이·호치민·달랏 글이 붙던 문제). 글 데이터에 지역 칸이 없어 제목의 지역 낱말(게시판 words)로, 없으면 slug로 정한다. 두 지역 이상이 걸리면 지역 없음.
+const guideSlugRegions = [["hochiminh", /hochiminh|ho-chi-minh|saigon/], ["hanoi", /hanoi|ha-noi|ha-long|halong|haiphong|tam-dao/], ["danang", /danang|da-nang|hoian|hoi-an|hoiana|ba-na|montgomerie|lang-co/], ["nhatrang", /nhatrang|nha-trang|cam-ranh/], ["phuquoc", /phuquoc|phu-quoc/], ["dalat", /dalat|da-lat/]];
+function guideRegionOf(guide) {
+  if (guide.region) return guide.region;
+  const hits = regionBoards.filter((board) => board.key !== "vungtau" && board.words.some((word) => guide.title.includes(word))).map((board) => board.key);
+  if (hits.length) return hits.length === 1 ? hits[0] : "";
+  const slugHits = guideSlugRegions.filter(([, re]) => re.test(guide.slug)).map(([key]) => key);
+  return slugHits.length === 1 ? slugHits[0] : "";
+}
+function relatedGuidesFor(guide) {
+  const region = guideRegionOf(guide);
+  const others = guides.filter((item) => item.slug !== guide.slug);
+  const sameRegion = region ? others.filter((item) => guideRegionOf(item) === region) : [];
+  const picks = [...sameRegion.filter((item) => item.category === guide.category), ...sameRegion.filter((item) => item.category !== guide.category), ...others.filter((item) => item.category === guide.category)];
+  return [...new Map(picks.map((item) => [item.slug, item])).values()].slice(0, 4);
+}
 function guidePage(guide) {
-  const related = guides.filter((item) => item.category === guide.category && item.slug !== guide.slug).slice(0, 4);
+  const related = relatedGuidesFor(guide);
   const hub = hubForCategory(guide.category);
   const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/guide">예약 가이드</a><span>›</span>${hub ? `<a href="${hub.path}">${escapeHtml(hub.label)}</a><span>›</span>` : ""}<span aria-current="page">${escapeHtml(guide.title)}</span></nav><section class="article-hero shell"><p class="eyebrow">${guide.category}</p><h1>${escapeHtml(guide.title)}</h1><p>${escapeHtml(guide.sub)}</p><div><time datetime="${guide.date}">${guide.date}</time><span>신짜오골프 편집부</span></div></section><div class="article-layout shell"><div class="article-body guide-article">${guide.body}${related.length ? `<h2>같이 보면 좋은 글</h2><ul>${related.map((item) => `<li><a href="/guide/${item.slug}.html">${escapeHtml(item.title)}</a></li>`).join("")}</ul>` : ""}</div><aside class="side-consult"><strong>예약 상담</strong><p>날짜·인원·희망 골프장을 알려주시면 가능 여부를 확인해드립니다.</p>${hub ? `<a class="side-link" href="${hub.path}">${escapeHtml(hub.label)} 글 모아 보기 →</a>` : ""}${hcmGolfGuide(guide) ? clubRentalSideLink : ""}<a class="side-link" href="/guide">예약 가이드 전체 →</a><button class="button button-block js-consult" type="button" data-interest="${escapeHtml(guide.title)} 관련 상담">상담하기</button></aside></div>`;
   const schema = [{
