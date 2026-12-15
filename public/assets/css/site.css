@@ -1473,3 +1473,20 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .guide-article .inquiry-sample { margin: 0 0 10px; padding: 8px 12px; line-height: 1.5; border-left: 4px solid var(--green); border-radius: 8px; background: var(--green-soft); color: var(--green-dark); font-size: 15px; }
 .guide-article .inquiry-help { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
 .guide-article .inquiry-box .guide-cta { margin: 0 0 16px; }
+
+/* 12-15 하노이 쪽 첫 화면 문의 상자 */
+.region-send-card { max-width: 680px; margin: 18px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.region-send-card .region-send-title { margin: 0; color: var(--ink) !important; font-size: 1rem !important; font-weight: 800; }
+.region-send-card ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; padding: 0; list-style: none; }
+.region-send-card li { padding: 3px 10px; border-radius: 999px; background: #f1f4f2; color: var(--ink); font-size: 15px; }
+@media (max-width: 760px) { .region-send-card .button { display: flex; width: 100%; } }
+.region-send-card .region-send-more { margin: 10px 0 0; font-size: 15px; }
+.region-send-card .region-send-more a { color: var(--green-dark); font-weight: 600; }
+.hanoi-quote-card .hq-list { display: grid; gap: 12px; margin-top: 14px; }
+@media (min-width: 761px) { .hanoi-quote-card .hq-list { grid-template-columns: 1fr 1fr; } }
+.hanoi-quote-card article { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.hanoi-quote-card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.hanoi-quote-card article p { margin: 0 0 8px; }
+.hanoi-quote-card .hq-note { color: var(--muted); font-size: 15px; }
+@media (max-width: 760px) { .hanoi-quote-card .button { display: flex; width: 100%; } }
+.hanoi-quote-card b { font-weight: 800; }
