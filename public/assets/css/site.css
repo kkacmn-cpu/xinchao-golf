@@ -1501,3 +1501,8 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .hub-send-card .hub-send-title { margin: 0; color: var(--ink) !important; font-size: 15px !important; font-weight: 800; }
 .hub-send-card ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; padding: 0; list-style: none; }
 .hub-send-card li { padding: 2px 9px; border-radius: 999px; background: #f1f4f2; color: var(--ink); font-size: 15px; }
+/* 총괄 12-15 Codex 1889: 카톡·요청서 단추 바로 앞 안내 한 줄 */
+.kakao-paste-note{margin:10px 0 8px;color:var(--muted);font-size:15px;line-height:1.5;word-break:keep-all}
+.req-card .kakao-paste-note{margin-top:18px}
+.kakao-paste-note + .req-send{margin-top:4px}
+.hero-x .kakao-paste-note{max-width:560px;margin:-12px 0 14px;color:#fff;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.7),0 0 10px rgba(0,0,0,.5)}
