@@ -1466,3 +1466,10 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .dn-full-text .card-body > p:not(.english-name){display:block;overflow:visible;-webkit-line-clamp:none}
 /* 12-08 순위 글로 가는 한 줄 */
 .ranking-line{margin:18px 0 0;font-size:15px;line-height:1.7;word-break:keep-all}.ranking-line a{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:3px}.filter-bar+.ranking-line{margin:0 0 20px}.blog-ranking-line{margin:0 0 20px}
+.guide-article .inquiry-box { margin: -24px 0 20px; padding: 10px 14px 4px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcfb; }
+.guide-article .inquiry-box h2 { margin: 0 0 4px; font-size: 1.05rem; line-height: 1.4; }
+.guide-article .inquiry-box ul { margin: 0 0 12px; padding-left: 1.1em; }
+.guide-article .inquiry-box .inquiry-label { margin: 0 0 6px; font-weight: 800; font-size: 15px; }
+.guide-article .inquiry-sample { margin: 0 0 10px; padding: 8px 12px; line-height: 1.5; border-left: 4px solid var(--green); border-radius: 8px; background: var(--green-soft); color: var(--green-dark); font-size: 15px; }
+.guide-article .inquiry-help { margin: 0 0 12px; color: var(--muted); font-size: 15px; }
+.guide-article .inquiry-box .guide-cta { margin: 0 0 16px; }
