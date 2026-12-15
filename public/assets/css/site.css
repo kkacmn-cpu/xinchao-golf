@@ -1490,3 +1490,14 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .hanoi-quote-card .hq-note { color: var(--muted); font-size: 15px; }
 @media (max-width: 760px) { .hanoi-quote-card .button { display: flex; width: 100%; } }
 .hanoi-quote-card b { font-weight: 800; }
+/* 12-15 호치민 공항 쪽 첫 화면 '보낼 것' 상자(풀빌라 PR 146과 같은 틀) */
+.airport-send-card { max-width: 680px; margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,.96); color: var(--ink); }
+.airport-send-card .airport-send-title { margin: 0; color: var(--ink) !important; font-size: 1rem !important; font-weight: 800; }
+.airport-send-card ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; padding: 0; list-style: none; }
+.airport-send-card li { padding: 2px 9px; border-radius: 999px; background: #f1f4f2; color: var(--ink); font-size: 15px; }
+.airport-send-card .airport-send-ft { margin: 0; color: #3f4a45 !important; font-size: 15px !important; }
+/* 12-15 다낭·나트랑·푸꾸옥 쪽 첫 화면 '보낼 것'(하노이 판과 같은 네 가지, 카톡은 위 단추) */
+.hub-send-card { max-width: 560px; margin: 12px 0 0; padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,.94); color: var(--ink); }
+.hub-send-card .hub-send-title { margin: 0; color: var(--ink) !important; font-size: 15px !important; font-weight: 800; }
+.hub-send-card ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; padding: 0; list-style: none; }
+.hub-send-card li { padding: 2px 9px; border-radius: 999px; background: #f1f4f2; color: var(--ink); font-size: 15px; }
