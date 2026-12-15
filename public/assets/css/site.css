@@ -1480,3 +1480,12 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .region-send-card ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; padding: 0; list-style: none; }
 .region-send-card li { padding: 3px 10px; border-radius: 999px; background: #f1f4f2; color: var(--ink); font-size: 15px; }
 @media (max-width: 760px) { .region-send-card .button { display: flex; width: 100%; } }
+.region-send-card .region-send-more { margin: 10px 0 0; font-size: 15px; }
+.region-send-card .region-send-more a { color: var(--green-dark); font-weight: 700; }
+.hanoi-quote-card .hq-list { display: grid; gap: 12px; margin-top: 14px; }
+@media (min-width: 761px) { .hanoi-quote-card .hq-list { grid-template-columns: 1fr 1fr; } }
+.hanoi-quote-card article { padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); }
+.hanoi-quote-card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.hanoi-quote-card article p { margin: 0 0 8px; }
+.hanoi-quote-card .hq-note { color: var(--muted); font-size: 15px; }
+@media (max-width: 760px) { .hanoi-quote-card .button { display: flex; width: 100%; } }
