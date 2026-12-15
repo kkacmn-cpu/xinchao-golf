@@ -644,7 +644,7 @@ function quickQuoteCard(course) {
   const chip = (attrs, label) => `<button type="button" class="qq-chip" aria-pressed="false" ${attrs}>${label}</button>`;
   return `
     <section class="quick-quote shell" id="quick-quote" aria-labelledby="qq-title" data-qq-site="golf" data-name="${escapeHtml(course.name)}" data-slug="${course.slug}" data-drive-max="${driveMaxMinutes(course.drive)}" data-airport="${escapeHtml(airportShort(course))}">
-      <div class="qq-head"><p class="eyebrow">빠른 견적</p><h2 id="qq-title">날짜·인원만 누르면 카톡으로 견적 요청</h2><p>로그인·결제 없이 ${escapeHtml(course.shortName)} 이름이 들어간 요약을 카톡으로 보냅니다.</p></div>
+      <div class="qq-head"><p class="eyebrow">빠른 견적</p><h2 id="qq-title">날짜·인원을 골라 카톡으로 견적 요청</h2><p>로그인·결제 없이 ${escapeHtml(course.shortName)} 이름이 들어간 요약이 복사됩니다. 카톡에 붙여넣고 직접 보내 주세요.</p></div>
       <fieldset class="qq-group" data-qq="date"><legend>날짜</legend><div class="qq-chips">${chip('data-date="sat0"', "이번 주 토")}${chip('data-date="sun0"', "이번 주 일")}${chip('data-date="sat1"', "다음 주 토")}${chip("data-date-pick", "직접 고르기")}</div><input class="qq-input qq-date" type="date" hidden aria-label="날짜 직접 고르기"></fieldset>
       <fieldset class="qq-group" data-qq="people"><legend>인원</legend><div class="qq-chips">${[2, 3, 4, 8].map((n) => chip(`data-people="${n}"`, `${n}명`)).join("")}${chip("data-people-pick", "직접")}</div><input class="qq-input qq-people" type="number" min="1" max="60" inputmode="numeric" placeholder="인원 수" hidden aria-label="인원 직접 입력"></fieldset>
       <fieldset class="qq-group" data-qq="holes"><legend>홀 <small>(선택)</small></legend><div class="qq-chips">${["18홀", "27홀", "36홀"].map((h) => chip(`data-holes="${h}"`, h)).join("")}</div></fieldset>
@@ -1173,7 +1173,7 @@ const reqFoot = (label, before = "") => `${before}<button class="button button-k
 const airportGo = "/go/airport-pickup";
 function airportReqCard() {
   return `<section class="req-card shell" id="req" aria-labelledby="req-title" data-go="${airportGo}" data-head="[신짜오골프 공항 픽업·패스트트랙 요청]">
-      <div class="qq-head"><p class="eyebrow">1분 요청서</p><h2 id="req-title">누르기만 하면 카톡으로 요청 끝</h2><p>로그인·결제 없이, 고른 내용이 요약돼 카톡 입력창에 붙습니다.</p></div>
+      <div class="qq-head"><p class="eyebrow">1분 요청서</p><h2 id="req-title">골라서 복사하고, 카톡에 붙여 보내기</h2><p>로그인·결제 없이, 고른 내용이 요약으로 복사됩니다. 카톡이 열리면 붙여넣고 직접 보내 주세요. 복사가 안 되면 편명·도착일과 시각·인원·짐을 적어 보내 주세요. 접수와 예약 확정은 담당자 답변으로 확인해 주세요.</p></div>
       ${reqGroup("필요한 것", "필요한 것 <small>(여러 개 가능)</small>", [["공항 픽업(도착)", "공항 픽업", true], ["공항 샌딩(출국)", "공항 샌딩"], ["입국 패스트트랙", "입국 패스트트랙"], ["출국 패스트트랙", "출국 패스트트랙"]].map(([v, label, on]) => reqChip(`data-v="${v}"`, label, !!on)).join(""), { multi: true, required: true })}
       ${reqDate()}
       ${reqPeople([1, 2, 3, 4, 8])}
@@ -1187,7 +1187,7 @@ function airportReqCard() {
 
 function comboReqCard() {
   return `<section class="req-card shell combo-card" id="combo" aria-labelledby="combo-title" data-go="${golfComboPath}" data-head="[신짜오골프 골프·숙소·차량 한 번에 견적]">
-      <div class="qq-head"><p class="eyebrow">12월 성수기 · 연말 티타임은 먼저 찹니다</p><h2 id="combo-title">골프·숙소·차량, 한 장의 견적으로</h2><p>골프장·숙소·공항 차량을 따로 알아보지 마세요. 날짜·인원만 누르면 세 가지를 묶어 카톡으로 견적 드립니다.</p></div>
+      <div class="qq-head"><p class="eyebrow">12월 성수기 · 연말 티타임은 먼저 찹니다</p><h2 id="combo-title">골프·숙소·차량, 한 장의 견적으로</h2><p>골프장·숙소·공항 차량을 따로 알아보지 마세요. 날짜·인원을 골라 요약을 카톡에 붙여 보내 주시면 세 가지를 묶어 견적 드립니다.</p></div>
       ${reqDate(reqChip('data-v="12월 중(날짜 상담)"', "12월 중"))}
       ${reqPeople([2, 4, 8, 12])}
       ${reqGroup("라운드", "라운드 수", ["1회", "2회", "3회", "4회 이상"].map((v) => reqChip(`data-v="${v}"`, v)).join(""))}
@@ -1202,7 +1202,7 @@ function comboReqCard() {
 
 // 주제 모음(가격·예약·일정) 1분 요청서(2026-11-23): 방문 2·3위 쪽에서 바로 카톡 견적. 금액은 적지 않는다.
 function hubReqCard(hub) {
-  const t = { price: ["같은 조건으로 가격 받기", "날짜·인원·홀 수를 누르면 이 조건 그대로 카톡에 붙습니다. 그린피·캐디·카트·차량을 나눠 견적 드립니다.", "카톡으로 가격 받기"], booking: ["티타임 가능 여부부터 확인", "날짜·인원·홀 수를 누르면 카톡 입력창에 붙습니다. 골프장 회신을 받아 티오프를 알려 드립니다.", "카톡으로 예약 문의"], itinerary: ["일정 그대로 상담 받기", "날짜·인원·라운드 수를 누르면 카톡 입력창에 붙습니다. 골프장·이동 순서를 맞춰 드립니다.", "카톡으로 일정 상담"] }[hub.key] || ["카톡으로 바로 상담", "날짜·인원을 누르면 카톡 입력창에 붙습니다.", "카톡으로 보내기"];
+  const t = { price: ["같은 조건으로 가격 받기", "날짜·인원·홀 수를 고르면 이 조건이 요약으로 복사됩니다. 그린피·캐디·카트·차량을 나눠 견적 드립니다.", "카톡으로 가격 받기"], booking: ["티타임 가능 여부부터 확인", "날짜·인원·홀 수를 고르면 요약이 복사됩니다. 골프장 회신을 받아 티오프를 알려 드립니다.", "카톡으로 예약 문의"], itinerary: ["일정 그대로 상담 받기", "날짜·인원·라운드 수를 고르면 요약이 복사됩니다. 골프장·이동 순서를 맞춰 드립니다.", "카톡으로 일정 상담"] }[hub.key] || ["카톡으로 바로 상담", "날짜·인원을 고르면 요약이 복사됩니다.", "카톡으로 보내기"];
   return `<section class="req-card shell" id="req" aria-labelledby="req-title" data-go="/go/quick-golf" data-head="[신짜오골프 ${escapeHtml(hub.label)} 문의]">
       <div class="qq-head"><p class="eyebrow">1분 요청서 · 12월은 연말 티타임이 먼저 찹니다</p><h2 id="req-title">${t[0]}</h2><p>${t[1]}</p></div>
       ${reqDate(reqChip('data-v="12월 중(날짜 상담)"', "12월 중"))}
@@ -1230,7 +1230,7 @@ function airportPage() {
     ["출국 패스트트랙", "출국", "체크인 뒤 출국 심사·보안 검색을 전용 줄로 안내합니다.", "여권 영문 이름, 출국 편명, 인원"],
   ];
   const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><span aria-current="page">공항 픽업·패스트트랙</span></nav>
-    <section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/service-vehicle.webp')"><div class="shell"><p class="eyebrow">공항 픽업·샌딩 · 패스트트랙</p><h1>호치민 공항 픽업·패스트트랙,<br>카톡 한 번에 예약</h1><p>탄손넛(떤선녓) 공항 도착부터 숙소·골프장까지. 편명·인원·짐만 보내 주시면 차량과 패스트트랙을 함께 잡아 드립니다.</p><div class="hero-x-actions"><a class="button button-kakao" href="#req">1분 요청서 쓰기</a><a class="button button-glass" href="${airportGo}">카톡 바로 문의</a></div><div class="airport-send-card"><p class="airport-send-title">픽업 문의 때 보낼 것</p><ul><li>편명</li><li>도착일과 현지 시각</li><li>인원</li><li>숙소명</li><li>캐리어와 골프백 개수</li></ul><p class="airport-send-ft">차량 없이 패스트트랙만이면 요청서에 기본 선택된 ‘공항 픽업’을 눌러 해제하고 보내 주세요.</p></div></div></section>
+    <section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/service-vehicle.webp')"><div class="shell"><p class="eyebrow">공항 픽업·샌딩 · 패스트트랙</p><h1>호치민 공항 픽업·패스트트랙,<br>카톡으로 예약 문의</h1><p>탄손넛(떤선녓) 공항 도착부터 숙소·골프장까지. 편명·인원·짐만 보내 주시면 차량과 패스트트랙을 함께 잡아 드립니다.</p><div class="hero-x-actions"><a class="button button-kakao" href="#req">1분 요청서 쓰기</a><a class="button button-glass" href="${airportGo}">카톡 바로 문의</a></div><div class="airport-send-card"><p class="airport-send-title">픽업 문의 때 보낼 것</p><ul><li>편명</li><li>도착일과 현지 시각</li><li>인원</li><li>숙소명</li><li>캐리어와 골프백 개수</li></ul><p class="airport-send-ft">차량 없이 패스트트랙만이면 요청서에 기본 선택된 ‘공항 픽업’을 눌러 해제하고 보내 주세요.</p></div></div></section>
     ${airportReqCard()}
     <section class="section shell"><div class="section-heading"><div><p class="eyebrow">도착하는 날</p><h2>비행기에서 숙소까지 이렇게 진행됩니다</h2></div></div>
       <ol class="airport-steps"><li><strong>예약 확정</strong><span>편명·인원·짐을 보내 주시면 차량과 패스트트랙을 확정하고 기사 정보를 카톡으로 보내 드립니다.</span></li><li><strong>입국 패스트트랙 <small>(신청 시)</small></strong><span>공항 직원이 이름 피켓으로 맞이해 입국 심사를 전용 줄로 안내합니다.</span></li><li><strong>짐 찾기</strong><span>골프백·캐리어를 모두 받은 뒤 출구로 나옵니다.</span></li><li><strong>기사 미팅</strong><span>출구에서 이름 피켓을 든 기사를 만납니다. 손님 단톡방에서 기사가 실시간 위치를 알려 드립니다.</span></li><li><strong>숙소·골프장 도착</strong><span>시내 숙소, 풀빌라, 또는 바로 골프장으로 이동합니다.</span></li></ol>
@@ -1277,7 +1277,7 @@ const clubSets = [
 
 function clubReqCard() {
   return `<section class="req-card shell" id="req" aria-labelledby="req-title" data-go="/go/quick-golf" data-from="club" data-head="[신짜오골프 골프채 대여 요청]">
-      <div class="qq-head"><p class="eyebrow">1분 요청서</p><h2 id="req-title">세트 번호만 누르세요</h2><p>로그인·결제 없이, 고른 내용이 요약돼 카톡 입력창에 붙습니다. 골프 예약과 함께 보내셔도 됩니다.</p></div>
+      <div class="qq-head"><p class="eyebrow">1분 요청서</p><h2 id="req-title">세트 번호·날짜·인원을 골라 주세요</h2><p>로그인·결제 없이, 고른 내용이 요약으로 복사됩니다. 카톡이 열리면 붙여넣고 직접 보내 주세요. 복사가 안 되면 세트 번호·날짜·인원을 적어 보내 주세요. 접수와 예약 확정은 담당자 답변으로 확인해 주세요.</p></div>
       ${reqGroup("세트", "세트 번호 <small>(여러 명이면 번호를 다르게, 여러 개 가능)</small>", clubSets.map(([no]) => reqChip(`data-v="${no}"`, no)).join("") + reqChip('data-v="세트 추천 부탁"', "추천해 주세요"), { multi: true, required: true })}
       ${reqDate()}
       ${reqPeople([1, 2, 3, 4])}
@@ -1302,7 +1302,7 @@ function clubRentalPage() {
     ["치기 쉬움", "한국 골퍼가 많이 쓰는 브랜드", "테일러메이드·캘러웨이·핑·스릭슨·브리지스톤·오디세이로 치기 쉽게 맞췄습니다."],
   ];
   const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><span aria-current="page">골프채 대여</span></nav>
-    <section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/hero-golf-longthanh.webp')"><div class="shell"><p class="eyebrow">호치민 라운드 전용 · 남성용 4세트</p><h1>호치민 골프채 대여,<br>세트 번호만 고르세요</h1><p>골프백 없이 가볍게 오세요. 브랜드 클럽 4세트 중 번호만 알려 주시면 됩니다. <strong>1세트 × 1라운드 약&nbsp;59,000원($41, 현지 1,100,000동)</strong>, 볼&nbsp;5개·티는 무료로 챙겨 드립니다. 새 장갑은 별도 판매이며, 원하시면 사이즈를 맞춰 준비해 드립니다.</p><div class="hero-x-actions"><a class="button button-kakao" href="#req">1분 요청서 쓰기</a><a class="button button-glass" href="${clubGo}">카톡 바로 문의</a></div></div></section>
+    <section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/hero-golf-longthanh.webp')"><div class="shell"><p class="eyebrow">호치민 라운드 전용 · 남성용 4세트</p><h1>호치민 골프채 대여,<br>세트 번호만 고르세요</h1><p>골프백 없이 가볍게 오세요. 브랜드 클럽 4세트 중 번호와 날짜·인원을 알려 주시면 됩니다. <strong>1세트 × 1라운드 약&nbsp;59,000원($41, 현지 1,100,000동)</strong>, 볼&nbsp;5개·티는 무료로 챙겨 드립니다. 새 장갑은 별도 판매이며, 원하시면 사이즈를 맞춰 준비해 드립니다.</p><div class="hero-x-actions"><a class="button button-kakao" href="#req">1분 요청서 쓰기</a><a class="button button-glass" href="${clubGo}">카톡 바로 문의</a></div></div></section>
     <section class="section shell"><div class="section-heading"><div><p class="eyebrow">신짜오 골프채 대여</p><h2>골프장에서 빌리는 것보다 나은 세 가지</h2></div></div>
       <div class="option-grid club-perks">${perks.map(([tag, name, text]) => `<article><span>${tag}</span><h3>${name}</h3><p>${text}</p></article>`).join("")}</div>
     </section>
@@ -1316,8 +1316,8 @@ function clubRentalPage() {
       <div class="guide-jump"><a class="button button-quiet" href="/golf-booking">호치민 골프 예약 방법</a><a class="button button-quiet" href="/regions/hochiminh.html">호치민 골프장 보기</a><a class="button button-quiet" href="/airport">공항 픽업·패스트트랙</a><a class="button button-quiet" href="/#combo">골프·숙소·차량 한 번에 견적</a></div>
     </section>
     <section class="section shell"><div class="section-heading"><div><p class="eyebrow">자주 묻는 질문</p><h2>골프채 대여 FAQ</h2></div></div><dl class="home-faq-list">${faqs.map(([q, a]) => `<div><dt>${escapeHtml(q)}</dt><dd>${escapeHtml(a)}</dd></div>`).join("")}</dl></section>
-    <section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">골프백 없이 가볍게</p><h2>세트 번호만 고르면,<br>카톡 한 번이면 끝</h2><p>요금은 골프 예약 견적서에 항목으로 함께 넣어 드립니다. 홈페이지에서는 결제하지 않습니다.</p></div><a class="button button-kakao button-lg" href="#req">1분 요청서 쓰기</a></div></section>`;
-  return layout({ title: "호치민 골프채 대여·렌탈 — 남성용 브랜드 클럽 4세트·볼·티 서비스", description: "호치민 라운드 전용 골프채 대여. 테일러메이드·캘러웨이·핑 등 남성용 4세트 중 번호만 알려 주세요. 1세트 × 1라운드 약 59,000원($41, 현지 1,100,000동), 볼 5개·티 무료. 새 장갑은 별도 판매(원하시면 사이즈 맞춰 준비).", pathname: "/club-rental", active: "services", image: "hero-golf-longthanh.webp", keywords: ["호치민 골프채 대여", "호치민 골프채 렌탈", "호치민 골프 클럽 렌탈", "베트남 골프채 대여", "호치민 골프 예약"], schema: [faqSchema(faqs), breadcrumbSchema([["홈", "/"], ["골프채 대여", "/club-rental"]])], content });
+    <section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">골프백 없이 가볍게</p><h2>세트 번호·날짜·인원을 골라<br>카톡에 붙여 보내 주세요</h2><p>요금은 골프 예약 견적서에 항목으로 함께 넣어 드립니다. 홈페이지에서는 결제하지 않습니다.</p></div><a class="button button-kakao button-lg" href="#req">1분 요청서 쓰기</a></div></section>`;
+  return layout({ title: "호치민 골프채 대여·렌탈 — 남성용 브랜드 클럽 4세트·볼·티 서비스", description: "호치민 라운드 전용 골프채 대여. 테일러메이드·캘러웨이·핑 등 남성용 4세트 중 번호와 날짜·인원을 알려 주세요. 1세트 × 1라운드 약 59,000원($41, 현지 1,100,000동), 볼 5개·티 무료. 새 장갑은 별도 판매(원하시면 사이즈 맞춰 준비).", pathname: "/club-rental", active: "services", image: "hero-golf-longthanh.webp", keywords: ["호치민 골프채 대여", "호치민 골프채 렌탈", "호치민 골프 클럽 렌탈", "베트남 골프채 대여", "호치민 골프 예약"], schema: [faqSchema(faqs), breadcrumbSchema([["홈", "/"], ["골프채 대여", "/club-rental"]])], content });
 }
 
 function vehiclePage() {
