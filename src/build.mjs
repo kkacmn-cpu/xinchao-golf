@@ -575,6 +575,8 @@ function courseGuideContent(course, guide) {
 // 키워드 지도(07, 2026-11-20) 골프장 칸 10곳 + 지역 칸 키워드 5곳: 검색어로 쓰는 골프장 이름과 "글 안 섹션"(가격·예약·코스·위치)을 더한다.
 // 후기 섹션은 실제 후기가 없어 만들지 않는다. 금액 숫자와 요금 안내 문장(pricing-guide)은 위 요금 요약과 겹치지 않게 쓴다.
 // 키워드 쪽 제목을 따로 정하는 곳(11-21 골프 키워드 맞춤표): 손님 검색어("탄손녓 골프장 가는 법")를 제목 앞에 둔다.
+// 12-19 총괄 TITLE-A-18: 제목엔 가격인데 쪽에 금액이 없는 골프장 → 제목만 "요금 구성"(본문·가격 그대로)
+const priceTitleA = new Set(["montgomerie-links-vietnam", "ba-na-hills-golf-club", "vinpearl-golf-nha-trang", "dalat-palace-golf-club", "vinpearl-golf-phu-quoc"]);
 const keywordTitles = {
   "tan-son-nhat-golf-course": "탄손넛 골프장 가격·예약·코스 안내 (탄손녓 골프코스, 공항에서 10~20분)", // 12-03 총괄 SEO 4번: '가는 법'은 /guide/tan-son-nhat-golf-course-how-to-get-there.html 몫으로 나눔
   // 11-28 서치콘솔: 'at-1200'·'at 1200' 검색에 6위로 노출되는데 클릭 0 → 손님이 치는 영문 표기를 제목 앞에 둔다.
@@ -582,7 +584,7 @@ const keywordTitles = {
   // 11-29 서치콘솔: '레전드힐 골프장'(10위)·'하노이 레전드힐 골프장'(5위) 노출인데 클릭 0 → 손님 검색어를 제목 앞에 둔다.
   "legend-hill-country-club": "하노이 레전드힐 골프장 예약 — 노이바이 공항 25~40분, 니클라우스 18홀", // 11-30 SEO 9번: 75자 → 줄임
   // 12-04 1위 대비: 서치콘솔 12-01·12-02 'sam tuyen lam golf' 16위 노출·클릭 0, 네이버 '삼투엔람 골프장' 상위 제목은 한글+영문 이름(SAM Tuyen Lam)·18홀 → 영문 이름을 제목에 넣고 공항 시간·18홀을 다른 상세와 같은 꼴로.
-  "sam-tuyen-lam-golf": "삼투엔람 골프장(SAM Tuyen Lam) 예약·가격 — 리엔크엉 공항 30~40분 18홀",
+  "sam-tuyen-lam-golf": "삼투엔람 골프장(SAM Tuyen Lam) 예약·요금 구성 — 리엔크엉 공항 30~40분 18홀",
   // 12-04 서치콘솔 28일: 롱탄 쪽 노출 7·클릭 0·48위, 검색어 '롱 탄 골프 클럽' 68위 / 네이버 '롱탄 골프장' 1쪽에 우리 0 → 손님 표기 둘 다 제목 앞에.
   "long-thanh-golf-club": "롱탄 골프장 예약·그린피 — 롱 탄 골프 클럽(Long Thanh Golf Club) 36홀, 공항 45~70분",
   // 12-04 총괄 16:04 유입 몰기: 쇼츠 상위 5편(치린CC 989회·호짬 더블러프 약 1,000회)에서 손님이 쓰는 이름을 제목 앞에.
@@ -815,7 +817,7 @@ function courseDetailPage(course) {
   }];
   return layout({
     // 이름에 괄호가 있으면(예: "쩌우득 골프장 (소나데지)") 괄호 안에서 다시 괄호가 겹치지 않게 "쩌우득 골프장·소나데지"로 쓴다.
-    title: keywordTitles[course.slug] || (keyword ? `${keyword} 가격·예약·위치 안내 (${keyword === flatName(course.name) ? course.englishName : flatName(course.name)})` : floorOf(course) ? `${flatName(course.name)} 가격·예약·위치·공항 이동시간 안내` : `${flatName(course.name)} 예약·위치·공항 이동시간 안내`), // 11-30 SEO 5번: "예약"을 앞에(차량 쪽과 의도 나눔). 12-04 SEO 5번 나머지: 쪽에 1인 하한 가격이 실제로 보이는 곳은 '가격'을 제목에(검색어 표 없는 6곳)
+    title: keywordTitles[course.slug] || (keyword ? `${keyword} ${priceTitleA.has(course.slug) ? "예약·요금 구성·위치" : "가격·예약·위치"} 안내 (${keyword === flatName(course.name) ? course.englishName : flatName(course.name)})` : floorOf(course) ? `${flatName(course.name)} 가격·예약·위치·공항 이동시간 안내` : `${flatName(course.name)} 예약·위치·공항 이동시간 안내`), // 11-30 SEO 5번: "예약"을 앞에(차량 쪽과 의도 나눔). 12-04 SEO 5번 나머지: 쪽에 1인 하한 가격이 실제로 보이는 곳은 '가격'을 제목에(검색어 표 없는 6곳)
     description: keywordDescriptions[course.slug] || (keyword
       ? `${keyword}(${keyword === flatName(course.name) ? course.englishName : `${flatName(course.name)}, ${course.englishName}`}) 위치·규모(${course.holes})와 ${airportShort(course)}에서 약 ${course.drive} 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.`
       : `${course.name}(${course.englishName}) 위치·규모와 ${airportShort(course)}에서 차량 약 ${course.drive} 이동 정보, 한국어 골프 일정 상담 안내.`),
@@ -1069,12 +1071,12 @@ function regionBoardPage(board) {
   // 12-03 전체점검 1주차 7번: 권역(홈·/golf, 예: 호치민권 15)과 게시판(예: 호치민 12) 숫자가 달라 보임 → 제목에 범위를 적는다.
   const countScope = boardScope(board);
   const others = regionBoards.filter((item) => item.key !== board.key).map((item) => `<a class="button button-quiet" href="/regions/${item.key}.html">${item.name}</a>`).join("");
-  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/regions">지역별 골프</a><span>›</span><span aria-current="page">${board.name}</span></nav><section class="page-hero"><div class="shell"><p class="eyebrow">지역별 골프 게시판</p><h1>${board.sections ? `${board.name} 골프장 ${board.key === "hochiminh" ? "추천 " : ""}${courseCount}곳${countScope} ${board.key === "hanoi" ? "예약·이동시간·요금 구성" : `${board.key === "hochiminh" ? "그린피" : "가격"}·예약${board.key === "hochiminh" ? "·부킹" : ""}·이동시간`} 안내` : `${board.name} 골프 예약·일정 안내`}</h1><p>${board.lead}</p>${board.key === "hanoi" ? hanoiSendBox : ""}${board.key === "hochiminh" ? `<div class="region-send-card"><p class="region-send-title">호치민 문의 때 보낼 것</p><ul><li>날짜</li><li>인원</li><li>골프장 희망(또는 “추천”)</li><li>숙소 희망</li></ul><div class="dec-hot-box">${xmasWeekendLine}${kakaoPasteNote}<button class="button button-kakao js-consult" type="button" data-interest="호치민 12월 주말 티타임 문의">12월 날짜 카톡으로 먼저 묻기</button></div><p class="region-send-more"><a href="/airport">탄손넛 공항 픽업·패스트트랙만 필요하면 →</a></p></div>` : ""}<div class="guide-jump">${board.key === "hochiminh" ? `<a class="button button-quiet" href="#region-plans">일정 예시 2박4일·3박5일·4박6일</a>` : ""}${others}</div></div></section><section class="section shell">${regionKeywordSections(board)}${board.key === "hochiminh" ? hcmDecSections() : ""}<section class="guide-group"><h2>${board.name} 골프 글 <span>${items.length}</span></h2>${items.length ? `<ul class="guide-list">${items.map((item) => `<li><a href="${item.href}"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.text || "")}</span></a></li>`).join("")}</ul>` : `<p>아직 이 지역 글을 준비 중입니다. 원하는 골프장과 날짜를 알려주시면 상담으로 먼저 안내해 드립니다.</p>`}</section></section><section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">${board.name} 골프 상담</p><h2>날짜·인원·희망 골프장을 알려주세요</h2><p>골프장 예약과 숙소·차량까지 일정에 맞춰 한 번에 안내해 드립니다.</p></div><button class="button js-consult" type="button" data-interest="${board.name} 골프 상담">${board.name} 골프 상담하기</button></div></section>`;
+  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/regions">지역별 골프</a><span>›</span><span aria-current="page">${board.name}</span></nav><section class="page-hero"><div class="shell"><p class="eyebrow">지역별 골프 게시판</p><h1>${board.sections ? `${board.name} 골프장 ${board.key === "hochiminh" ? "추천 " : ""}${courseCount}곳${countScope} ${["hanoi", "vungtau", "dalat"].includes(board.key) ? "예약·이동시간·요금 구성" : `${board.key === "hochiminh" ? "그린피" : "가격"}·예약${board.key === "hochiminh" ? "·부킹" : ""}·이동시간`} 안내` : `${board.name} 골프 예약·일정 안내`}</h1><p>${board.lead}</p>${board.key === "hanoi" ? hanoiSendBox : ""}${board.key === "hochiminh" ? `<div class="region-send-card"><p class="region-send-title">호치민 문의 때 보낼 것</p><ul><li>날짜</li><li>인원</li><li>골프장 희망(또는 “추천”)</li><li>숙소 희망</li></ul><div class="dec-hot-box">${xmasWeekendLine}${kakaoPasteNote}<button class="button button-kakao js-consult" type="button" data-interest="호치민 12월 주말 티타임 문의">12월 날짜 카톡으로 먼저 묻기</button></div><p class="region-send-more"><a href="/airport">탄손넛 공항 픽업·패스트트랙만 필요하면 →</a></p></div>` : ""}<div class="guide-jump">${board.key === "hochiminh" ? `<a class="button button-quiet" href="#region-plans">일정 예시 2박4일·3박5일·4박6일</a>` : ""}${others}</div></div></section><section class="section shell">${regionKeywordSections(board)}${board.key === "hochiminh" ? hcmDecSections() : ""}<section class="guide-group"><h2>${board.name} 골프 글 <span>${items.length}</span></h2>${items.length ? `<ul class="guide-list">${items.map((item) => `<li><a href="${item.href}"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.text || "")}</span></a></li>`).join("")}</ul>` : `<p>아직 이 지역 글을 준비 중입니다. 원하는 골프장과 날짜를 알려주시면 상담으로 먼저 안내해 드립니다.</p>`}</section></section><section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">${board.name} 골프 상담</p><h2>날짜·인원·희망 골프장을 알려주세요</h2><p>골프장 예약과 숙소·차량까지 일정에 맞춰 한 번에 안내해 드립니다.</p></div><button class="button js-consult" type="button" data-interest="${board.name} 골프 상담">${board.name} 골프 상담하기</button></div></section>`;
   // 11-21 검색 맞춤: 제목은 "<지역> 골프"로 시작(손님 검색어 "호치민 골프"), H1은 "<지역> 골프장 N곳"
   // 11-30 총괄 SEO 1번: 서치콘솔 28일 "호치민 골프장 예약" 검색은 이 쪽이 1위(노출 6, 홈 2) → 호치민은 "골프장 예약"을 맨 앞에, 홈은 "호치민 골프 예약".
   // 12-05 【공통】 검색 노출 지시①: 구글 '호치민 골프 예약·부킹' 1위가 골프장 목록 쪽 → 이 쪽을 대표 쪽으로, 제목·h1에 부킹, 첫 화면·/golf에서 직접 링크.
   // 12-04 검색노출 조사: "호치민 골프장 추천"·"호치민 골프장" 1위(wingolf "추천 7선 (2026): 이동시간·그린피")에 맞춰 추천·그린피를 제목 앞쪽에.
-  const title = board.key === "hochiminh" ? `호치민 골프장 추천·예약·부킹 ${courseCount}곳 (2026) — 그린피·공항 이동시간 비교` : board.sections ? `${board.name} 골프 — 골프장 ${courseCount}곳 ${board.key === "hanoi" ? "예약·이동시간·요금 구성" : "가격·예약·이동시간"}` : `${board.name} 골프 예약·일정 안내`;
+  const title = board.key === "hochiminh" ? `호치민 골프장 추천·예약·부킹 ${courseCount}곳 (2026) — 그린피·공항 이동시간 비교` : board.sections ? `${board.name} 골프 — 골프장 ${courseCount}곳 ${["hanoi", "vungtau", "dalat"].includes(board.key) ? "예약·이동시간·요금 구성" : "가격·예약·이동시간"}` : `${board.name} 골프 예약·일정 안내`;
   const description = board.sections
     ? `${board.name} 골프장 ${courseCount}곳의 공항 이동시간과 요금 구성·예약 방법${board.key === "hochiminh" ? ", 12월 성수기 티타임·단체·결제 질문 10가지" : ""}, ${board.name} 골프 글을 모았습니다. 날짜·인원·희망 골프장을 알려주시면 숙소·차량까지 한국어로 상담합니다.`
     : `${board.lead} 날짜·인원·희망 골프장을 알려주시면 골프장 예약과 숙소·차량까지 한국어로 상담합니다.`;
@@ -1729,7 +1731,7 @@ async function build() {
     content: "<h2>검색 질문에 먼저 답합니다</h2><p>각 글은 골프장 선택, 이동 동선, 예약 준비처럼 실제 고객 질문에 직접 답하도록 작성합니다. 같은 키워드를 반복해 분량을 늘리지 않습니다.</p><h2>확인되지 않은 경험은 쓰지 않습니다</h2><p>직접 확인하지 않은 체험을 실제 이용 후기처럼 표현하지 않으며, 변동 가능한 가격·티오프·운영 조건은 확정 사실처럼 안내하지 않습니다.</p><h2>수정과 최신성</h2><p>출처가 바뀌거나 운영 조건이 달라진 사실을 확인하면 해당 내용을 다시 검토합니다. 중요한 예약 조건은 게시 날짜와 무관하게 상담 시점에 재확인합니다.</p>",
   }));
   await write("source-policy.html", trustPage({
-    title: "출처 원칙: 골프장 요금·규정 자료를 확인하는 기준",
+    title: "출처 원칙: 골프장 요금 구성·규정 자료를 확인하는 기준",
     description: "신짜오골프가 골프장·차량·숙소 정보를 어디서 확인하고 어떻게 표시하는지, 정보가 바뀌었을 때 고치는 기준을 안내합니다.",
     pathname: "/source-policy.html",
     content: "<h2>출처 우선순위</h2><p>골프장과 서비스 운영 주체가 제공하는 공식 안내처럼 원정보에 가까운 출처를 우선합니다. 제3자 자료는 비교와 발견을 돕는 보조 자료로 사용합니다.</p><h2>변동 정보</h2><p>가격, 티오프, 포함 항목, 휴장과 차량 가능 여부는 수시로 달라질 수 있습니다. 확인 시점이 오래됐거나 출처가 서로 다르면 확정 정보로 표시하지 않고 상담 시점에 다시 확인합니다.</p><h2>표시하지 않는 정보</h2><p>근거가 부족한 최저가, 보장되지 않은 예약 가능 여부, 검증되지 않은 평점과 후기는 구조화 데이터나 본문에 넣지 않습니다. 예외로 골프장 카드의 '○○만 원~'은 견적기 평일 최저 요금에 예약대행 수수료를 더해 원화로 바꾼 값이며, 그 기준을 카드 옆에 한 줄로 함께 적습니다.</p>",
