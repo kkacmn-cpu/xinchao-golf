@@ -134,6 +134,7 @@ export async function loadMarkdownPosts(contentDirectory) {
       slug,
       title: metadata.title,
       description: metadata.description,
+      pageDescription: metadata.pageDescription || metadata.description,
       category: metadata.category,
       region: metadata.region || "베트남",
       date: metadata.date,
