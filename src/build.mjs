@@ -1540,6 +1540,7 @@ function faqFromArticle(html) {
 }
 
 async function blogPostPage(post) {
+  const pageDescription = post.pageDescription || post.description;
   let article;
   if (post.sourceType === "markdown") {
     article = post.articleHtml;
@@ -1561,14 +1562,14 @@ async function blogPostPage(post) {
   }
 
   const relatedUrl = post.category === "아파트" ? "/services/apartments.html" : "/services/villas.html";
-  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/blog">골프·숙소 정보</a><span>›</span><span aria-current="page">${escapeHtml(post.title)}</span></nav><section class="article-hero shell"><p class="eyebrow">${post.category}</p><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(post.description)}</p><div><time datetime="${post.date}">${post.date}</time><span>신짜오골프 편집부</span></div></section><div class="article-layout shell"><div class="article-body">${article}</div><aside class="side-consult"><strong>관련 상담</strong><p>골프 일정과 숙소·차량을 함께 확인해드립니다.</p><a class="side-link" href="${relatedUrl}">${post.category} 자료 보기 →</a>${hcmGolfPost(post) ? clubRentalSideLink : ""}<button class="button button-block js-consult" type="button" data-interest="${escapeHtml(post.title)} 관련 상담">상담하기</button></aside></div>`;
+  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/blog">골프·숙소 정보</a><span>›</span><span aria-current="page">${escapeHtml(post.title)}</span></nav><section class="article-hero shell"><p class="eyebrow">${post.category}</p><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(pageDescription)}</p><div><time datetime="${post.date}">${post.date}</time><span>신짜오골프 편집부</span></div></section><div class="article-layout shell"><div class="article-body">${article}</div><aside class="side-consult"><strong>관련 상담</strong><p>골프 일정과 숙소·차량을 함께 확인해드립니다.</p><a class="side-link" href="${relatedUrl}">${post.category} 자료 보기 →</a>${hcmGolfPost(post) ? clubRentalSideLink : ""}<button class="button button-block js-consult" type="button" data-interest="${escapeHtml(post.title)} 관련 상담">상담하기</button></aside></div>`;
   // 12-03 21:3x 총괄(전체점검 1주차 1번): FAQ 스키마는 앞머리 faqNQuestion이 아니라 화면에 보이는 FAQ 문답에서 만든다(구글: 마크업=보이는 내용). 화면 FAQ가 없으면 FAQPage를 내지 않는다.
   const visibleFaq = faqFromArticle(article);
   const schema = [{
     "@context": "https://schema.org",
     "@type": "Article",
     headline: post.title,
-    description: post.description,
+    description: pageDescription,
     datePublished: post.date,
     dateModified: post.modified || site.lastUpdated,
     author: { "@id": `${site.siteUrl}/#organization` },
@@ -1589,7 +1590,7 @@ async function blogPostPage(post) {
       acceptedAnswer: { "@type": "Answer", text: answer },
     })),
   }] : [])];
-  return layout({ title: post.title, description: post.description, pathname: `/blog/${post.file}`, active: "blog", image: `blog/${post.cover}`, schema, content, pageType: "article", publishedTime: post.date, modifiedTime: post.modified || site.lastUpdated, keywords: post.keywords });
+  return layout({ title: post.title, description: pageDescription, pathname: `/blog/${post.file}`, active: "blog", image: `blog/${post.cover}`, schema, content, pageType: "article", publishedTime: post.date, modifiedTime: post.modified || site.lastUpdated, keywords: post.keywords });
 }
 
 function notFoundPage() {
