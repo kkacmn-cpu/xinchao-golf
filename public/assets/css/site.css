@@ -1362,7 +1362,7 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 
 /* 저해상도 첫 사진: 넓은 화면에서 원본보다 크게 늘리지 않음(2026-11-27) */
 @media (min-width:761px){
-  .course-hero.is-lowres .course-hero-media{overflow:hidden;background:#0b120e}
+  .course-hero.is-lowres .course-hero-media{overflow:hidden;background:#0b120e;isolation:isolate}
   .course-hero.is-lowres .course-hero-media::before{content:"";position:absolute;inset:-40px;background:var(--hero-img) center/cover no-repeat;filter:blur(26px) brightness(.72)}
   .course-hero.is-lowres .course-hero-media img{position:relative;width:min(100%,var(--hero-w));height:min(100%,var(--hero-h));object-fit:cover;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
   .course-hero.is-lowres .course-hero-media::after{z-index:1}
