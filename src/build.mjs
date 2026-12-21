@@ -11,6 +11,7 @@ import { retiredGuides } from "./retired-guides.mjs";
 import { pricing, pricingGuideHtml, pricingSummary } from "./pricing-guide.mjs";
 import { readFileSync } from "node:fs";
 import { blockFrequency, ownBlocks, ownHash } from "./own-text.mjs";
+import { rssBody } from "./rss-body.mjs";
 import { chooseRows, courseLabel, dayTripRoutes, directionOf, golfRentFacts, golfRentFaqs, golfRentPath, hcmCourses, longDistance, luggageNote, rentGo, rentPages, vehicleTypes } from "./rent-data.mjs";
 
 const flatName = (name) => name.replace(/\s*\(([^)]+)\)/g, "·$1");
@@ -1842,18 +1843,24 @@ async function build() {
   await writeFile(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${site.siteUrl}${url}</loc><lastmod>${nextLastmod[url].d}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   await writeFile(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site.siteUrl}/sitemap.xml\n`);
   await writeFile(path.join(dist, "llms.txt"), await llmsTxt(urls));
-  // RSS 2.0 (네이버 서치어드바이저 RSS 제출용): 예약 가이드·블로그 글 중 최신 50개.
-  const feedItems = [
+  // RSS 2.0 (네이버 서치어드바이저 RSS 제출용): 예약 가이드·블로그 글 최신 50개 + 골프장·지역 쪽 전부. 본문은 쪽 본문 전체(src/rss-body.mjs).
+  // 글은 처음 낸 날, 골프장·지역 쪽은 사이트맵 lastmod(실제 고친 날)를 쓴다. 새것처럼 보이게 바꾸지 않는다.
+  const newestFirst = (a, b) => b.date.localeCompare(a.date) || a.url.localeCompare(b.url);
+  const feedPosts = [
     ...guides.map((guide) => ({ url: `/guide/${guide.slug}.html`, title: guide.title, description: guide.description, date: guide.date })),
     ...blogPosts.map((post) => ({ url: `/blog/${post.file}`, title: post.title, description: post.description, date: post.date })),
-  ].filter((item) => urls.includes(item.url)).sort((a, b) => b.date.localeCompare(a.date) || a.url.localeCompare(b.url)).slice(0, 50);
+  ].filter((item) => urls.includes(item.url)).sort(newestFirst).slice(0, 50);
+  const feedPages = urls.filter((url) => /^\/(golf|regions)\/[^/]+\.html$/.test(url)).map((url) => ({
+    url, titleHtml: pageHtml[url].html.match(/<title>([^<]+)<\/title>/)[1].split(" | ")[0].trim(), date: nextLastmod[url].d,
+  }));
+  const feedItems = [...feedPosts, ...feedPages].sort(newestFirst);
   const rssDate = (date) => new Date(`${String(date).slice(0, 10)}T09:00:00+07:00`).toUTCString();
   const rssItems = feedItems.map((item) => [
     "<item>",
-    `<title>${escapeHtml(item.title)}</title>`,
+    `<title>${item.titleHtml || escapeHtml(item.title)}</title>`,
     `<link>${site.siteUrl}${item.url}</link>`,
     `<guid isPermaLink="true">${site.siteUrl}${item.url}</guid>`,
-    `<description>${escapeHtml(item.description)}</description>`,
+    `<description><![CDATA[${rssBody(pageHtml[item.url].html, `${site.siteUrl}${item.url}`)}]]></description>`,
     `<pubDate>${rssDate(item.date)}</pubDate>`,
     "</item>",
   ].join("\n"));
