@@ -782,16 +782,16 @@ const ratingLine = (course) => { const r = googleRatings.items.find((x) => x.slu
 function roundTimeTable(course) {
   if (course.slug !== "tan-son-nhat-golf-course") return "";
   const rows = [
-    ["떤선녓 공항 → 골프장", `차로 약 ${course.drive}`, `${course.driveKm}, 평소 교통 기준`],
-    ["A 코스 9홀", "최대 2시간 15분", "파36 · 3,678야드, 큰 호수를 낀 코스"],
-    ["B 코스 9홀", "최대 2시간 15분", "파36 · 3,618야드, 나무와 호수가 이어지는 코스"],
-    ["C 코스 9홀", "최대 2시간 15분", "파36 · 3,749야드, 네 코스 중 가장 긴 코스"],
-    ["D 코스 9홀", "최대 2시간 15분", "파36 · 3,619야드"],
-    ["18홀(두 코스)", "최대 4시간 30분", "어느 두 코스를 도는지는 예약 때 정해집니다"],
-    ["첫·마지막 티오프", "05:30 · 17:15", "17:15는 조명 아래 야간 18홀을 마칠 수 있는 마지막 시각"],
+    ["떤선녓 공항 → 골프장", `차로 약 ${course.drive}`, `${course.driveKm}, 평소 교통`],
+    ["A 코스 9홀", "최대 2시간 15분", "파36 · 3,678야드, 큰 호수"],
+    ["B 코스 9홀", "최대 2시간 15분", "파36 · 3,618야드, 숲과 호수"],
+    ["C 코스 9홀", "최대 2시간 15분", "파36 · 3,749야드, 가장 긴 코스"],
+    ["D 코스 9홀", "최대 2시간 15분", "파36 · 3,619야드, 넓은 전망"],
+    ["18홀(두 코스)", "최대 4시간 30분", "도는 코스는 예약 때 정해짐"],
+    ["첫·마지막 티오프", "05:30 · 17:15", "17:15는 야간 18홀 기준"],
   ];
   return `
-    <section class="section shell" id="round-time" aria-labelledby="round-time-title"><h2 id="round-time-title">탄손넛 골프장 코스별 라운드 시간·공항 이동</h2><div class="table-scroll"><table class="airport-table"><caption>라운드 시간은 골프장 규정의 최대 시간, 길이는 공식 코스 안내 값입니다(2026년 12월 21일 확인).</caption><thead><tr><th scope="col">구간</th><th scope="col">걸리는 시간</th><th scope="col">참고</th></tr></thead><tbody>${rows.map(([a, b, c]) => `<tr><th scope="row">${escapeHtml(a)}</th><td>${escapeHtml(b)}</td><td>${escapeHtml(c)}</td></tr>`).join("")}</tbody></table></div><p class="drive-note">출처: <a href="https://tansonnhatgolf.vn/san-golf" target="_blank" rel="noopener noreferrer">공식 코스 안내·규정</a> · <a href="https://tansonnhatgolf.vn/lien-he" target="_blank" rel="noopener noreferrer">공식 자주 묻는 질문</a>. 날짜별 빈 티타임은 상담 때 확인합니다.</p></section>`;
+    <section class="section shell" id="round-time" aria-labelledby="round-time-title"><h2 id="round-time-title">탄손넛 골프장 코스별 라운드 시간·공항 이동</h2><div class="table-scroll"><table class="airport-table rent-choose"><caption>라운드 시간은 골프장 규정의 최대 시간, 길이는 공식 코스 안내 값입니다(2026년 12월 21일 확인).</caption><thead><tr><th scope="col">구간</th><th scope="col">걸리는 시간</th><th scope="col">참고</th></tr></thead><tbody>${rows.map(([a, b, c]) => `<tr><th scope="row">${escapeHtml(a)}</th><td>${escapeHtml(b)}</td><td>${escapeHtml(c)}</td></tr>`).join("")}</tbody></table></div><p class="drive-note">출처: <a href="https://tansonnhatgolf.vn/san-golf" target="_blank" rel="noopener noreferrer">공식 코스 안내·규정</a> · <a href="https://tansonnhatgolf.vn/lien-he" target="_blank" rel="noopener noreferrer">공식 자주 묻는 질문</a>. 날짜별 빈 티타임은 상담 때 확인합니다.</p></section>`;
 }
 function courseDetailPage(course) {
   const guide = courseGuides[course.slug];
