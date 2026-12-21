@@ -590,9 +590,13 @@ const keywordTitles = {
   // 12-04 총괄 16:04 유입 몰기: 쇼츠 상위 5편(치린CC 989회·호짬 더블러프 약 1,000회)에서 손님이 쓰는 이름을 제목 앞에.
   "chi-linh-golf": "치린CC(찌린 스타 골프) 예약 — 하노이에서 하롱 가는 길 27홀, 깟비 공항 60~80분",
   "the-bluffs-grand-ho-tram": "호짬 더 블러프스 골프장 예약·가격 — 바다 옆 링크스 18홀, 공항 2시간~2시간 30분",
+  // 12-21 총괄 검색 고침(글계획 12-19): 서치콘솔 '땀따오' 표기·'kn golf links cam ranh' 영문 검색에 9~26위로 걸린 쪽 → 손님이 치는 표기를 제목에 함께.
+  "tam-dao-golf": "땀다오(땀따오) 골프장 예약·위치·공항 이동시간 안내",
+  "kn-golf-links-cam-ranh": "KN 골프 링크스 깜란(KN Golf Links Cam Ranh) 예약·위치·공항 이동시간 안내",
 };
 // 같은 이유로 설명도 따로 정하는 곳(검색 결과에 굵게 뜨는 표기·손님이 얻는 것 먼저).
 const keywordDescriptions = {
+  "tam-dao-golf": "땀다오(땀따오) 골프장, 땀다오 골프 리조트(Tam Dao Golf & Resort) 위치·규모와 노이바이 국제공항에서 차량 약 50~70분 이동 정보, 한국어 골프 일정 상담 안내.",
   "long-thanh-golf-club": "롱탄 골프장(롱 탄 골프 클럽, Long Thanh Golf Club) 36홀의 그린피 구성(그린피+예약대행 수수료)과 예약 방법, 떤선녓 국제공항에서 차량 약 45~70분 이동을 한국어로 안내합니다.",
   // 12-03 총괄 SEO 4번: 표기를 서치콘솔 노출이 있는 '호짬'(호짬 골프장 노출, 호트람 0)과 사이트 다수 '블러프스'로 통일 → 옛 표기는 설명에 한 번만 병기
   "the-bluffs-grand-ho-tram": "붕따우 더 블러프스 골프장(더 블러프스 그랜드 호짬·호트람, The Bluffs Grand Ho Tram) 위치·규모(18홀)와 떤선녓 국제공항에서 약 2시간~2시간 30분 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.",
@@ -773,6 +777,22 @@ const heroPrice = (course) => { const f = floorOf(course); const n = nextOf(cour
 const priceBasis = (list) => (list.some(floorOf) ? `<p class="price-basis">카드 가격 기준: 견적기 평일 최저 요금(${decLive ? priceFloor.next.label : `${priceFloor.validMonth} 요금표`}, 견적기 2026-11판)에 예약대행 수수료를 더해 원화로 바꾼 값입니다. 날짜·시간대·카트 조건에 따라 달라집니다.</p>` : "");
 const cardRating = (course) => { const r = googleRatings.items.find((x) => x.slug === course.slug); return r ? `<span class="card-rating" title="구글 지도 평점·후기 수(${googleRatings.checkedAt} 확인)"><b aria-hidden="true">★</b> ${r.rating.toFixed(1)} ${r.reviews ? `<small>후기 ${r.reviews.toLocaleString("ko-KR")}개</small>` : ""}</span>` : ""; };
 const ratingLine = (course) => { const r = googleRatings.items.find((x) => x.slug === course.slug); if (!r) return ""; const [y, m, d] = googleRatings.checkedAt.split("-"); return `<p class="g-rating"><a href="${escapeHtml(r.mapsUrl || "")}" target="_blank" rel="noopener"><span class="g-rating-star" aria-hidden="true">★</span> 구글 평점 <strong>${r.rating.toFixed(1)}</strong>${r.reviews ? ` · 후기 ${r.reviews.toLocaleString("ko-KR")}개` : ""}</a> <small>(${+y}.${+m}.${+d} 구글 지도 확인)</small></p>`; };
+// 12-21 총괄 검색 고침 4번(글계획 12-19): 탄손넛 쪽만 첫 화면 아래 '코스별 라운드 시간·공항 이동' 표 1개. 금액 없음.
+// 근거(12-21 확인): 길이·9홀 2시간 15분·18홀 4시간 30분 = tansonnhatgolf.vn/san-golf, 첫·마지막 티오프 = tansonnhatgolf.vn/lien-he, 공항 이동 = 위 골프장 자료.
+function roundTimeTable(course) {
+  if (course.slug !== "tan-son-nhat-golf-course") return "";
+  const rows = [
+    ["떤선녓 공항 → 골프장", `차로 약 ${course.drive}`, `${course.driveKm}, 평소 교통 기준`],
+    ["A 코스 9홀", "최대 2시간 15분", "파36 · 3,678야드, 큰 호수를 낀 코스"],
+    ["B 코스 9홀", "최대 2시간 15분", "파36 · 3,618야드, 나무와 호수가 이어지는 코스"],
+    ["C 코스 9홀", "최대 2시간 15분", "파36 · 3,749야드, 네 코스 중 가장 긴 코스"],
+    ["D 코스 9홀", "최대 2시간 15분", "파36 · 3,619야드"],
+    ["18홀(두 코스)", "최대 4시간 30분", "어느 두 코스를 도는지는 예약 때 정해집니다"],
+    ["첫·마지막 티오프", "05:30 · 17:15", "17:15는 조명 아래 야간 18홀을 마칠 수 있는 마지막 시각"],
+  ];
+  return `
+    <section class="section shell" id="round-time" aria-labelledby="round-time-title"><h2 id="round-time-title">탄손넛 골프장 코스별 라운드 시간·공항 이동</h2><div class="table-scroll"><table class="airport-table"><caption>라운드 시간은 골프장 규정의 최대 시간, 길이는 공식 코스 안내 값입니다(2026년 12월 21일 확인).</caption><thead><tr><th scope="col">구간</th><th scope="col">걸리는 시간</th><th scope="col">참고</th></tr></thead><tbody>${rows.map(([a, b, c]) => `<tr><th scope="row">${escapeHtml(a)}</th><td>${escapeHtml(b)}</td><td>${escapeHtml(c)}</td></tr>`).join("")}</tbody></table></div><p class="drive-note">출처: <a href="https://tansonnhatgolf.vn/san-golf" target="_blank" rel="noopener noreferrer">공식 코스 안내·규정</a> · <a href="https://tansonnhatgolf.vn/lien-he" target="_blank" rel="noopener noreferrer">공식 자주 묻는 질문</a>. 날짜별 빈 티타임은 상담 때 확인합니다.</p></section>`;
+}
 function courseDetailPage(course) {
   const guide = courseGuides[course.slug];
   const keyword = keywordCourses[course.slug];
@@ -781,7 +801,7 @@ function courseDetailPage(course) {
       ${course.image ? `<div class="course-hero-media"${heroLowWidth(course) ? ` style="--hero-w:${heroLowWidth(course)}px;--hero-h:${imageHeight(courseHeroImage(course))}px;--hero-img:url('/assets/images/${courseHeroImage(course)}')"` : ""}><img src="/assets/images/${courseHeroImage(course)}" width="1200" height="800"${focusStyle(courseHeroImage(course))} fetchpriority="high" alt="${photoAlt(course)}">${aiBadge(course)}</div>` : `<div class="course-hero-card">${courseVisual(course, "course-plate-detail", "eager")}</div>`}
       <div class="shell course-hero-copy"><p class="eyebrow">${course.region} 골프장 · ${escapeHtml(course.holes.split(" ")[0])}</p><h1>${course.name}</h1><p class="english-name large">${course.englishName}</p><p class="detail-lead">${course.summary}</p>${heroPrice(course)}${ratingLine(course)}<dl class="course-keyfacts"><div><dt>✈ ${escapeHtml(airportShort(course))}에서</dt><dd>차량 약 ${escapeHtml(course.drive)}</dd></div><div><dt>위치</dt><dd>${escapeHtml(course.access)}</dd></div>${golfComboAreas.includes(course.area) ? `<div><dt>숙소</dt><dd><a href="#stay-combo">호치민 풀빌라·아파트 함께 상담 ↓</a></dd></div>` : ""}</dl><div class="hero-x-actions"><a class="button button-glass button-lg" href="#booking-steps-title">예약 순서·견적 문의 ↓</a><a class="button button-glass button-lg" href="/golf#airport-times">다른 골프장과 공항시간 비교</a></div></div>
     </section>${decemberCta(course)}${quickQuoteCard(course)}
-    <nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/golf">베트남 골프장</a><span>›</span><a href="/golf#area-${course.area}">${escapeHtml(areaOf(course).name)}</a><span>›</span><span aria-current="page">${course.shortName}</span></nav>
+    <nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/golf">베트남 골프장</a><span>›</span><a href="/golf#area-${course.area}">${escapeHtml(areaOf(course).name)}</a><span>›</span><span aria-current="page">${course.shortName}</span></nav>${roundTimeTable(course)}
     <section class="detail-hero shell${courseGalleryImages(course).length ? "" : " no-media"}">
       ${courseGalleryImages(course).length ? `<div class="detail-media"><div class="detail-gallery" aria-label="${escapeHtml(course.name)} 사진">${courseGalleryImages(course).map((file, index) => `<a href="/assets/images/${file}" target="_blank" rel="noopener"><img src="/assets/images/${file}" width="1200" height="800"${focusStyle(file)} loading="lazy" decoding="async" alt="${escapeHtml(course.name)} 코스 사진 ${index + 2}"></a>`).join("")}</div></div>` : ""}
       <div class="detail-summary"><p class="eyebrow">골프장 기본 정보</p><dl class="fact-list"><div><dt>지역</dt><dd>${course.location}</dd></div><div><dt>규모</dt><dd>${course.holes}</dd></div>${courseInfoRows(course)}<div><dt>공항</dt><dd>${escapeHtml(course.airport || areaOf(course).airport)}에서 차량 약 ${escapeHtml(course.drive)}${course.driveKm ? ` (${escapeHtml(course.driveKm)})` : ""}</dd></div><div><dt>이동</dt><dd>${course.access}</dd></div></dl><p class="drive-note">공항 시간은 평소 교통 기준입니다. 출퇴근·주말·우천 시 더 걸릴 수 있습니다.</p>${courseInfoExtra(course)}<ul class="detail-steps"><li>날짜·인원 보내기</li><li>티타임·조건 확인</li><li>확정 후 바우처</li></ul>${pricingGuideHtml({ variant: "compact" })}<small>홈페이지에서는 결제나 온라인 예약을 진행하지 않습니다.</small></div>
