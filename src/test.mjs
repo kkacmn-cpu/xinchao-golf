@@ -268,11 +268,20 @@ if (/golf-detail_|villa-detail_|apartment-detail_/.test(sitemap)) failures.push(
 
 const robots = await readFile(path.join(dist, "robots.txt"), "utf8");
 {
-  // RSS 피드: 최신 글 50개 이하, 모두 사이트맵에 있는 새 주소
+  // RSS 피드: 최신 글 60개 이하 + 골프장·지역 쪽 전부, 본문 전체, 모두 사이트맵에 있는 새 주소
   const rss = files.some((file) => file.endsWith("rss.xml")) ? await readFile(path.join(dist, "rss.xml"), "utf8") : "";
   const rssLinks = [...rss.matchAll(/<item>\s*<title>[^<]+<\/title>\s*<link>([^<]+)<\/link>/g)].map((m) => m[1]);
   if (!rss.startsWith('<?xml version="1.0" encoding="UTF-8"?>') || !rss.includes(`<atom:link href="${site.siteUrl}/rss.xml"`)) failures.push("rss.xml 누락 또는 형식 오류");
-  if (rssLinks.length === 0 || rssLinks.length > 50 || new Set(rssLinks).size !== rssLinks.length) failures.push(`rss.xml 글 수 오류: ${rssLinks.length}`);
+  const rssPosts = rssLinks.filter((link) => /\/(guide|blog)\//.test(link));
+  const rssPages = [...sitemap.matchAll(/<loc>([^<]+\/(?:golf|regions)\/[^<]+\.html)<\/loc>/g)].map((m) => m[1]);
+  if (rssPosts.length === 0 || rssPosts.length > 60 || new Set(rssLinks).size !== rssLinks.length) failures.push(`rss.xml 글 수 오류: ${rssPosts.length}`);
+  for (const link of rssPages) if (!rssLinks.includes(link)) failures.push(`rss.xml에 빠진 쪽: ${link}`);
+  const rssBodies = [...rss.matchAll(/<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>/g)].map((m) => m[1]);
+  if (rssBodies.length !== rssLinks.length) failures.push(`rss.xml 본문 수 오류: ${rssBodies.length}/${rssLinks.length}`);
+  rssBodies.forEach((body, i) => {
+    if (body.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").length < 500) failures.push(`rss.xml 본문이 짧음: ${rssLinks[i]}`);
+    if (/<(script|button|form)\b|(?:href|src)="(?!https?:|tel:|mailto:)/.test(body)) failures.push(`rss.xml 본문에 화면 부품·반쪽 주소: ${rssLinks[i]}`);
+  });
   for (const link of rssLinks) if (!sitemap.includes(`<loc>${link}</loc>`)) failures.push(`rss.xml에 사이트맵 밖 주소: ${link}`);
   if (rss.includes("vercel.app")) failures.push("rss.xml에 옛 주소");
 }
