@@ -712,9 +712,11 @@ function hanoiQuoteSection() {
   return `<section class="guide-group hanoi-quote-card" id="hanoi-quote" aria-labelledby="hanoi-quote-title"><h2 id="hanoi-quote-title">카톡으로 바로 견적 받는 하노이 일정</h2><div class="hq-list"><article><h3>골프장 ${list.length}곳</h3><p>${links}</p><p class="hq-note">다른 하노이·근교 골프장은 문의 시 가능 여부를 확인합니다.</p></article><article><h3>노이바이 공항 픽업·샌딩</h3><p><b>보낼 것</b> 편명 · 도착일과 현지 시각 · 인원 · 숙소명 · 캐리어와 골프백 개수</p><a class="button button-kakao" href="/go/airport-pickup?from=hanoi">카톡으로 노이바이 픽업 문의</a></article><article><h3>하노이 공항 패스트트랙</h3><p>입국·출국 모두 견적합니다. 차량 없이 패스트트랙만 필요하면 “패스트트랙만”이라고 적어 보내 주세요.</p></article><article><h3>차량 1일 대여</h3><p>골프장·시내 이동 차량을 하루 단위로 견적합니다. 날짜·인원·골프백 수를 보내 주세요.</p></article><article><h3>숙소</h3><p>하노이 숙소는 고정 가격이 없어 문의 시 확인합니다.</p></article></div><p class="hq-note">요금은 날짜·인원·차량에 따라 달라 견적으로 안내합니다. 홈페이지에서는 결제하지 않습니다.</p></section>`;
 }
 const xmasWeekendLine = `<p class="dec-hot" data-hide-after="2026-12-28T00:00:00+07:00">12/26·27 주말 오전 티타임은 빨리 찰 수 있어요 — 날짜 정해지면 먼저 카톡</p>`;
+// 다낭·나트랑·중부는 12월이 우기라 "건기" 말을 뺀다(다낭 12월 평균 비 215mm·18일, climatestotravel.com).
+const decemberRainyAreas = ["danang", "nhatrang", "central"];
 function decemberCta(course) {
   const oneTap = escapeHtml(`[신짜오골프] ${course.name} 12월 티타임·견적 문의\n날짜·인원·티오프 희망 시간은 이어서 알려 드릴게요.`);
-  return `<section class="shell dec-cta" aria-label="12월 티타임 문의">${boardOf(course) === "hochiminh" ? xmasWeekendLine : ""}<p class="dec-cta-line">12월은 건기 성수기라 연말 티타임이 먼저 찹니다. 원하는 날짜가 있으면 빨리 알려 주세요.</p><a class="text-link dec-cta-link" href="#booking-steps-title">예약 순서와 견적 문의 보기 ↓</a></section>`;
+  return `<section class="shell dec-cta" aria-label="12월 티타임 문의">${boardOf(course) === "hochiminh" ? xmasWeekendLine : ""}<p class="dec-cta-line">${decemberRainyAreas.includes(course.area) ? "연말 티타임은" : "12월은 건기 성수기라 연말 티타임이"} 먼저 찹니다. 원하는 날짜가 있으면 빨리 알려 주세요.</p><a class="text-link dec-cta-link" href="#booking-steps-title">예약 순서와 견적 문의 보기 ↓</a></section>`;
 }
 
 // 12-10 대표님 "빼라"(총괄 10:2x): 골프 사이트 → 베트남밤(밤문화) 링크 전부 뺌. 골프장 저녁 칸·홈 칸·칩·렌트/가이드 목록 링크 삭제.

@@ -154,7 +154,7 @@ export const courseGuides = {
     checkedAt: "2026-11-14",
     sources: [["킹스아일랜드 공식 플레이 규정", "https://kingsislandgolf.vn/1/277/B-REGULATIONS-OF-GOLF-PLAY"], ["킹스아일랜드 공식 위치·문의", "https://kingsislandgolf.vn/1/34/Lien-he"]],
     faqs: [
-      ["킹스아일랜드의 세 코스는 어떻게 고르나요?", "킹스아일랜드는 레이크사이드·마운틴뷰·킹스 세 코스, 총 54홀입니다. 호수 건너 코스는 보트로 이동하므로 배정 코스에 따라 체크인 후 출발까지 걸리는 시간이 달라집니다. 희망 코스와 실제 배정을 함께 확인하세요."],
+      ["킹스아일랜드의 세 코스는 어떻게 고르나요?", "킹스아일랜드는 레이크사이드·마운틴뷰·킹스 세 코스, 총 55홀입니다. 호수 건너 코스는 보트로 이동하므로 배정 코스에 따라 체크인 후 출발까지 걸리는 시간이 달라집니다. 희망 코스와 실제 배정을 함께 확인하세요."],
       ["킹스아일랜드 예약은 며칠 전까지 해야 하나요?", "공식 규정에 예약 가능 기간과 한 조 인원 기준이 있습니다. 단체는 조 수가 늘수록 같은 시간대 확보가 어려우니 날짜·인원·대체 시간을 먼저 정해 문의하세요."]
     ],
     related: ["guide/kings-island-booking-window-player-limit-check.html", "guide/multi-course-consecutive-round-transfer-plan.html"]

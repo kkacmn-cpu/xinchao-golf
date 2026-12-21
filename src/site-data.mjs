@@ -326,15 +326,15 @@ export const courses = [
     region: "하노이",
     location: "하노이 선떠이 동모 호수",
     province: "하노이시",
-    holes: "54홀",
+    holes: "55홀",
     access: "호수 건너 코스는 보트로 이동",
     drive: "60~80분",
     driveKm: "약 55~60km",
     // 사진 hq: 회사 공유폴더 보유 사진, 원 출처 미확인(요청 시 즉시 내림). 2026-11-21 반영.
     image: "courses/golf-brg-kings-island-hq1.webp",
     gallery: ["courses/golf-brg-kings-island-1.webp", "courses/golf-brg-kings-island-2.webp", "courses/golf-brg-kings-island-3.webp"],
-    summary: "동모 호수에 레이크사이드·마운틴뷰·킹스 세 코스, 54홀을 갖춘 하노이 대표 골프장입니다.",
-    points: ["54홀 3개 코스", "호수 보트 이동", "단체 라운드"],
+    summary: "동모 호수에 레이크사이드·마운틴뷰·킹스 세 코스, 55홀을 갖춘 하노이 대표 골프장입니다.",
+    points: ["55홀 3개 코스", "호수 보트 이동", "단체 라운드"],
   },
   {
     slug: "tam-dao-golf",
