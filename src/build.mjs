@@ -1845,13 +1845,13 @@ async function build() {
   await writeFile(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${site.siteUrl}${url}</loc><lastmod>${nextLastmod[url].d}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   await writeFile(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site.siteUrl}/sitemap.xml\n`);
   await writeFile(path.join(dist, "llms.txt"), await llmsTxt(urls));
-  // RSS 2.0 (네이버 서치어드바이저 RSS 제출용): 예약 가이드·블로그 글 최신 50개 + 골프장·지역 쪽 전부. 본문은 쪽 본문 전체(src/rss-body.mjs).
+  // RSS 2.0 (네이버 서치어드바이저 RSS 제출용): 예약 가이드·블로그 글 최신 60개 + 골프장·지역 쪽 전부. 본문은 쪽 본문 전체(src/rss-body.mjs).
   // 글은 처음 낸 날, 골프장·지역 쪽은 사이트맵 lastmod(실제 고친 날)를 쓴다. 새것처럼 보이게 바꾸지 않는다.
   const newestFirst = (a, b) => b.date.localeCompare(a.date) || a.url.localeCompare(b.url);
   const feedPosts = [
     ...guides.map((guide) => ({ url: `/guide/${guide.slug}.html`, title: guide.title, description: guide.description, date: guide.date })),
     ...blogPosts.map((post) => ({ url: `/blog/${post.file}`, title: post.title, description: post.description, date: post.date })),
-  ].filter((item) => urls.includes(item.url)).sort(newestFirst).slice(0, 50);
+  ].filter((item) => urls.includes(item.url)).sort(newestFirst).slice(0, 60);
   const feedPages = urls.filter((url) => /^\/(golf|regions)\/[^/]+\.html$/.test(url)).map((url) => ({
     url, titleHtml: pageHtml[url].html.match(/<title>([^<]+)<\/title>/)[1].split(" | ")[0].trim(), date: nextLastmod[url].d,
   }));
