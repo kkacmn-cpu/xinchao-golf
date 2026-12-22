@@ -1908,6 +1908,8 @@ async function build() {
     // 12-04 총괄: .html 없는 /regions/hochiminh 이 404 → 지역 게시판 주소는 .html로 넘긴다(쇼츠 설명란·블로그에 손으로 적힌 주소 대비).
     { source: `/regions/:key(${regionBoards.map((board) => board.key).join("|")})`, destination: "/regions/:key.html", permanent: true },
     { source: "/golf/compare-regions", destination: "/regions", permanent: true },
+    // 12-22 총괄: 풀빌라와 같이 쓰는 지도 코드(site-map.js)의 예비 말풍선이 거는 주소가 이 사이트엔 없어 404 → 풀빌라 쪽 같은 주소로.
+    ...["", ".html"].map((ext) => ({ source: `/go/villa-golf-combo${ext}`, destination: "https://hochiminhpoolvilla.com/go/villa-golf-combo.html", permanent: true })),
     // /zh 루트는 쪽이 없어 404였음(11-28 시험 손님) → 중국어 가격 안내로. 나중에 중국어 첫 쪽을 만들 수 있게 임시(307)
     { source: "/zh", destination: "/zh/price", permanent: false },
     { source: "/blog/vietnam-golf-caddie-tip-checklist.html", destination: "/blog/hochiminh-golf-stay-selection-checklist.html", permanent: true },

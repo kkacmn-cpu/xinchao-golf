@@ -417,6 +417,16 @@
       "permanent": true
     },
     {
+      "source": "/go/villa-golf-combo",
+      "destination": "https://hochiminhpoolvilla.com/go/villa-golf-combo.html",
+      "permanent": true
+    },
+    {
+      "source": "/go/villa-golf-combo.html",
+      "destination": "https://hochiminhpoolvilla.com/go/villa-golf-combo.html",
+      "permanent": true
+    },
+    {
       "source": "/zh",
       "destination": "/zh/price",
       "permanent": false
