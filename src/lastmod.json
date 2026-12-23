@@ -236,12 +236,12 @@
   "d": "2026-12-08"
  },
  "/golf-booking": {
-  "h": "2893718a2dec",
-  "d": "2026-12-21"
+  "h": "fbefaf0d2146",
+  "d": "2026-12-23"
  },
  "/golf-itinerary": {
-  "h": "bafbc6808663",
-  "d": "2026-12-21"
+  "h": "110f73ef31ee",
+  "d": "2026-12-23"
  },
  "/golf-price": {
   "h": "b48eaa91e132",
@@ -284,8 +284,8 @@
   "d": "2026-12-19"
  },
  "/golf/diamond-bay-golf.html": {
-  "h": "eb33e4cdfc60",
-  "d": "2026-12-15"
+  "h": "ea425861e941",
+  "d": "2026-12-23"
  },
  "/golf/dong-nai-golf-resort.html": {
   "h": "f2c420bd4fb1",
@@ -480,8 +480,8 @@
   "d": "2026-12-15"
  },
  "/golf/twin-doves-golf-club.html": {
-  "h": "deb7004e762c",
-  "d": "2026-12-15"
+  "h": "5c89d2579d6d",
+  "d": "2026-12-23"
  },
  "/golf/van-lang-empire-golf-club.html": {
   "h": "474006860c60",
@@ -512,8 +512,8 @@
   "d": "2026-12-15"
  },
  "/guide": {
-  "h": "632ae367298b",
-  "d": "2026-12-21"
+  "h": "9720a82652c9",
+  "d": "2026-12-23"
  },
  "/guide/36-hole-day-transfer-meal-rest-plan.html": {
   "h": "065a609b835d",
@@ -654,6 +654,14 @@
  "/guide/ho-chi-minh-golf-transfer-luggage.html": {
   "h": "00552b298e59",
   "d": "2026-11-26"
+ },
+ "/guide/ho-chi-minh-group-golf-vehicle-waiting.html": {
+  "h": "3f83b8e25016",
+  "d": "2026-12-22"
+ },
+ "/guide/ho-chi-minh-independent-golf-course-car-booking.html": {
+  "h": "f6944f3ac629",
+  "d": "2026-12-23"
  },
  "/guide/hochiminh-36-hole-golf-courses-compare.html": {
   "h": "06e368850fcc",
@@ -1036,8 +1044,8 @@
   "d": "2026-12-21"
  },
  "/regions/hochiminh.html": {
-  "h": "e69c6aeb3095",
-  "d": "2026-12-21"
+  "h": "3cc8b4c410ba",
+  "d": "2026-12-23"
  },
  "/regions/nhatrang.html": {
   "h": "1576584f5d73",
