@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { loadMarkdownPosts } from "./blog-content.mjs";
 import { apartments, courses, golfAreas, legacyHost, poolvilla, regions, services, site, villas } from "./site-data.mjs";
 import { courseFaqs, courseGuides } from "./course-guides.mjs";
+import { courseFacts } from "./course-facts.mjs";
 import { coursesForGuide, hubForCategory, topicHubs } from "./topic-hubs.mjs";
 import { legacyGolfDestination, legacyGolfPaths } from "./legacy-golf-paths.mjs";
 import { retiredGuides } from "./retired-guides.mjs";
@@ -796,6 +797,18 @@ function roundTimeTable(course) {
   return `
     <section class="section shell" id="round-time" aria-labelledby="round-time-title"><h2 id="round-time-title">탄손넛 골프장 코스별 라운드 시간·공항 이동</h2><div class="table-scroll"><table class="airport-table rent-choose"><caption>라운드 시간은 골프장 규정의 최대 시간, 길이는 공식 코스 안내 값입니다(2026년 12월 21일 확인).</caption><thead><tr><th scope="col">구간</th><th scope="col">걸리는 시간</th><th scope="col">참고</th></tr></thead><tbody>${rows.map(([a, b, c]) => `<tr><th scope="row">${escapeHtml(a)}</th><td>${escapeHtml(b)}</td><td>${escapeHtml(c)}</td></tr>`).join("")}</tbody></table></div><p class="drive-note" style="margin-top:14px">출처: <a href="https://tansonnhatgolf.vn/san-golf" target="_blank" rel="noopener noreferrer">공식 코스 안내·규정</a> · <a href="https://tansonnhatgolf.vn/lien-he" target="_blank" rel="noopener noreferrer">공식 자주 묻는 질문</a>. 날짜별 빈 티타임은 상담 때 확인합니다.</p></section>`;
 }
+// 그 골프장에만 해당하는 정보 칸(12-23 총괄). 자료 src/course-facts.mjs, 가격 없음.
+function courseFactsSection(course) {
+  const f = courseFacts[course.slug];
+  if (!f) return "";
+  const [y, m, d] = f.checkedAt.split("-").map(Number);
+  const table = f.table ? `<div class="table-scroll"><table class="airport-table rent-choose"><caption>${escapeHtml(f.table.caption)}</caption><thead><tr>${f.table.head.map((h) => `<th scope="col">${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${f.table.rows.map(([a, ...rest]) => `<tr><th scope="row">${escapeHtml(a)}</th>${rest.map((v) => `<td>${escapeHtml(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+  return `<section class="course-guide" id="course-facts" aria-labelledby="course-facts-title">
+    <h2 id="course-facts-title">${escapeHtml(f.title)}</h2><p>${escapeHtml(f.lead)}</p>${table}
+    ${f.groups.map(([title, items]) => `<h3>${escapeHtml(title)}</h3><ul>${items.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`).join("")}
+    <p class="drive-note" style="margin-top:16px">출처: ${f.sources.map(([title, url]) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a>`).join(" · ")} (${y}년 ${m}월 ${d}일 확인). 운영 시간과 규정은 바뀔 수 있어 예약 때 다시 확인합니다.</p>
+  </section>`;
+}
 function courseDetailPage(course) {
   const guide = courseGuides[course.slug];
   const keyword = keywordCourses[course.slug];
@@ -810,7 +823,7 @@ function courseDetailPage(course) {
       <div class="detail-summary"><p class="eyebrow">골프장 기본 정보</p><dl class="fact-list"><div><dt>지역</dt><dd>${course.location}</dd></div><div><dt>규모</dt><dd>${course.holes}</dd></div>${courseInfoRows(course)}<div><dt>공항</dt><dd>${escapeHtml(course.airport || areaOf(course).airport)}에서 차량 약 ${escapeHtml(course.drive)}${course.driveKm ? ` (${escapeHtml(course.driveKm)})` : ""}</dd></div><div><dt>이동</dt><dd>${course.access}</dd></div></dl><p class="drive-note">공항 시간은 평소 교통 기준입니다. 출퇴근·주말·우천 시 더 걸릴 수 있습니다.</p>${courseInfoExtra(course)}<ul class="detail-steps"><li>날짜·인원 보내기</li><li>티타임·조건 확인</li><li>확정 후 바우처</li></ul>${pricingGuideHtml({ variant: "compact" })}<small>홈페이지에서는 결제나 온라인 예약을 진행하지 않습니다.</small></div>
     </section>${courseStayCombo(course)}
     <section class="section shell detail-content">
-      <article><p class="eyebrow">선택 포인트</p><h2>${course.shortName}, 이런 일정에 검토하세요</h2><ul class="point-list">${course.points.map((point) => `<li>${point}</li>`).join("")}</ul>${courseKeywordSections(course)}${courseGuideContent(course, guide)}</article>
+      <article><p class="eyebrow">선택 포인트</p><h2>${course.shortName}, 이런 일정에 검토하세요</h2><ul class="point-list">${course.points.map((point) => `<li>${point}</li>`).join("")}</ul>${courseFactsSection(course)}${courseKeywordSections(course)}${courseGuideContent(course, guide)}</article>
       <aside class="side-consult"><strong>예약 안내</strong><p>${course.shortName} 가능 여부와 이동 일정을 확인해드립니다.</p><a class="button button-outline button-block" href="#booking-steps-title">예약 순서 보기 ↓</a></aside>
     </section>${courseBookingSteps(course)}${courseDayCheck(course)}
     <section class="section section-tint"><div class="shell"><div class="section-heading"><div><p class="eyebrow">함께 보기</p><h2>${escapeHtml(areaOf(course).name)} 다른 골프장</h2></div><a class="text-link" href="/golf#area-${course.area}">전체 보기 →</a></div><div class="course-grid">${((related) => `${related.map(courseCard).join("")}</div>${priceBasis(related)}`)(courses.filter((item) => item.slug !== course.slug && item.area === course.area).slice(0, 3))}</div></section>`; // 12-04 검수: 제목이 "<지역> 다른 골프장"이라 다른 지역 카드로 3칸을 채우지 않는다(달랏·푸꾸옥·판티엣 7쪽에 호치민 카드가 섞였음)
