@@ -10,6 +10,8 @@ import { loadMarkdownPosts } from "./blog-content.mjs";
 import { apartments, courses, golfAreas, site, villas } from "./site-data.mjs";
 import { topicHubs } from "./topic-hubs.mjs";
 import { legacyGolfDestination, legacyGolfPaths } from "./legacy-golf-paths.mjs";
+import { EN } from "./en/template.mjs";
+import { enGolfSlugs } from "./en/golf.mjs";
 import { retiredGuides } from "./retired-guides.mjs";
 import { pricing } from "./pricing-guide.mjs";
 import { golfRentPath, hcmCourses, rentGoCodes, rentPages } from "./rent-data.mjs";
@@ -24,7 +26,7 @@ const rentPageCount = 1 + rentPages.length + hcmCourses.length;
 // +1 지도 쪽(/map, 2026-11-22)
 // 2026-11-23: /airport(공항 픽업·패스트트랙) 1쪽 추가 → 29·28.
 const expectedContentPages = 31 + courses.length + markdownPosts.length + 1 + guideCount + rentPageCount; // +1 자주 묻는 질문(/faq.html, 2026-11-24)
-const expectedSitemapUrls = 30 + courses.length + markdownPosts.length + 1 + guideCount + rentPageCount;
+const expectedSitemapUrls = 30 + courses.length + markdownPosts.length + 1 + guideCount + rentPageCount + (EN.live ? enGolfSlugs.length : 0);
 // 붕따우 지역 게시판(/regions/vungtau.html)이 생겨 페이지·사이트맵이 1개씩 늘었다(2026-11-20).
 // 숙소 상세 19쪽(아파트 4·빌라 15)은 호치민풀빌라로 넘겨 페이지·사이트맵에서 빠지고, 상세 주소 19개 이동 규칙이 늘었다(2026-11-20).
 const expectedRedirects = 72 + markdownPosts.length + legacyGolfPaths.length * 2 + Object.keys(retiredGuides).length; // 12-22: /go/villa-golf-combo(.html) 2. 12-10: 끝 / 떼기 1 + 옛 골프 주소 끝 / 판 74 더함. 그 전: 69 = /regions/<키>→.html 1(12-04) + 68 = 기존 45 + 옛 주소→새 주소 2 + 숙소 상세 19 + /zh→/zh/price 1(2026-11-28) + 확장자 없는 영상 /go/ 코드→.html 1(2026-12-04), 닫힌 골프 사이트 옛 상세 주소 74, 거둔 같은 틀 안내글 42(2026-11-27)
@@ -54,6 +56,8 @@ for (const file of htmlFiles) {
   if (/^(google|naver)[^/]+\.html$/i.test(relative)) continue;
   // /zh/price: 위챗으로 보내는 중국어 가격 안내(noindex). 한국어 쪽 공통 검사 대신 아래 전용 검사.
   if (relative.startsWith("zh/")) continue;
+  // /en/: 영어 골프장 쪽(12-24). 아래 전용 검사.
+  if (relative.startsWith("en/")) continue;
   const html = await readFile(file, "utf8");
   const redirect = /http-equiv="refresh"/i.test(html);
   if (!redirect) {
@@ -276,7 +280,7 @@ const robots = await readFile(path.join(dist, "robots.txt"), "utf8");
   const rssPosts = rssLinks.filter((link) => /\/(guide|blog)\//.test(link));
   const rssPages = [...sitemap.matchAll(/<loc>([^<]+\/(?:golf|regions)\/[^<]+\.html)<\/loc>/g)].map((m) => m[1]);
   if (rssPosts.length === 0 || rssPosts.length > 60 || new Set(rssLinks).size !== rssLinks.length) failures.push(`rss.xml 글 수 오류: ${rssPosts.length}`);
-  for (const link of rssPages) if (!rssLinks.includes(link)) failures.push(`rss.xml에 빠진 쪽: ${link}`);
+  for (const link of rssPages) if (!link.includes("/en/") && !rssLinks.includes(link)) failures.push(`rss.xml에 빠진 쪽: ${link}`);
   const rssBodies = [...rss.matchAll(/<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>/g)].map((m) => m[1]);
   if (rssBodies.length !== rssLinks.length) failures.push(`rss.xml 본문 수 오류: ${rssBodies.length}/${rssLinks.length}`);
   rssBodies.forEach((body, i) => {
@@ -519,6 +523,20 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
     if (hit) failures.push(`/go/golf-combo 금액 표기(${hit[0]})`);
   }
   if (/\/go\//.test(sitemap)) failures.push("사이트맵에 /go/ 주소 포함");
+  // 영어 골프장 5쪽(12-24 ADS24-1224 7번): 공개(EN.live) 전에는 noindex·문의 길 미정 표시·사이트맵과 한국어 쪽에서 링크 0. 금액·금지어·한글 없음.
+  for (const slug of enGolfSlugs) {
+    const en = await readFile(path.join(dist, "en/golf", `${slug}.html`), "utf8");
+    const enBody = en.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace('<span class="ask-pending" lang="ko">영어 문의 길 미정</span>', " ").replaceAll('<span class="ask-pending" lang="ko">영어 문의 길 미정</span>', " ");
+    if (count(en, /<h1>/g) !== 1) failures.push(`/en/golf/${slug} H1 개수`);
+    if (/[가-힣]/.test(enBody)) failures.push(`/en/golf/${slug} 한글 남음: ${enBody.match(/[가-힣][^<]{0,20}/)[0]}`);
+    if (/[$₫₩]|\b(?:USD|VND|KRW)\b/.test(enBody)) failures.push(`/en/golf/${slug} 금액 표시`);
+    if (/packages?\b|travel agen|\btours?\b/i.test(enBody)) failures.push(`/en/golf/${slug} 금지어`);
+    for (const m of en.matchAll(/(?:src|href)="(\/[^"?#]+)/g)) { try { await access(path.join(dist, m[1])); } catch { failures.push(`/en/golf/${slug} 없는 파일 ${m[1]}`); } }
+    if (en.includes('content="noindex,nofollow"') === EN.live) failures.push(`/en/golf/${slug} noindex 상태가 EN.live와 다름`);
+    if (!EN.live && (count(en, /영어 문의 길 미정/g) !== 2 || en.includes("hreflang"))) failures.push(`/en/golf/${slug} 공개 전 표시`);
+  }
+  if (sitemap.includes("/en/") !== EN.live) failures.push("사이트맵 /en/ 주소가 EN.live와 다름");
+  if (!EN.live) for (const file of contentPages) if (/href="(?:https:\/\/xinchaogolf\.com)?\/en\//.test(await readFile(path.join(dist, file), "utf8"))) failures.push(`공개 전인데 /en/ 링크 있음: ${file}`);
   // /zh/price(11-21 【중국】 부킹 요청·총괄 승인): noindex, 관제판 tracker, 위챗 ID 복사, 10곳, 사이트맵·llms 제외, 카톡·전화 없음, 금지어(最·第一) 없음.
   {
     const zh = await readFile(path.join(dist, "zh/price.html"), "utf8");
