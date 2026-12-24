@@ -74,7 +74,7 @@ const booking = {
 };
 const quote = {
   title: "What the quote shows",
-  items: ["Green fees change by course, day and tee time, so we quote for your date.", "There is a booking service fee. It has its own line.", "You pay some courses through us in advance, and others at the course. The quote lists the two amounts separately.", "Tips go straight to your caddie and are not in the total. The quote gives a rough guide.", "Once confirmed, your amount does not change with the exchange rate."],
+  items: ["Green fees change by course, day and tee time, so we quote for your date.", "There is a booking service fee. It has its own line.", "Anything you pay on site is listed in the quote.", "Tips go straight to your caddie and are not in the total. The quote gives a rough guide.", "Once confirmed, your amount does not change with the exchange rate."],
 };
 const cancel = {
   title: "Changes and cancellation",
