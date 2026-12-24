@@ -75,7 +75,7 @@ const booking = {
 // 앞의 두 줄(그린피·수수료)과 결제 줄은 한국어 결제 칸 src/pricing-guide.mjs 7~11행과 같은 뜻이다.
 const quote = {
   title: "What the quote shows",
-  items: ["Green fees change by course, day and tee time, so we quote for your date.", "There is a booking service fee. It has its own line.", "For courses we collect payment for, you pay the green fee in advance through us. At the others, you pay the green fee at the course.", "Anything you pay on site is listed in the quote.", "Tips go straight to your caddie and are not in the total. The quote gives a rough guide.", "Once confirmed, your amount does not change with the exchange rate."],
+  items: ["Green fees change by course, day and tee time, so we quote for your date.", "There is a booking service fee. It has its own line.", "At some courses you pay the green fee in advance through us. At others you pay it at the course.", "Anything you pay on site is listed in the quote.", "Tips go straight to your caddie and are not in the total. The quote gives a rough guide.", "Once confirmed, your amount does not change with the exchange rate."],
 };
 const cancel = {
   title: "Changes and cancellation",
