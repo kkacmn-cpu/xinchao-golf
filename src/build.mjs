@@ -1493,6 +1493,12 @@ function relatedGuidesFor(guide) {
   const picks = [...sameRegion.filter((item) => item.category === guide.category), ...sameRegion.filter((item) => item.category !== guide.category), ...others.filter((item) => item.category === guide.category)];
   return [...new Map(picks.map((item) => [item.slug, item])).values()].slice(0, 4);
 }
+// 공유 그림(og:image)은 글의 첫 사진으로(12-25 총괄). 사진이 없거나 AI 연출 대표 사진이면 기본 그림을 그대로 쓴다.
+const stagedImages = new Set(courses.filter((course) => course.aiStaged).map((course) => course.image));
+const guideShareImage = (guide) => {
+  const file = guide.body.match(/<img[^>]*?\ssrc="\/assets\/images\/([^"]+)"/)?.[1];
+  return file && !stagedImages.has(file) ? file : undefined;
+};
 function guidePage(guide) {
   const related = relatedGuidesFor(guide);
   const hub = hubForCategory(guide.category);
@@ -1512,7 +1518,7 @@ function guidePage(guide) {
   if (Array.isArray(guide.faq) && guide.faq.length) {
     schema.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: guide.faq.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) });
   }
-  return layout({ title: guide.title, description: guide.description, pathname: `/guide/${guide.slug}.html`, active: "guide", schema, content, pageType: "article", publishedTime: guide.date, modifiedTime: guide.date });
+  return layout({ title: guide.title, description: guide.description, pathname: `/guide/${guide.slug}.html`, image: guideShareImage(guide), active: "guide", schema, content, pageType: "article", publishedTime: guide.date, modifiedTime: guide.date });
 }
 
 // 주제별 모음(골프장별 가격·예약 방법·일정 짜기). 그린피 금액은 적지 않는다(요금 구성은 src/pricing-guide.mjs).
