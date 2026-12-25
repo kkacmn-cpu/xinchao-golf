@@ -217,6 +217,16 @@ if (vercel.outputDirectory !== "dist") failures.push("Vercel 결과 폴더 오�
     if (!fixed.includes("location.replace(safe)") || !fixed.includes('data-company-site-tracker="xinchao-golf"')) failures.push(`영상 코드 모양의 고정 /go/ 파일이 사이트행 쪽이 아님: ${name}`);
   }
 }
+// 가이드 글의 공유 그림은 글의 첫 사진(12-25 총괄). 사진이 없는 글은 기본 그림. AI 연출 사진은 쓰지 않고, 파일이 실제로 있어야 한다.
+for (const guide of JSON.parse(await readFile(path.join(root, "src/content/guides.json"), "utf8"))) {
+  const html = await readFile(path.join(dist, "guide", `${guide.slug}.html`), "utf8");
+  const share = html.match(/property="og:image" content="([^"]+)"/)?.[1] ?? "";
+  const first = guide.body.match(/<img[^>]*?\ssrc="(\/assets\/images\/[^"]+)"/)?.[1];
+  const staged = courses.some((course) => course.aiStaged && first === `/assets/images/${course.image}`);
+  const expected = site.siteUrl + (first && !staged ? first : "/assets/images/hero-golf-longthanh.webp");
+  if (share !== expected || !html.includes(`name="twitter:image" content="${expected}"`)) failures.push(`공유 그림 다름: ${guide.slug} (${share})`);
+  if (!(await access(path.join(dist, share.replace(site.siteUrl, ""))).then(() => true, () => false))) failures.push(`공유 그림 파일 없음: ${guide.slug} (${share})`);
+}
 for (const [slug, item] of Object.entries(retiredGuides)) {
   const rule = vercel.redirects?.find((r) => r.source === `/guide/${slug}.html`);
   if (!rule || rule.destination !== item.to) failures.push(`거둔 안내글 308 없음/다름: ${slug}`);
