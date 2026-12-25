@@ -240,8 +240,8 @@
   "d": "2026-12-23"
  },
  "/golf-itinerary": {
-  "h": "110f73ef31ee",
-  "d": "2026-12-23"
+  "h": "911421fe2c8d",
+  "d": "2026-12-26"
  },
  "/golf-price": {
   "h": "b48eaa91e132",
@@ -512,8 +512,8 @@
   "d": "2026-12-15"
  },
  "/guide": {
-  "h": "9720a82652c9",
-  "d": "2026-12-23"
+  "h": "75094171973d",
+  "d": "2026-12-25"
  },
  "/guide/36-hole-day-transfer-meal-rest-plan.html": {
   "h": "065a609b835d",
@@ -566,6 +566,10 @@
  "/guide/danang-airport-montgomerie-links-arrival-day-plan.html": {
   "h": "12b7429c6693",
   "d": "2026-11-11"
+ },
+ "/guide/danang-arrival-day-round-by-flight-time.html": {
+  "h": "fba4549719bc",
+  "d": "2026-12-26"
  },
  "/guide/danang-bana-hills-child-spectator-cart.html": {
   "h": "b84969c80fe5",
@@ -634,6 +638,10 @@
  "/guide/hanoi-noi-bai-airport-nearby-golf-courses.html": {
   "h": "2f2ea3c02cd8",
   "d": "2026-12-15"
+ },
+ "/guide/hanoi-winter-golf-best-tee-time.html": {
+  "h": "f56107cc867b",
+  "d": "2026-12-24"
  },
  "/guide/harmonie-golf-park-reservation-lani-dani-request.html": {
   "h": "5fc626b6df71",
@@ -811,17 +819,21 @@
   "h": "407c3237f66a",
   "d": "2026-11-11"
  },
+ "/guide/nha-trang-cam-ranh-golf-course-order.html": {
+  "h": "e38117483708",
+  "d": "2026-12-25"
+ },
  "/guide/nha-trang-golf-city-dinner.html": {
-  "h": "733248a7761c",
-  "d": "2026-11-19"
+  "h": "8d1934cc45a6",
+  "d": "2026-12-25"
  },
  "/guide/nha-trang-golf-hotel-transfer-luggage-storage.html": {
-  "h": "cf7353496003",
-  "d": "2026-12-04"
+  "h": "053aa5ae40c2",
+  "d": "2026-12-25"
  },
  "/guide/nha-trang-golf-island-hopping-schedule.html": {
-  "h": "0325f68c8caf",
-  "d": "2026-12-17"
+  "h": "ba82d3b45a09",
+  "d": "2026-12-25"
  },
  "/guide/nha-trang-golf-stay-area-cam-ranh-city-island.html": {
   "h": "d055d51c466a",
@@ -832,8 +844,8 @@
   "d": "2026-11-11"
  },
  "/guide/nha-trang-vinpearl-golf-bag-pier-check-in.html": {
-  "h": "9f82929a40ed",
-  "d": "2026-12-21"
+  "h": "4b579dde29ec",
+  "d": "2026-12-25"
  },
  "/guide/phu-quoc-golf-stay-north-south.html": {
   "h": "8fbe7e678d92",
@@ -1036,20 +1048,20 @@
   "d": "2026-12-21"
  },
  "/regions/danang.html": {
-  "h": "4ba67aaed216",
-  "d": "2026-12-16"
+  "h": "2e9d9b7cb5a6",
+  "d": "2026-12-25"
  },
  "/regions/hanoi.html": {
-  "h": "cc299b74bc0c",
-  "d": "2026-12-21"
+  "h": "27ff1c44ade3",
+  "d": "2026-12-25"
  },
  "/regions/hochiminh.html": {
   "h": "3cc8b4c410ba",
   "d": "2026-12-23"
  },
  "/regions/nhatrang.html": {
-  "h": "1576584f5d73",
-  "d": "2026-12-21"
+  "h": "8b95d5c9e3bc",
+  "d": "2026-12-25"
  },
  "/regions/phuquoc.html": {
   "h": "7a74aaab61c1",
