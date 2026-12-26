@@ -568,8 +568,8 @@ function courseGuideContent(course, guide) {
   }).join("");
   return `<section class="course-guide" aria-labelledby="course-guide-title">
     <h2 id="course-guide-title">${escapeHtml(course.shortName)} 예약 전에 알아둘 질문</h2>
-    ${courseFaqs(course).map(([q, a]) => `<section><h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p></section>`).join("")}
-    <h3>같은 조건으로 견적을 받으려면</h3><p>이용일·인원·홀 수·희망 티타임을 먼저 맞추고, 그린피·캐디·카트·팁·식사·차량·대여 장비·세금과 취소 조건을 나눠 확인하세요. 문의 접수는 예약 확정이나 최종 요금 안내가 아닙니다.</p>
+    ${pageFaqs(course).map(([q, a]) => `<section><h3>${escapeHtml(q)}</h3><p>${escapeHtml(a)}</p></section>`).join("")}
+    ${deepFacts(course) ? "<p>문의 접수는 예약 확정이나 최종 요금 안내가 아닙니다.</p>" : `<h3>같은 조건으로 견적을 받으려면</h3><p>이용일·인원·홀 수·희망 티타임을 먼저 맞추고, 그린피·캐디·카트·팁·식사·차량·대여 장비·세금과 취소 조건을 나눠 확인하세요. 문의 접수는 예약 확정이나 최종 요금 안내가 아닙니다.</p>`}
     ${courseTopicGuides(course)}
     <h3>예약 준비에 이어서 읽기</h3><ul>${related}</ul><p>${topicHubs.map((hub) => `<a href="${hub.path}">${escapeHtml(hub.title)}</a>`).join(" · ")} · ${courseVehicleLink(course)} · ${boardLink(course)} · <a href="/golf#airport-times">공항→골프장 시간표</a></p>
     <aside class="course-sources" aria-label="공식 출처"><h3>공식 출처</h3><p>자료 확인: <time datetime="${guide.checkedAt}">${guide.checkedAt}</time></p><ul>${guide.sources.map(([title, url]) => `<li><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a></li>`).join("")}</ul><p>${escapeHtml(guide.sourceNote || "공식 안내를 기준으로 골프장 이름과 코스 구성을 정리했습니다. 요금·티타임과 당일 운영·교통은 상담 때 그날 기준으로 확인해 드립니다.")}</p><a href="/source-policy.html">정보 출처 원칙</a></aside>
@@ -629,9 +629,24 @@ const keywordCourses = {
   "the-bluffs-grand-ho-tram": "붕따우 더 블러프스 골프장",
 };
 
+// 12-26 총괄: 대표 골프장 쪽은 공통 문장을 줄이고 그 골프장 사실로 채운다(course-facts.mjs의 deep). 요금·묶음 견적의 정해진 문장은 그대로 둔다.
+const deepFacts = (course) => (courseFacts[course.slug]?.deep ? courseFacts[course.slug] : null);
+const pageFaqs = (course) => {
+  const deep = deepFacts(course);
+  return deep ? [...deep.asks, ...courseFaqs(course).filter(([question]) => !/까지 얼마나 걸리나요\?$/.test(question))] : courseFaqs(course);
+};
 function courseKeywordSections(course) {
   const keyword = keywordCourses[course.slug];
   if (!keyword) return "";
+  const deep = deepFacts(course);
+  if (deep) {
+    return `<section class="course-guide course-keyword" aria-labelledby="course-keyword-title">
+    <h2 id="course-keyword-title">${escapeHtml(keyword)} 가격·예약·코스 안내</h2>
+    <h3>${escapeHtml(keyword)} 가격 안내</h3><p>${escapeHtml(deep.priceNote)}</p>
+    <h3>${escapeHtml(keyword)} 예약 방법</h3><p>${escapeHtml(deep.bookNote)} ${escapeHtml(pricing.howTo)}</p>
+    <h3>${escapeHtml(keyword)} 코스·위치</h3><ul><li>규모: ${escapeHtml(course.holes)}</li><li>위치: ${escapeHtml(deep.placeNote)}</li></ul>
+  </section>`;
+  }
   const board = regionBoards.find((item) => item.key === boardOf(course));
   const airport = course.airport || areaOf(course).airport;
   return `<section class="course-guide course-keyword" aria-labelledby="course-keyword-title">
@@ -671,6 +686,8 @@ function quickQuoteCard(course) {
 function courseStayCombo(course) {
   if (!golfComboAreas.includes(course.area)) return "";
   const airport = course.airport || areaOf(course).airport;
+  const deep = deepFacts(course);
+  if (deep) return `<section class="section shell stay-combo" id="stay-combo" aria-labelledby="stay-combo-title"><div class="stay-combo-box"><p class="eyebrow">골프 + 숙소 + 차량</p><h2 id="stay-combo-title">${escapeHtml(course.shortName)} 일정에 숙소와 차량 맞추기</h2><p>${escapeHtml(deep.stay)}</p><p>공항에서 차량 약 ${escapeHtml(course.drive)}. 차량은 기본으로 넣어 드리고 필요 없으면 빼 드립니다. ${pricing.reply}</p><p class="stay-combo-links"><a href="${poolvilla.villaList}" target="_blank" rel="noopener">${poolvilla.villaRooms} 풀빌라 목록 →</a><a href="${poolvilla.apartmentList}" target="_blank" rel="noopener">아파트 목록 →</a><a href="${golfRentPath(course)}">이 골프장까지 차량 →</a></p></div></section>`;
   return `<section class="section shell stay-combo" id="stay-combo" aria-labelledby="stay-combo-title"><div class="stay-combo-box"><p class="eyebrow">골프 + 숙소 + 차량</p><h2 id="stay-combo-title">${escapeHtml(course.shortName)} 일정, 숙소·차량까지 한 번에 견적</h2><p>골프·숙소·차량(공항·골프장 이동)을 함께 견적 드립니다. 차량은 기본으로 넣어 드리고 필요 없으면 빼 드립니다. 날짜와 인원을 보내 주시면 한 장의 견적으로 묶어 안내합니다.</p><dl class="stay-combo-list"><div><dt>숙소</dt><dd>자매 사이트 ${poolvilla.name}에서 ${poolvilla.villaRooms} 풀빌라를 룸 수로 골라 볼 수 있습니다.<span class="stay-combo-links"><a href="${poolvilla.villaList}" target="_blank" rel="noopener">룸 수별 풀빌라 목록 →</a><a href="https://hochiminhpoolvilla.com/collection/hochiminh-golf-near-pool-villa.html" target="_blank" rel="noopener">골프장 가까운 호치민 풀빌라 →</a><a href="${poolvilla.apartmentList}" target="_blank" rel="noopener">아파트 목록 →</a></span></dd></div><div><dt>이동</dt><dd>${escapeHtml(airport)}에서 ${escapeHtml(course.name)}까지 차량 약 ${escapeHtml(course.drive)}${course.driveKm ? ` (${escapeHtml(course.driveKm)})` : ""}, 평소 교통 기준입니다. 공항 픽업·샌딩과 숙소·골프장 왕복 차량을 인원과 골프백 수에 맞춰 함께 예약할 수 있습니다.<span class="stay-combo-links"><a href="${golfRentPath(course)}">이 골프장까지 차량 →</a><a href="/rent">상황별 차량 보기 →</a></span></dd></div><div><dt>견적</dt><dd>카카오톡에 날짜·인원·희망 룸 수를 보내 주세요. ${pricing.reply}</dd></div></dl></div></section>`;
 }
 
@@ -686,7 +703,7 @@ function courseBookingSteps(course) {
   ];
   const oneTap = escapeHtml(`[신짜오골프] ${course.name} 견적 문의
 날짜·인원·티오프 희망 시간은 이어서 알려 드릴게요.`);
-  return `<section class="section shell booking-steps" aria-labelledby="booking-steps-title"><p class="eyebrow">예약 순서</p><h2 id="booking-steps-title">${escapeHtml(course.shortName)} 예약은 이렇게 진행됩니다</h2><ol class="booking-steps-list">${steps.map(([t, d], i) => `<li><span class="booking-step-no">${i + 1}</span><strong>${t}</strong><p>${d}</p></li>`).join("")}</ol><dl class="booking-notes"><div><dt>캐디팁</dt><dd>손님이 캐디에게 직접 드리는 돈이라 견적 총액에 넣지 않습니다. 대략 금액은 견적서 참고비용 칸에 적어 드립니다.</dd></div><div><dt>현장 결제</dt><dd>현장에서 내실 것은 견적서에 적힌 항목뿐입니다.</dd></div><div><dt>티타임</dt><dd>골프장 사정으로 바뀔 수 있고, 바뀌면 바로 카톡으로 알려 드립니다.</dd></div></dl>${cancelPolicyFull}<a class="button button-kakao button-lg" href="/go/quick-golf?from=${course.slug}" data-one-tap="${oneTap}">💬 이 골프장 12월 티타임·견적 카톡</a></section>`;
+  return `<section class="section shell booking-steps" aria-labelledby="booking-steps-title"><p class="eyebrow">예약 순서</p><h2 id="booking-steps-title">${escapeHtml(course.shortName)} 예약은 이렇게 진행됩니다</h2><ol class="booking-steps-list">${steps.map(([t, d], i) => `<li><span class="booking-step-no">${i + 1}</span><strong>${t}</strong>${deepFacts(course) ? "" : `<p>${d}</p>`}</li>`).join("")}</ol>${deepFacts(course) ? "" : `<dl class="booking-notes"><div><dt>캐디팁</dt><dd>손님이 캐디에게 직접 드리는 돈이라 견적 총액에 넣지 않습니다. 대략 금액은 견적서 참고비용 칸에 적어 드립니다.</dd></div><div><dt>현장 결제</dt><dd>현장에서 내실 것은 견적서에 적힌 항목뿐입니다.</dd></div><div><dt>티타임</dt><dd>골프장 사정으로 바뀔 수 있고, 바뀌면 바로 카톡으로 알려 드립니다.</dd></div></dl>`}${cancelPolicyFull}<a class="button button-kakao button-lg" href="/go/quick-golf?from=${course.slug}" data-one-tap="${oneTap}">💬 이 골프장 12월 티타임·견적 카톡</a></section>`;
 }
 
 // 라운드 전 체크 4가지(2026-11-27 총괄 42차: 1위 '골프장 체크 사항'·'여권/비자' 따라잡기). 조인·우천은 site-faq.json 답과 같은 사실, 비자는 공식 사이트 재확인 문구.
@@ -697,6 +714,7 @@ const DAY_CHECKS = [
   ["🛂 입국 서류", "한국 여권은 무비자로 최대 45일 머물 수 있고, 입국 때 여권 남은 기간이 6개월 이상이어야 합니다. 더 머물면 전자비자(최대 90일)를 베트남 정부 공식 사이트에서만 신청하세요. 규정은 바뀔 수 있어 출발 전 공식 안내를 다시 확인하세요.", "https://evisa.gov.vn/", "전자비자 공식 사이트"],
 ];
 function courseDayCheck(course) {
+  if (deepFacts(course)) return `<section class="section shell day-check"><p>더 읽기: ${DAY_CHECKS.map(([, , href, label]) => `<a class="text-link" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`).join(" · ")}</p></section>`;
   return `<section class="section shell day-check" aria-labelledby="day-check-title"><p class="eyebrow">라운드 전에 확인</p><h2 id="day-check-title">${escapeHtml(course.shortName)} 가기 전 체크 4가지</h2><ul class="day-check-list">${DAY_CHECKS.map(([t, d, href, label]) => `<li><strong>${t}</strong><p>${escapeHtml(d)}</p><a class="text-link" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${label} →</a></li>`).join("")}</ul></section>`;
 }
 
@@ -804,7 +822,8 @@ function courseFactsSection(course) {
   const f = courseFacts[course.slug];
   if (!f) return "";
   const [y, m, d] = f.checkedAt.split("-").map(Number);
-  const table = f.table ? `<div class="table-scroll"><table class="airport-table rent-choose"><caption>${escapeHtml(f.table.caption)}</caption><thead><tr>${f.table.head.map((h) => `<th scope="col">${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${f.table.rows.map(([a, ...rest]) => `<tr><th scope="row">${escapeHtml(a)}</th>${rest.map((v) => `<td>${escapeHtml(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+  const keep = (v) => (f.deep && v.length <= 5 ? ' style="white-space:nowrap"' : ""); // 휴대폰에서 3,616 같은 숫자가 두 줄로 갈라지지 않게
+  const table = f.table ? `<div class="table-scroll"><table class="airport-table rent-choose"><caption>${escapeHtml(f.table.caption)}</caption><thead><tr>${f.table.head.map((h) => `<th scope="col"${keep(h)}>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${f.table.rows.map(([a, ...rest]) => `<tr><th scope="row">${escapeHtml(a)}</th>${rest.map((v) => `<td${keep(v)}>${escapeHtml(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
   return `<section class="course-guide" id="course-facts" aria-labelledby="course-facts-title">
     <h2 id="course-facts-title">${escapeHtml(f.title)}</h2><p>${escapeHtml(f.lead)}</p>${table}
     ${f.groups.map(([title, items]) => `<h3>${escapeHtml(title)}</h3><ul>${items.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`).join("")}
@@ -848,7 +867,7 @@ function courseDetailPage(course) {
     [course.shortName, `/golf/${course.slug}.html`],
   ]), {
     "@context": "https://schema.org", "@type": "FAQPage",
-    mainEntity: courseFaqs(course).map(([question, answer]) => ({
+    mainEntity: pageFaqs(course).map(([question, answer]) => ({
       "@type": "Question", name: question,
       acceptedAnswer: { "@type": "Answer", text: answer },
     })),
