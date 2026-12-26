@@ -3,6 +3,7 @@ import test from "node:test";
 import { readFile } from "node:fs/promises";
 import { courses, site } from "./site-data.mjs";
 import { courseFaqs, courseGuides } from "./course-guides.mjs";
+import { courseFacts } from "./course-facts.mjs";
 const escaped = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;");
 
 test("every course has its own source-bound questions and existing article links", () => {
@@ -24,8 +25,11 @@ for (const course of courses) test(`${course.slug}: HTML and FAQ agree; canonica
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
   const faq = schemas.find(s => s["@type"] === "FAQPage");
   assert.ok(faq, "FAQPage missing");
-  assert.deepEqual(faq.mainEntity.map(q => [q.name, q.acceptedAnswer.text]), courseFaqs(course));
-  for (const [q, a] of courseFaqs(course)) { assert.ok(visible.includes(escaped(q))); assert.ok(visible.includes(escaped(a))); }
+  // 대표 골프장 쪽(deep)은 그 골프장 질문을 앞에 두고, 이동 시간 질문은 본문 글로 옮긴다(build.mjs pageFaqs와 같은 규칙)
+  const deep = courseFacts[course.slug]?.deep ? courseFacts[course.slug] : null;
+  const shown = deep ? [...deep.asks, ...courseFaqs(course).filter(([q]) => !/까지 얼마나 걸리나요\?$/.test(q))] : courseFaqs(course);
+  assert.deepEqual(faq.mainEntity.map(q => [q.name, q.acceptedAnswer.text]), shown);
+  for (const [q, a] of shown) { assert.ok(visible.includes(escaped(q))); assert.ok(visible.includes(escaped(a))); }
   for (const [, url] of g.sources) assert.ok(visible.includes(`href="${url}"`));
   for (const file of g.related) {
     const href = file.startsWith("guide/") ? `/${file}` : `/blog/${file}`;
