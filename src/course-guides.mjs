@@ -227,7 +227,7 @@ export const courseGuides = {
     sources: [["바나힐스 골프클럽 공식 코스 안내", "https://banahillsgolf.com/the-course/"], ["바나힐스 공식 야간 골프 안내", "https://banahillsgolf.com/floodlit-golf/"]],
     faqs: [
       ["바나힐스 골프클럽은 야간에도 칠 수 있나요?", "공식 안내에 조명 시설을 갖춘 야간 골프가 소개돼 있습니다. 다만 날짜마다 야간 티오프 운영이 다를 수 있으니 희망일의 마지막 출발 시간과 다낭 시내로 돌아오는 차량을 함께 확인하세요."],
-      ["바나힐스 골프장과 바나힐 관광지는 같은 곳인가요?", "골프장은 바나힐 산기슭에 있고, 케이블카로 올라가는 관광지와는 출입구가 다릅니다. 기사에게 Ba Na Hills Golf Club이라는 정확한 이름으로 목적지를 보내세요."]
+      ["바나힐스 골프장과 바나힐 관광지는 같은 곳인가요?", "이름은 비슷하지만 골프장과 케이블카를 타는 관광지는 따로 있는 시설입니다. 기사에게 Ba Na Hills Golf Club이라는 정확한 이름과 주소를 보내세요."]
     ],
     related: ["guide/ba-na-hills-golf-club-night-tee-time-booking.html", "guide/ba-na-hills-october-night-golf-return-transfer-plan.html"]
   },
