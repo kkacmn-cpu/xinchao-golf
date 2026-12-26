@@ -232,7 +232,7 @@
   "d": "2026-12-01"
  },
  "/golf": {
-  "h": "2febb0703ec9",
+  "h": "4b00a97376bd",
   "d": "2026-12-26"
  },
  "/golf-booking": {
@@ -616,7 +616,7 @@
   "d": "2026-12-26"
  },
  "/guide/hanoi-golf-club-soc-son-27-holes-airport-guide.html": {
-  "h": "b17e1afdc73e",
+  "h": "78688aad4211",
   "d": "2026-12-26"
  },
  "/guide/hanoi-golf-korean-speaking-caddie-request.html": {
@@ -1040,23 +1040,23 @@
   "d": "2026-12-26"
  },
  "/regions": {
-  "h": "0bce8fb1ed5e",
-  "d": "2026-12-10"
+  "h": "5916d380ffcd",
+  "d": "2026-12-26"
  },
  "/regions/dalat.html": {
   "h": "dc80c7dce7a2",
   "d": "2026-12-21"
  },
  "/regions/danang.html": {
-  "h": "71a5c9ee9fdb",
+  "h": "bd95e211806f",
   "d": "2026-12-26"
  },
  "/regions/hanoi.html": {
-  "h": "d17ade276fd7",
+  "h": "0bc5476e616e",
   "d": "2026-12-26"
  },
  "/regions/hochiminh.html": {
-  "h": "e6303fa76023",
+  "h": "b8f8a2d5ef4f",
   "d": "2026-12-26"
  },
  "/regions/nhatrang.html": {
@@ -1068,12 +1068,12 @@
   "d": "2026-12-26"
  },
  "/regions/vungtau.html": {
-  "h": "c36d2563dade",
-  "d": "2026-12-19"
+  "h": "d0313bb5e70d",
+  "d": "2026-12-26"
  },
  "/rent": {
-  "h": "b7aed0f02c6a",
-  "d": "2026-12-10"
+  "h": "331c53e1636a",
+  "d": "2026-12-26"
  },
  "/rent/16-seater.html": {
   "h": "4b64df51365f",
@@ -1148,8 +1148,8 @@
   "d": "2026-11-30"
  },
  "/rent/golf-transfer.html": {
-  "h": "3dc9551613dc",
-  "d": "2026-12-03"
+  "h": "327e3ce1cd52",
+  "d": "2026-12-26"
  },
  "/rent/golf-twin-doves-golf-club.html": {
   "h": "8c7ca7c6464a",
@@ -1180,8 +1180,8 @@
   "d": "2026-12-04"
  },
  "/services": {
-  "h": "eb920bb584d3",
-  "d": "2026-11-20"
+  "h": "a55f68bc488d",
+  "d": "2026-12-26"
  },
  "/services/apartments.html": {
   "h": "1ecad92fa105",
