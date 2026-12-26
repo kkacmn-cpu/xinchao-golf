@@ -1101,7 +1101,7 @@ function regionHubPage(board) {
       <div class="shell hero-x-inner">
         <p class="hero-x-kicker">${hub.kicker}</p>
         <h1 id="dn-title">${hub.short} 골프,<br>숙소·차량까지 한 번에</h1>
-        <p class="hero-x-lead">${hub.answer} ${hub.scope} 골프장 ${list.length}곳과 ${hub.stayWord}, <span>공항·골프장 차량</span>을 카톡 한 번으로 맞춥니다.</p>
+        <p class="hero-x-lead">${hub.answer} 숙소와 <span>차량도 함께 맞춥니다.</span></p>
         ${kakaoPasteNote}<div class="hero-x-actions"><button class="button button-kakao button-lg js-consult" type="button" data-interest="${hub.short} 골프 일정 상담">카톡으로 ${hub.short} 일정 묻기</button><a class="button button-glass button-lg" href="#region-courses">${hub.short} 골프장 ${list.length}곳 보기</a></div>
         <div class="hub-send-card"><p class="hub-send-title">${hub.short} 문의 때 보낼 것</p><ul><li>날짜</li><li>인원</li><li>골프장 희망(또는 “추천”)</li><li>숙소 희망</li></ul></div>
       </div>
