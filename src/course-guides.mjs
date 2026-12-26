@@ -834,7 +834,7 @@ export const courseGuides = {
       ["띠엔퐁(Tiền Phong) 박닌성 골프 대회 발표 기사 (2026-05)", "https://tienphong.vn/cong-bo-giai-vo-dich-cac-cau-lac-bo-golf-tinh-bac-ninh-lan-thu-nhat-post1843834.tpo"],
     ],
     faqs: [
-      ["콘힐은 몇 홀인가요?", "전체 36홀(동쪽 18홀·서쪽 18홀)로 계획된 골프장이고, 지금은 2024년에 먼저 연 동쪽 18홀을 운영합니다. 서쪽 코스가 열렸는지는 예약 때 함께 확인합니다."],
+      ["콘힐은 몇 홀인가요?", "전체 36홀(동쪽 18홀·서쪽 18홀)로 계획된 골프장이고, 지금은 먼저 연 동쪽 18홀을 운영합니다. 서쪽 코스가 열렸는지는 예약 때 함께 확인합니다."],
       ["앰버 힐스(옌중)와 가까운가요?", "둘 다 하노이 북동쪽 옛 박장성 지역이라 방향이 같습니다. 콘힐은 루크남 쪽으로 조금 더 동쪽에 있어, 두 곳을 이틀에 나눠 치는 일정도 숙소·차량과 함께 상담합니다."],
     ],
     related: ["guide/multi-course-consecutive-round-transfer-plan.html", "guide/first-day-flight-tee-time-buffer.html"]
