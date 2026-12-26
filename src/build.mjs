@@ -1506,7 +1506,7 @@ function postBoardLine(post, html) {
   const vungtau = regionBoards.find((item) => item.key === "vungtau");
   const key = vungtau.words.some((word) => post.title.includes(word)) ? "vungtau" : guideRegionOf(post);
   if (!key || html.includes(`/regions/${key}.html`)) return "";
-  return `<p><a href="/regions/${key}.html">${regionBoards.find((item) => item.key === key).name} 골프장 ${courses.filter((course) => boardOf(course) === key).length}곳 한눈에 보기 →</a></p>`;
+  return `<p><a class="text-link" href="/regions/${key}.html">${regionBoards.find((item) => item.key === key).name} 골프장 ${courses.filter((course) => boardOf(course) === key).length}곳 한눈에 보기 →</a></p>`;
 }
 function guidePage(guide) {
   const related = relatedGuidesFor(guide);
