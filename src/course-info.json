@@ -250,12 +250,19 @@
         {
           "title": "탄라잉 밸리 골프 리조트 공식 사이트",
           "url": "https://thanhlanhvalleygolfresort.com.vn"
+        },
+        {
+          "title": "탄라잉 밸리 골프 공식 소개(시내에서 걸리는 시간)",
+          "url": "https://thanhlanhgolf.com/en/ve-chung-toi"
         }
       ]
     },
     {
       "slug": "dai-lai-golf",
       "cartRule": "전동카트 대여(1대 골퍼 2명), 카트 도로로만 주행",
+      "par": "B·C 코스 72",
+      "lengthYards": "B·C 코스 6,931야드 (블랙 티)",
+      "checkedAt": "2026-12-26",
       "facilities": [
         "드라이빙 레인지",
         "야간 라운드",
@@ -616,11 +623,17 @@
     },
     {
       "slug": "hanoi-golf-club",
+      "hours": "05:30~22:00",
+      "checkedAt": "2026-12-26",
       "facilities": [
         "야간 라운드",
         "레스토랑"
       ],
       "sources": [
+        {
+          "title": "하노이 골프클럽 공식 첫 화면(운영 시간)",
+          "url": "https://hanoigolfclub.com/en/"
+        },
         {
           "title": "하노이 골프클럽 공식 소개",
           "url": "https://hanoigolfclub.com/en/about-us/"
@@ -710,10 +723,29 @@
     {
       "slug": "van-lang-empire-golf-club",
       "designer": "Greg Norman Golf Course Design",
+      "par": "72",
+      "lengthYards": "7,143야드 (가장 긴 티)",
+      "checkedAt": "2026-12-26",
       "sources": [
+        {
+          "title": "반랑 엠파이어 T&T 골프클럽 공식 사이트(홀별 파·야드)",
+          "url": "https://vanlangempiregolfclub.com.vn/en"
+        },
         {
           "title": "Greg Norman Golf Course Design 공식 사이트",
           "url": "https://gngcd.com/?p=5106"
+        }
+      ]
+    },
+    {
+      "slug": "stone-valley-golf-resort",
+      "par": "72",
+      "hours": "티타임 월 05:06~19:00, 화~금 05:06~21:00, 주말 05:06부터",
+      "checkedAt": "2026-12-26",
+      "sources": [
+        {
+          "title": "스톤 밸리 골프 리조트 공식 사이트(시간대 안내)",
+          "url": "https://stonevalleygolfresort.com/"
         }
       ]
     }

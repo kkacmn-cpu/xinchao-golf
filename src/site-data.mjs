@@ -368,6 +368,7 @@ export const courses = [
     access: "하노이 북서쪽 호수 계곡, 정확한 주소 공유 필요",
     drive: "45~60분",
     driveKm: "약 35~40km",
+    driveNote: "골프장 공식 안내는 하노이 시내에서 약 1시간이라고 적고 있습니다.",
     image: "courses/golf-thanh-lanh-valley-golf.webp",
     gallery: ["courses/golf-thanh-lanh-valley-golf-1.webp", "courses/golf-thanh-lanh-valley-golf-2.webp", "courses/golf-thanh-lanh-valley-golf-3.webp"],
     summary: "닉 팔도가 설계한 호수 계곡의 18홀 골프장입니다. 비슷한 이름이 있어 공식 주소로 차량을 맞춥니다.",
