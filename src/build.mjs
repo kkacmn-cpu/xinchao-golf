@@ -582,6 +582,8 @@ function courseGuideContent(course, guide) {
 // 12-19 총괄 TITLE-A-18: 제목엔 가격인데 쪽에 금액이 없는 골프장 → 제목만 "요금 구성"(본문·가격 그대로)
 const priceTitleA = new Set(["montgomerie-links-vietnam", "ba-na-hills-golf-club", "vinpearl-golf-nha-trang", "dalat-palace-golf-club", "vinpearl-golf-phu-quoc"]);
 const keywordTitles = {
+  // 12-26 검색 노출 창(네이버순위_1226.md 5번): 네이버 상위 글이 쓰는 "투득CC·베트남CC 투득"을 함께.
+  "thu-duc-country-club": "투득 골프장 가격·예약 — 투득CC(베트남CC 투득) 위치·공항 이동 안내",
   "tan-son-nhat-golf-course": "탄손넛 골프장 가격·예약·코스 안내 (탄손녓 골프코스, 공항에서 10~20분)", // 12-03 총괄 SEO 4번: '가는 법'은 /guide/tan-son-nhat-golf-course-how-to-get-there.html 몫으로 나눔
   // 11-28 서치콘솔: 'at-1200'·'at 1200' 검색에 6위로 노출되는데 클릭 0 → 손님이 치는 영문 표기를 제목 앞에 둔다.
   "dalat-at-1200": "달랏 AT 1200 골프장 예약 — 리엔크엉 공항에서 가장 가까운 18홀", // 11-30 SEO 9번: 검색결과 잘림(68자) → 영문 괄호 뺌
@@ -1289,7 +1291,7 @@ function airportPage() {
     ["출국 패스트트랙", "출국", "체크인 뒤 출국 심사·보안 검색을 전용 줄로 안내합니다.", "여권 영문 이름, 출국 편명, 인원"],
   ];
   const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><span aria-current="page">공항 픽업·패스트트랙</span></nav>
-    <section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/service-vehicle.webp')"><div class="shell"><p class="eyebrow">공항 픽업·샌딩 · 패스트트랙</p><h1>호치민 공항 픽업·패스트트랙,<br>카톡으로 예약 문의</h1><p>탄손넛(떤선녓) 공항 도착부터 숙소·골프장까지. 편명·인원·짐만 보내 주시면 차량과 패스트트랙을 함께 잡아 드립니다.</p><div class="hero-x-actions"><a class="button button-kakao" href="#req">1분 요청서 쓰기</a><a class="button button-glass" href="${airportGo}">카톡 바로 문의</a></div><div class="airport-send-card"><p class="airport-send-title">픽업 문의 때 보낼 것</p><ul><li>편명</li><li>도착일과 현지 시각</li><li>인원</li><li>숙소명</li><li>캐리어와 골프백 개수</li></ul><p class="airport-send-ft">차량 없이 패스트트랙만이면 요청서에 기본 선택된 ‘공항 픽업’을 눌러 해제하고 보내 주세요.</p></div></div></section>
+    <section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/service-vehicle.webp')"><div class="shell"><p class="eyebrow">공항 픽업·샌딩 · 패스트트랙</p><h1>호치민 공항 픽업·패스트트랙,<br>카톡으로 예약 문의</h1><p>탄손넛(떤선녓) 공항에서 숙소까지, 공항과 골프장을 오가는 호치민 골프 픽업까지. 편명·인원·짐만 보내 주시면 차량과 패스트트랙을 함께 잡아 드립니다.</p><div class="hero-x-actions"><a class="button button-kakao" href="#req">1분 요청서 쓰기</a><a class="button button-glass" href="${airportGo}">카톡 바로 문의</a></div><div class="airport-send-card"><p class="airport-send-title">픽업 문의 때 보낼 것</p><ul><li>편명</li><li>도착일과 현지 시각</li><li>인원</li><li>숙소명</li><li>캐리어와 골프백 개수</li></ul><p class="airport-send-ft">차량 없이 패스트트랙만이면 요청서에 기본 선택된 ‘공항 픽업’을 눌러 해제하고 보내 주세요.</p></div></div></section>
     ${airportReqCard()}
     <section class="section shell"><div class="section-heading"><div><p class="eyebrow">도착하는 날</p><h2>비행기에서 숙소까지 이렇게 진행됩니다</h2></div></div>
       <ol class="airport-steps"><li><strong>예약 확정</strong><span>편명·인원·짐을 보내 주시면 차량과 패스트트랙을 확정하고 기사 정보를 카톡으로 보내 드립니다.</span></li><li><strong>입국 패스트트랙 <small>(신청 시)</small></strong><span>공항 직원이 이름 피켓으로 맞이해 입국 심사를 전용 줄로 안내합니다.</span></li><li><strong>짐 찾기</strong><span>골프백·캐리어를 모두 받은 뒤 출구로 나옵니다.</span></li><li><strong>기사 미팅</strong><span>출구에서 이름 피켓을 든 기사를 만납니다. 손님 단톡방에서 기사가 실시간 위치를 알려 드립니다.</span></li><li><strong>숙소·골프장 도착</strong><span>시내 숙소, 풀빌라, 또는 바로 골프장으로 이동합니다.</span></li></ol>
@@ -1308,7 +1310,7 @@ function airportPage() {
     <section class="section shell">${cancelPolicyFull}</section>
     <section class="section shell"><div class="section-heading"><div><p class="eyebrow">자주 묻는 질문</p><h2>공항 픽업·패스트트랙 FAQ</h2></div></div><dl class="home-faq-list">${faqs.map(([q, a]) => `<div><dt>${escapeHtml(q)}</dt><dd>${escapeHtml(a)}</dd></div>`).join("")}</dl></section>
     <section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">편명·인원·짐만</p><h2>공항부터 숙소까지,<br>카톡 한 번으로 맡기세요</h2><p>요금은 날짜·차량·시간대에 따라 달라 견적으로 안내합니다. 홈페이지에서는 결제하지 않습니다.</p></div><a class="button button-kakao button-lg" href="#req">1분 요청서 쓰기</a></div></section>`;
-  return layout({ title: "호치민 공항 픽업·샌딩·패스트트랙 예약 | 골프백 차량·탄손넛 공항", description: "호치민 탄손넛 공항 픽업·샌딩 차량과 입국·출국 패스트트랙을 카카오톡 한 번에 요청하세요. 편명·인원·골프백 수에 맞춰 7인승·16인승 차량과 패스트트랙을 함께 잡아 드립니다.", pathname: "/airport", active: "airport", image: "service-vehicle.webp", keywords: ["호치민 공항 픽업", "탄손넛 공항 픽업", "호치민 패스트트랙", "탄손넛 패스트트랙", "호치민 공항 샌딩", "호치민 골프 공항 픽업"], schema: [faqSchema(faqs), breadcrumbSchema([["홈", "/"], ["공항 픽업·패스트트랙", "/airport"]])], content });
+  return layout({ title: "호치민 공항 픽업·호치민 골프 픽업(공항↔골프장)·패스트트랙 예약", description: "호치민 탄손넛 공항 픽업·샌딩 차량과 입국·출국 패스트트랙을 카카오톡 한 번에 요청하세요. 편명·인원·골프백 수에 맞춰 7인승·16인승 차량과 패스트트랙을 함께 잡아 드립니다.", pathname: "/airport", active: "airport", image: "service-vehicle.webp", keywords: ["호치민 공항 픽업", "호치민 골프 픽업", "탄손넛 공항 픽업", "호치민 패스트트랙", "탄손넛 패스트트랙", "호치민 공항 샌딩", "호치민 골프 공항 픽업"], schema: [faqSchema(faqs), breadcrumbSchema([["홈", "/"], ["공항 픽업·패스트트랙", "/airport"]])], content });
 }
 
 // 호치민 골프채 대여(2026-11-25 대표님 새 상품, 총괄 지시): 호치민 라운드 전용·남성용 4세트. 금액 숫자·타사 비교 없음.
