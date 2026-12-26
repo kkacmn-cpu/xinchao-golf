@@ -17,7 +17,7 @@ export const courseGuides = {
     checkedAt: "2026-09-26",
     sources: [["Vietnam Golf & Country Club 공식 소개", "https://www.vietnamgolfcc.com/vn/"]],
     faqs: [
-      ["투득CC 예약서에서 어떤 골프장 이름을 확인하나요?", "Vietnam Golf & Country Club을 확인하세요. 공식 소개의 전체 규모는 36홀입니다. ‘투득’이라는 지역명만 전달하지 말고 영문 상호와 이용할 홀 수를 함께 적어야 다른 코스와 혼동을 줄일 수 있습니다."],
+      ["투득CC 예약서에서 어떤 골프장 이름을 확인하나요?", "Vietnam Golf & Country Club을 확인하세요. 한국에서는 투득CC나 베트남CC 투득이라고도 부르는데 모두 같은 골프장입니다. 공식 소개의 전체 규모는 36홀입니다. ‘투득’이라는 지역명만 전달하지 말고 영문 상호와 이용할 홀 수를 함께 적어야 다른 코스와 혼동을 줄일 수 있습니다."],
       ["투득 골프와 숙박을 함께 문의할 때 무엇을 나누나요?", "공식 사이트는 골프와 Lakeviews Villas를 따로 안내합니다. 골프 예약에 숙박이 자동 포함되는 것은 아닙니다. 라운드 날짜·인원·홀 수와 숙박 날짜·객실 수를 분리해서 요청하세요."]
     ],
     related: ["hochiminh-thu-duc-golf-booking.html", "hochiminh-golf-36-hole-guide.html"]

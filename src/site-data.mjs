@@ -49,7 +49,7 @@ export const courses = [
     access: "호치민 도심에서 이동하기 편한 편",
     image: "courses/golf-thu-duc-country-club-1.webp",
     gallery: ["courses/golf-thu-duc-country-club-2.webp", "courses/golf-thu-duc-country-club-3.webp", "course-thu-duc.webp"],
-    summary: "오랜 운영 역사와 2개의 18홀 코스를 갖춘 호치민 대표 골프장입니다.",
+    summary: "베트남CC라고도 부르는 골프장으로, 운영 역사가 길고 18홀 코스가 2개입니다.",
     points: ["36홀 규모", "도심 접근성", "첫 호치민 골프여행에 적합"],
   },
   {
