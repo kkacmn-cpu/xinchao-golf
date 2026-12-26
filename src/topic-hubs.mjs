@@ -33,7 +33,7 @@ export const topicHubs = [
     label: "예약 방법",
     title: "호치민 골프 부킹 순서: 날짜 정하기부터 바우처 확인까지 (베트남 골프장 예약)",
     description: "호치민 골프 부킹과 베트남 골프장 예약을 날짜·인원 정리부터 티오프 회신, 영문명 제출, 취소 조건과 바우처 확인까지 순서대로 정리하고 골프장별 예약 글을 모았습니다.",
-    lead: "날짜와 인원을 정하고, 티오프 회신을 받고, 영문 이름을 내고, 바우처를 확인하면 끝입니다. 호치민 골프장 부킹도, 하노이 같은 다른 지역 예약도 순서는 같습니다. 날짜와 인원을 정리하는 단계부터 티오프 확정서와 바우처를 받는 단계까지, 실제 예약이 진행되는 순서대로 읽을 글을 모았습니다.",
+    lead: "날짜와 인원을 정하고, 티오프 회신을 받고, 영문 이름을 내고, 바우처를 확인하면 끝입니다. 호치민 골프장 부킹도, 하노이 같은 다른 지역 예약도 순서는 같습니다. 그 순서대로 읽을 글을 모았습니다.",
     notice: "문의 접수는 예약 확정이 아닙니다. 골프장이 회신한 날짜·티오프·인원·이름이 모두 맞고 바우처를 받은 뒤에 확정으로 봅니다.",
     stepsTitle: "예약이 진행되는 순서",
     steps: ["hochiminh-golf-booking-where-how", "player-name-handicap-submission-check", "group-pairing-final-submission-check", "tee-time-confirmation-course-name-check", "tee-time-change-cancellation-deadline-check", "waitlist-confirmation-check"],
