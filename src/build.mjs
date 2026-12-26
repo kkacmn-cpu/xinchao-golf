@@ -829,7 +829,7 @@ function courseFactsSection(course) {
   return `<section class="course-guide" id="course-facts" aria-labelledby="course-facts-title">
     <h2 id="course-facts-title">${escapeHtml(f.title)}</h2><p>${escapeHtml(f.lead)}</p>${table}
     ${f.groups.map(([title, items]) => `<h3>${escapeHtml(title)}</h3><ul>${items.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`).join("")}
-    <p class="drive-note" style="margin-top:16px">출처: ${f.sources.map(([title, url]) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a>`).join(" · ")} (${y}년 ${m}월 ${d}일 확인). 운영 시간과 규정은 바뀔 수 있어 예약 때 다시 확인합니다.</p>
+    <p class="drive-note" style="margin-top:16px">출처: ${f.sources.map(([title, url]) => url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a>` : escapeHtml(title)).join(" · ")} (${y}년 ${m}월 ${d}일 확인). 운영 시간과 규정은 바뀔 수 있어 예약 때 다시 확인합니다.</p>
   </section>`;
 }
 function courseDetailPage(course) {

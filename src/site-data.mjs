@@ -348,7 +348,7 @@ export const courses = [
     holes: "18홀",
     access: "노이바이 공항에서 가까운 산자락 코스",
     drive: "50~70분",
-    driveKm: "약 35~45km",
+    driveKm: "약 45km",
     image: "courses/golf-tam-dao-golf.webp",
     gallery: ["courses/golf-tam-dao-golf-1.webp", "courses/golf-tam-dao-golf-2.webp", "courses/golf-tam-dao-golf-3.webp"],
     summary: "땀다오 산 아래에 있는 18홀 골프장입니다. 노이바이 공항과 가까워 도착일·출국일 라운드 상담이 많습니다.",
