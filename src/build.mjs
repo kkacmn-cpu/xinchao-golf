@@ -19,6 +19,8 @@ const flatName = (name) => name.replace(/\s*\(([^)]+)\)/g, "·$1");
 const areaOf = (course) => golfAreas.find((area) => area.key === course.area);
 // 지역 게시판: 골프장에 board가 있으면(붕따우·호짬·쩌우득 → vungtau) 그쪽, 없으면 권역의 게시판.
 const boardOf = (course) => course.board || areaOf(course).board;
+// 권역 카드·길잡이는 그 권역의 지역 쪽으로 보낸다(12-26 총괄, 네이버 노출). 지역 쪽이 없거나 다른 권역과 함께 쓰는 곳(하이퐁·하롱)은 골프장 목록의 그 구역으로.
+const areaHref = (area) => (area.board && golfAreas.find((item) => item.board === area.board) === area ? `/regions/${area.board}.html` : `/golf#area-${area.key}`);
 const airportShort = (course) => (course.airport || areaOf(course).airport).replace(/\s*\(.*\)$/, "");
 // 사진 없는 골프장의 "코스 정보 카드"용 베트남 윤곽(직접 그린 단순 선, 외부 지도 아님)과 지역 점 위치(2026-11-21)
 const vnOutline = "M5.5 12.0 L9.0 8.0 L14.0 10.0 L19.0 8.0 L24.0 8.0 L29.0 6.0 L37.0 3.0 L42.0 7.0 L50.0 7.0 L51.0 13.0 L58.0 20.0 L64.0 21.0 L56.0 26.0 L51.0 29.0 L50.0 33.0 L44.0 38.0 L42.0 44.0 L40.0 48.0 L47.0 54.0 L49.0 58.0 L55.0 66.0 L62.0 72.0 L66.0 75.0 L71.0 82.0 L74.0 90.0 L76.0 98.0 L77.0 106.0 L76.0 112.0 L76.0 118.0 L73.0 123.0 L68.0 126.0 L60.0 131.0 L54.0 132.0 L51.0 134.0 L48.0 140.0 L43.0 143.0 L38.0 148.0 L34.0 150.0 L32.0 148.0 L33.0 141.0 L32.0 134.0 L29.0 132.0 L34.0 127.0 L42.0 126.0 L45.0 119.0 L49.0 117.0 L59.0 113.0 L59.0 106.0 L60.0 98.0 L59.0 89.0 L60.0 84.0 L56.0 78.0 L51.0 73.0 L49.0 69.0 L43.0 62.0 L40.0 56.0 L35.0 50.0 L29.0 47.0 L23.0 43.0 L27.0 39.0 L30.0 33.0 L24.0 27.0 L16.0 28.0 L11.0 23.0 Z";
@@ -432,7 +434,7 @@ function homePage() {
     <section class="area-strip" aria-label="지역별 골프장">
       <div class="shell">
         <div class="section-heading"><div><p class="eyebrow">어디로 가시나요?</p><h2>지역을 고르면 골프장과 공항 시간이 바로 나옵니다</h2></div><a class="text-link" href="/golf">전체 보기 →</a></div>
-        <div class="area-tiles">${golfAreas.map((area) => `<a class="area-tile" href="/golf#area-${area.key}" style="--tile-img:url('/assets/images/${area.image}')"><span class="area-tile-count">${courses.filter((course) => course.area === area.key).length}곳</span><strong>${escapeHtml(area.name)}</strong><em>✈ ${escapeHtml(area.airport.replace(/\s*\(.*\)$/, ""))} 기준</em></a>`).join("")}</div>
+        <div class="area-tiles">${golfAreas.map((area) => `<a class="area-tile" href="${areaHref(area)}" style="--tile-img:url('/assets/images/${area.image}')"><span class="area-tile-count">${courses.filter((course) => course.area === area.key).length}곳</span><strong>${escapeHtml(area.name)}</strong><em>✈ ${escapeHtml(area.airport.replace(/\s*\(.*\)$/, ""))} 기준</em></a>`).join("")}</div>
       </div>
     </section>
     <section class="signature" aria-labelledby="signature-title">
@@ -817,7 +819,7 @@ function courseDetailPage(course) {
       ${course.image ? `<div class="course-hero-media"${heroLowWidth(course) ? ` style="--hero-w:${heroLowWidth(course)}px;--hero-h:${imageHeight(courseHeroImage(course))}px;--hero-img:url('/assets/images/${courseHeroImage(course)}')"` : ""}><img src="/assets/images/${courseHeroImage(course)}" width="1200" height="800"${focusStyle(courseHeroImage(course))} fetchpriority="high" alt="${photoAlt(course)}">${aiBadge(course)}</div>` : `<div class="course-hero-card">${courseVisual(course, "course-plate-detail", "eager")}</div>`}
       <div class="shell course-hero-copy"><p class="eyebrow">${course.region} 골프장 · ${escapeHtml(course.holes.split(" ")[0])}</p><h1>${course.name}</h1><p class="english-name large">${course.englishName}</p><p class="detail-lead">${course.summary}</p>${heroPrice(course)}${ratingLine(course)}<dl class="course-keyfacts"><div><dt>✈ ${escapeHtml(airportShort(course))}에서</dt><dd>차량 약 ${escapeHtml(course.drive)}</dd></div><div><dt>위치</dt><dd>${escapeHtml(course.access)}</dd></div>${golfComboAreas.includes(course.area) ? `<div><dt>숙소</dt><dd><a href="#stay-combo">호치민 풀빌라·아파트 함께 상담 ↓</a></dd></div>` : ""}</dl><div class="hero-x-actions"><a class="button button-glass button-lg" href="#booking-steps-title">예약 순서·견적 문의 ↓</a><a class="button button-glass button-lg" href="/golf#airport-times">다른 골프장과 공항시간 비교</a></div></div>
     </section>${decemberCta(course)}${quickQuoteCard(course)}
-    <nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/golf">베트남 골프장</a><span>›</span><a href="/golf#area-${course.area}">${escapeHtml(areaOf(course).name)}</a><span>›</span><span aria-current="page">${course.shortName}</span></nav>${roundTimeTable(course)}
+    <nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/golf">베트남 골프장</a><span>›</span><a href="${areaHref(areaOf(course))}">${escapeHtml(areaOf(course).name)}</a><span>›</span><span aria-current="page">${course.shortName}</span></nav>${roundTimeTable(course)}
     <section class="detail-hero shell${courseGalleryImages(course).length ? "" : " no-media"}">
       ${courseGalleryImages(course).length ? `<div class="detail-media"><div class="detail-gallery" aria-label="${escapeHtml(course.name)} 사진">${courseGalleryImages(course).map((file, index) => `<a href="/assets/images/${file}" target="_blank" rel="noopener"><img src="/assets/images/${file}" width="1200" height="800"${focusStyle(file)} loading="lazy" decoding="async" alt="${escapeHtml(course.name)} 코스 사진 ${index + 2}"></a>`).join("")}</div></div>` : ""}
       <div class="detail-summary"><p class="eyebrow">골프장 기본 정보</p><dl class="fact-list"><div><dt>지역</dt><dd>${course.location}</dd></div><div><dt>규모</dt><dd>${course.holes}</dd></div>${courseInfoRows(course)}<div><dt>공항</dt><dd>${escapeHtml(course.airport || areaOf(course).airport)}에서 차량 약 ${escapeHtml(course.drive)}${course.driveKm ? ` (${escapeHtml(course.driveKm)})` : ""}</dd></div><div><dt>이동</dt><dd>${course.access}</dd></div></dl><p class="drive-note">공항 시간은 평소 교통 기준입니다. 출퇴근·주말·우천 시 더 걸릴 수 있습니다.</p>${courseInfoExtra(course)}<ul class="detail-steps"><li>날짜·인원 보내기</li><li>티타임·조건 확인</li><li>확정 후 바우처</li></ul>${pricingGuideHtml({ variant: "compact" })}<small>홈페이지에서는 결제나 온라인 예약을 진행하지 않습니다.</small></div>
@@ -842,7 +844,7 @@ function courseDetailPage(course) {
     // 12-03 전체점검 1주차 9번: 화면 빵부스러기 4단계(홈›베트남 골프장›권역›골프장)와 같게.
     ["홈", "/"],
     ["베트남 골프장", "/golf"],
-    [areaOf(course).name, `/golf#area-${course.area}`],
+    [areaOf(course).name, areaHref(areaOf(course))],
     [course.shortName, `/golf/${course.slug}.html`],
   ]), {
     "@context": "https://schema.org", "@type": "FAQPage",
@@ -1499,10 +1501,17 @@ const guideShareImage = (guide) => {
   const file = guide.body.match(/<img[^>]*?\ssrc="\/assets\/images\/([^"]+)"/)?.[1];
   return file && !stagedImages.has(file) ? file : undefined;
 };
+// 글마다 그 지역 골프장 쪽으로 가는 링크 하나(12-26 총괄, 네이버 노출: 호치민 글 70편 가운데 66편에 없었다). 본문에 이미 있으면 넣지 않는다.
+function postBoardLine(post, html) {
+  const vungtau = regionBoards.find((item) => item.key === "vungtau");
+  const key = vungtau.words.some((word) => post.title.includes(word)) ? "vungtau" : guideRegionOf(post);
+  if (!key || html.includes(`/regions/${key}.html`)) return "";
+  return `<p><a href="/regions/${key}.html">${regionBoards.find((item) => item.key === key).name} 골프장 ${courses.filter((course) => boardOf(course) === key).length}곳 한눈에 보기 →</a></p>`;
+}
 function guidePage(guide) {
   const related = relatedGuidesFor(guide);
   const hub = hubForCategory(guide.category);
-  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/guide">예약 가이드</a><span>›</span>${hub ? `<a href="${hub.path}">${escapeHtml(hub.label)}</a><span>›</span>` : ""}<span aria-current="page">${escapeHtml(guide.title)}</span></nav><section class="article-hero shell"><p class="eyebrow">${guide.category}</p><h1>${escapeHtml(guide.title)}</h1><p>${escapeHtml(guide.sub)}</p><div><time datetime="${guide.date}">${guide.date}</time><span>신짜오골프 편집부</span></div></section><div class="article-layout shell"><div class="article-body guide-article">${guide.body}${related.length ? `<h2>같이 보면 좋은 글</h2><ul>${related.map((item) => `<li><a href="/guide/${item.slug}.html">${escapeHtml(item.title)}</a></li>`).join("")}</ul>` : ""}</div><aside class="side-consult"><strong>예약 상담</strong><p>날짜·인원·희망 골프장을 알려주시면 가능 여부를 확인해드립니다.</p>${hub ? `<a class="side-link" href="${hub.path}">${escapeHtml(hub.label)} 글 모아 보기 →</a>` : ""}${hcmGolfGuide(guide) ? clubRentalSideLink : ""}<a class="side-link" href="/guide">예약 가이드 전체 →</a><button class="button button-block js-consult" type="button" data-interest="${escapeHtml(guide.title)} 관련 상담">상담하기</button></aside></div>`;
+  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/guide">예약 가이드</a><span>›</span>${hub ? `<a href="${hub.path}">${escapeHtml(hub.label)}</a><span>›</span>` : ""}<span aria-current="page">${escapeHtml(guide.title)}</span></nav><section class="article-hero shell"><p class="eyebrow">${guide.category}</p><h1>${escapeHtml(guide.title)}</h1><p>${escapeHtml(guide.sub)}</p><div><time datetime="${guide.date}">${guide.date}</time><span>신짜오골프 편집부</span></div></section><div class="article-layout shell"><div class="article-body guide-article">${guide.body}${related.length ? `<h2>같이 보면 좋은 글</h2><ul>${related.map((item) => `<li><a href="/guide/${item.slug}.html">${escapeHtml(item.title)}</a></li>`).join("")}</ul>` : ""}${postBoardLine(guide, guide.body)}</div><aside class="side-consult"><strong>예약 상담</strong><p>날짜·인원·희망 골프장을 알려주시면 가능 여부를 확인해드립니다.</p>${hub ? `<a class="side-link" href="${hub.path}">${escapeHtml(hub.label)} 글 모아 보기 →</a>` : ""}${hcmGolfGuide(guide) ? clubRentalSideLink : ""}<a class="side-link" href="/guide">예약 가이드 전체 →</a><button class="button button-block js-consult" type="button" data-interest="${escapeHtml(guide.title)} 관련 상담">상담하기</button></aside></div>`;
   const schema = [{
     "@context": "https://schema.org",
     "@type": "Article",
@@ -1604,7 +1613,7 @@ async function blogPostPage(post) {
   }
 
   const relatedUrl = post.category === "아파트" ? "/services/apartments.html" : "/services/villas.html";
-  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/blog">골프·숙소 정보</a><span>›</span><span aria-current="page">${escapeHtml(post.title)}</span></nav><section class="article-hero shell"><p class="eyebrow">${post.category}</p><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(pageDescription)}</p><div><time datetime="${post.date}">${post.date}</time><span>신짜오골프 편집부</span></div></section><div class="article-layout shell"><div class="article-body">${article}</div><aside class="side-consult"><strong>관련 상담</strong><p>골프 일정과 숙소·차량을 함께 확인해드립니다.</p><a class="side-link" href="${relatedUrl}">${post.category} 자료 보기 →</a>${hcmGolfPost(post) ? clubRentalSideLink : ""}<button class="button button-block js-consult" type="button" data-interest="${escapeHtml(post.title)} 관련 상담">상담하기</button></aside></div>`;
+  const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/blog">골프·숙소 정보</a><span>›</span><span aria-current="page">${escapeHtml(post.title)}</span></nav><section class="article-hero shell"><p class="eyebrow">${post.category}</p><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(pageDescription)}</p><div><time datetime="${post.date}">${post.date}</time><span>신짜오골프 편집부</span></div></section><div class="article-layout shell"><div class="article-body">${article}${["아파트", "풀빌라"].includes(post.category) ? "" : postBoardLine({ title: post.title, slug: post.file }, article)}</div><aside class="side-consult"><strong>관련 상담</strong><p>골프 일정과 숙소·차량을 함께 확인해드립니다.</p><a class="side-link" href="${relatedUrl}">${post.category} 자료 보기 →</a>${hcmGolfPost(post) ? clubRentalSideLink : ""}<button class="button button-block js-consult" type="button" data-interest="${escapeHtml(post.title)} 관련 상담">상담하기</button></aside></div>`;
   // 12-03 21:3x 총괄(전체점검 1주차 1번): FAQ 스키마는 앞머리 faqNQuestion이 아니라 화면에 보이는 FAQ 문답에서 만든다(구글: 마크업=보이는 내용). 화면 FAQ가 없으면 FAQPage를 내지 않는다.
   const visibleFaq = faqFromArticle(article);
   const schema = [{
@@ -1864,14 +1873,15 @@ async function build() {
   await writeFile(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${site.siteUrl}${url}</loc><lastmod>${nextLastmod[url].d}</lastmod></url>`).join("\n")}\n</urlset>\n`);
   await writeFile(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site.siteUrl}/sitemap.xml\n`);
   await writeFile(path.join(dist, "llms.txt"), await llmsTxt(urls));
-  // RSS 2.0 (네이버 서치어드바이저 RSS 제출용): 예약 가이드·블로그 글 최신 60개 + 골프장·지역 쪽 전부. 본문은 쪽 본문 전체(src/rss-body.mjs).
+  // RSS 2.0 (네이버 서치어드바이저 RSS 제출용): 예약 가이드·블로그 글 최신 60개 + 골프장·지역·대표 쪽 전부. 본문은 쪽 본문 전체(src/rss-body.mjs).
   // 글은 처음 낸 날, 골프장·지역 쪽은 사이트맵 lastmod(실제 고친 날)를 쓴다. 새것처럼 보이게 바꾸지 않는다.
   const newestFirst = (a, b) => b.date.localeCompare(a.date) || a.url.localeCompare(b.url);
   const feedPosts = [
     ...guides.map((guide) => ({ url: `/guide/${guide.slug}.html`, title: guide.title, description: guide.description, date: guide.date })),
     ...blogPosts.map((post) => ({ url: `/blog/${post.file}`, title: post.title, description: post.description, date: post.date })),
   ].filter((item) => urls.includes(item.url)).sort(newestFirst).slice(0, 60);
-  const feedPages = urls.filter((url) => /^\/(golf|regions)\/[^/]+\.html$/.test(url)).map((url) => ({
+  const feedMain = ["/golf", "/golf-price", "/golf-booking", "/golf-itinerary", "/map", "/club-rental", "/airport", "/rent"]; // 12-26: 대표 쪽도 싣는다
+  const feedPages = urls.filter((url) => feedMain.includes(url) || /^\/(golf|regions)\/[^/]+\.html$/.test(url)).map((url) => ({
     url, titleHtml: pageHtml[url].html.match(/<title>([^<]+)<\/title>/)[1].split(" | ")[0].trim(), date: nextLastmod[url].d,
   }));
   const feedItems = [...feedPosts, ...feedPages].sort(newestFirst);
