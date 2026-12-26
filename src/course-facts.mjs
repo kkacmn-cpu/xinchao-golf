@@ -469,6 +469,7 @@ export const courseFacts = {
       ["카트를 안 타고 걸어도 되나요?", "골프장 요금표에 카트와 캐디가 꼭 내는 항목으로 적혀 있습니다. 걷기를 원하시면 되는지 따로 물어봐 드립니다."],
     ],
     sources: [
+      ["전장과 티", "https://banahillsgolf.com/"],
       ["코스 소개", "https://banahillsgolf.com/the-course/"],
       ["18홀 소개", "https://banahillsgolf.com/hole-by-hole-hole-16/"],
       ["야간 조명", "https://banahillsgolf.com/floodlit-golf/"],
