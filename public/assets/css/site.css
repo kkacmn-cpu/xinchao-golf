@@ -367,6 +367,11 @@ h3 { font-size: 1.3rem; }
 /* 2026-11-11 골프 4개 사이트 통합: 예약 가이드 */
 .guide-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .guide-group { margin-bottom: 56px; }
+.hub-answer > p, .hub-answer > ol { max-width: 760px; line-height: 1.8; }
+.hub-answer h3 { margin: 26px 0 8px; font-size: 1.15rem; }
+.hub-answer > ol { margin: 0 0 14px; padding-left: 22px; }
+.hub-answer > ol li { margin-bottom: 8px; }
+.hub-answer > p a, .hub-answer > ol a { color: var(--green-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .guide-group h2 { display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px; font-size: clamp(1.5rem, 2.6vw, 2rem); }
 .guide-group h2 span { color: var(--muted); font-size: .95rem; font-weight: 600; }
 .guide-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
