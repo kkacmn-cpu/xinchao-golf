@@ -8,7 +8,7 @@
   "d": "2026-11-30"
  },
  "/airport": {
-  "h": "01b6d3ab88b7",
+  "h": "2a8c56712840",
   "d": "2026-12-26"
  },
  "/blog": {
@@ -236,7 +236,7 @@
   "d": "2026-12-26"
  },
  "/golf-booking": {
-  "h": "a6f4462fd802",
+  "h": "2410d0736a44",
   "d": "2026-12-26"
  },
  "/golf-itinerary": {
@@ -244,8 +244,8 @@
   "d": "2026-12-26"
  },
  "/golf-price": {
-  "h": "b48eaa91e132",
-  "d": "2026-12-04"
+  "h": "48ecb0ab5a42",
+  "d": "2026-12-26"
  },
  "/golf/amber-hills-golf-resort.html": {
   "h": "a2cb635195f4",
@@ -1048,24 +1048,24 @@
   "d": "2026-12-21"
  },
  "/regions/danang.html": {
-  "h": "2e9d9b7cb5a6",
+  "h": "71a5c9ee9fdb",
   "d": "2026-12-26"
  },
  "/regions/hanoi.html": {
-  "h": "27ff1c44ade3",
+  "h": "d17ade276fd7",
   "d": "2026-12-26"
  },
  "/regions/hochiminh.html": {
-  "h": "3cc8b4c410ba",
-  "d": "2026-12-23"
+  "h": "e6303fa76023",
+  "d": "2026-12-26"
  },
  "/regions/nhatrang.html": {
-  "h": "8b95d5c9e3bc",
+  "h": "8ca0ab7e3249",
   "d": "2026-12-26"
  },
  "/regions/phuquoc.html": {
-  "h": "7a74aaab61c1",
-  "d": "2026-12-19"
+  "h": "881ddec39bf4",
+  "d": "2026-12-26"
  },
  "/regions/vungtau.html": {
   "h": "c36d2563dade",
