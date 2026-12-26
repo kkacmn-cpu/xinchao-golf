@@ -41,6 +41,7 @@ export const courses = [
     province: "호치민시 투득",
     legacy: "golf-detail_hcm_1.html",
     name: "투득 컨트리클럽",
+    h1: "투득CC <span class=\"nowrap\">(투득 컨트리클럽·베트남CC)</span>", // 손님이 찾는 말 "투득cc"로 시작(12-26 총괄)
     englishName: "Vietnam Golf & Country Club",
     shortName: "투득CC",
     region: "호치민",

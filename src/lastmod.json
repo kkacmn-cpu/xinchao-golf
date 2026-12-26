@@ -1,14 +1,14 @@
 {
  "/": {
-  "h": "7c4f8cd9f82a",
-  "d": "2026-12-12"
+  "h": "7dfcf1ea9eb0",
+  "d": "2026-12-26"
  },
  "/about.html": {
   "h": "9ac551f360f6",
   "d": "2026-11-30"
  },
  "/airport": {
-  "h": "01b6d3ab88b7",
+  "h": "2a8c56712840",
   "d": "2026-12-26"
  },
  "/blog": {
@@ -232,11 +232,11 @@
   "d": "2026-12-01"
  },
  "/golf": {
-  "h": "96fec703b8e9",
+  "h": "d388c5cda32d",
   "d": "2026-12-26"
  },
  "/golf-booking": {
-  "h": "a6f4462fd802",
+  "h": "2410d0736a44",
   "d": "2026-12-26"
  },
  "/golf-itinerary": {
@@ -244,8 +244,8 @@
   "d": "2026-12-26"
  },
  "/golf-price": {
-  "h": "b48eaa91e132",
-  "d": "2026-12-04"
+  "h": "48ecb0ab5a42",
+  "d": "2026-12-26"
  },
  "/golf/amber-hills-golf-resort.html": {
   "h": "a2cb635195f4",
@@ -468,7 +468,7 @@
   "d": "2026-12-15"
  },
  "/golf/thu-duc-country-club.html": {
-  "h": "3a67cd8b27d7",
+  "h": "bc05d2f90074",
   "d": "2026-12-26"
  },
  "/golf/trang-an-golf-resort.html": {
@@ -1048,24 +1048,24 @@
   "d": "2026-12-21"
  },
  "/regions/danang.html": {
-  "h": "2e9d9b7cb5a6",
+  "h": "71a5c9ee9fdb",
   "d": "2026-12-26"
  },
  "/regions/hanoi.html": {
-  "h": "8af11443d636",
+  "h": "da4c4f64ecfc",
   "d": "2026-12-26"
  },
  "/regions/hochiminh.html": {
-  "h": "9f4814c8b07e",
+  "h": "e7a2ad395f40",
   "d": "2026-12-26"
  },
  "/regions/nhatrang.html": {
-  "h": "8b95d5c9e3bc",
+  "h": "8ca0ab7e3249",
   "d": "2026-12-26"
  },
  "/regions/phuquoc.html": {
-  "h": "7a74aaab61c1",
-  "d": "2026-12-19"
+  "h": "881ddec39bf4",
+  "d": "2026-12-26"
  },
  "/regions/vungtau.html": {
   "h": "c36d2563dade",

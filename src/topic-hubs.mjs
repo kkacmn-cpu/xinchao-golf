@@ -10,9 +10,11 @@ export const topicHubs = [
     path: "/golf-price",
     category: "비용 확인",
     label: "골프장별 가격",
-    title: "베트남 골프장 가격 확인 가이드",
+    title: "베트남 골프장 가격 확인 가이드", // 다른 쪽에서 거는 링크 이름
+    h1: "호치민 골프 비용: 그린피·캐디·카트·차량, 무엇이 포함되나", // 손님이 찾는 말(12-26 총괄)
+    seoTitle: "호치민 골프 비용: 그린피·캐디·카트·차량, 무엇이 포함되나",
     description: "베트남 골프장 그린피를 비교하기 전에 포함 항목, 캐디팁·현장 비용, 통화·환율, 견적 유효기간과 취소수수료를 확인하는 순서와 골프장별 가격 글을 모았습니다.",
-    lead: "그린피 숫자만 비교하면 포함 항목이 달라 실제 비용이 어긋나기 쉽습니다. 같은 조건으로 비교하는 순서와 골프장별 가격 확인 글을 한곳에 모았습니다.",
+    lead: "호치민 골프 비용은 그린피에 캐디, 카트, 차량이 들어 있는지에 따라 달라집니다. 그린피 숫자만 비교하면 포함 항목이 달라 실제 비용이 어긋나기 쉽습니다. 같은 조건으로 비교하는 순서와 골프장별 가격 확인 글을 한곳에 모았습니다.",
     notice: pricingSummary,
     stepsTitle: "가격을 비교하는 순서",
     steps: ["hochiminh-golf-december-green-fee-table", "weekend-holiday-time-rate-check", "caddie-tip-onsite-cost-separation-check", "quote-currency-exchange-payment-check", "quote-change-fee-check", "vietnam-golf-cancellation-fees-check"],
@@ -31,7 +33,7 @@ export const topicHubs = [
     label: "예약 방법",
     title: "호치민 골프 부킹 순서: 날짜 정하기부터 바우처 확인까지 (베트남 골프장 예약)",
     description: "호치민 골프 부킹과 베트남 골프장 예약을 날짜·인원 정리부터 티오프 회신, 영문명 제출, 취소 조건과 바우처 확인까지 순서대로 정리하고 골프장별 예약 글을 모았습니다.",
-    lead: "호치민 골프장 부킹도, 하노이 같은 다른 지역 예약도 순서는 같습니다. 날짜와 인원을 정리하는 단계부터 티오프 확정서와 바우처를 받는 단계까지, 실제 예약이 진행되는 순서대로 읽을 글을 모았습니다.",
+    lead: "날짜와 인원을 정하고, 티오프 회신을 받고, 영문 이름을 내고, 바우처를 확인하면 끝입니다. 호치민 골프장 부킹도, 하노이 같은 다른 지역 예약도 순서는 같습니다. 날짜와 인원을 정리하는 단계부터 티오프 확정서와 바우처를 받는 단계까지, 실제 예약이 진행되는 순서대로 읽을 글을 모았습니다.",
     notice: "문의 접수는 예약 확정이 아닙니다. 골프장이 회신한 날짜·티오프·인원·이름이 모두 맞고 바우처를 받은 뒤에 확정으로 봅니다.",
     stepsTitle: "예약이 진행되는 순서",
     steps: ["hochiminh-golf-booking-where-how", "player-name-handicap-submission-check", "group-pairing-final-submission-check", "tee-time-confirmation-course-name-check", "tee-time-change-cancellation-deadline-check", "waitlist-confirmation-check"],
