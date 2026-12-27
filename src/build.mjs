@@ -72,8 +72,8 @@ const reqCardVersion = await assetVersion("js/req-card.js");
 const legacyBlogPosts = [
   {
     file: "ho-chi-minh-4-room-pool-villa-guide.html",
-    title: "호치민 4룸 풀빌라 예약 전 확인사항",
-    description: "호치민 4룸 풀빌라를 알아볼 때 확인해야 할 임시 거주자 등록, 침실과 공용 공간 구조, 골프 일정에 맞춘 숙소 상담 방법을 정리했습니다.",
+    title: "호치민 4룸 풀빌라 실내 사진: 유리 엘리베이터와 방마다 욕실",
+    description: "마스터룸 1개와 방 5개를 4룸 기준으로 안내하던 호치민 신축 빌라를 사진 순서대로 봅니다. 원통형 유리 엘리베이터, 긴 유리 식탁과 바 카운터, 3층 마스터 욕실, 그리고 수영장처럼 사진에 없는 것은 무엇을 따로 물어볼지 정리했습니다.",
     category: "풀빌라",
     date: "2025-12-18",
     cover: "18_12_1/1 (1).webp",
@@ -100,8 +100,8 @@ const legacyBlogPosts = [
   },
   {
     file: "ho-chi-minh-the-sun-avenue-q2-apartment-guide.html",
-    title: "호치민 더 썬 에비뉴 Q2 아파트 안내",
-    description: "호치민 2군 더 썬 에비뉴 아파트의 1룸·2룸·3룸 객실 유형과 예약 전 꼭 확인할 임시 거주자 등록, 골프 일정에 맞춘 숙소 선택 기준을 정리했습니다. 골프·차량과 함께 카카오톡으로 상담하세요.",
+    title: "호치민 더 썬 에비뉴(The Sun Avenue) 2군 1룸·2룸·3룸 실내 비교",
+    description: "마이찌토 길가 더 썬 에비뉴 단지의 1룸·2룸·3룸을 우리 사진으로 견줘 봅니다. 커튼으로 침대 자리를 나눈 1룸, 발코니와 생수 디스펜서가 있는 2룸, 원형 식탁과 L자 주방의 3룸, 단지 수영장까지 골프 일행 기준으로 정리했습니다.",
     category: "아파트",
     date: "2025-12-18",
     cover: "19_12_1/tn (1).webp",
