@@ -392,7 +392,7 @@ const tsnDrive = () => courses.find((course) => course.slug === "tan-son-nhat-go
 function homeFaqs() {
   return [
     ["골프·숙소·차량을 한 번에 예약할 수 있나요?", "네. 골프장·숙소·공항 차량 세 가지를 카톡 한 번으로 묶어 견적 드립니다. 차량은 공항 픽업과 골프장 왕복, 숙소는 호치민 아파트·풀빌라이며, 이용 가능 여부는 날짜와 인원에 따라 달라 상담 때 확인합니다."],
-    ["공항에서 가장 가까운 골프장은 어디인가요?", `호치민에서는 탄손넛 골프코스로, 떤선녓 국제공항에서 차로 ${tsnDrive()}입니다.`],
+    ["공항에서 가장 가까운 골프장은 어디인가요?", `호치민에서는 탄손넛 골프코스로, 탄손넛 국제공항에서 차로 ${tsnDrive()}입니다.`],
     ["호치민 골프 예약은 어떤 순서로 진행되나요?", "카톡 상담 → 골프장·차량·숙소 가능 여부 확인 → 조건 확인 후 예약 진행 → 부킹 완료 후 바우처 안내, 네 단계입니다. 문의만으로는 예약이 확정되지 않습니다."],
     ["예약하면 현지에서는 어떻게 챙겨 주나요?", "차량이나 숙소를 함께 맡기신 팀은 기사·숙소 담당과 전용 단톡방을 만들어, 공항 픽업부터 골프장 이동, 귀국 샌딩까지 한 방에서 안내합니다."],
     ["호치민 골프 예약 요금은 얼마이고 어떻게 내나요?", "골프장 그린피에 예약대행 수수료를 더한 금액이며, 골프장과 요일, 달마다 다릅니다. 견적서에 미리 입금할 금액과 현장에서 결제할 금액을 나눠 적어 드립니다."],
@@ -586,10 +586,10 @@ const keywordTitles = {
 // 같은 이유로 설명도 따로 정하는 곳(검색 결과에 굵게 뜨는 표기·손님이 얻는 것 먼저).
 const keywordDescriptions = {
   "tam-dao-golf": "땀다오(땀따오) 골프장, 땀다오 골프 리조트(Tam Dao Golf & Resort) 위치·규모와 노이바이 국제공항에서 차량 약 50~70분 이동 정보, 한국어 골프 일정 상담 안내.",
-  "long-thanh-golf-club": "롱탄 골프장(롱 탄 골프 클럽, Long Thanh Golf Club) 36홀의 그린피 구성(그린피+예약대행 수수료)과 예약 방법, 떤선녓 국제공항에서 차량 약 45~70분 이동을 한국어로 안내합니다.",
+  "long-thanh-golf-club": "롱탄 골프장(롱 탄 골프 클럽, Long Thanh Golf Club) 36홀의 그린피 구성(그린피+예약대행 수수료)과 예약 방법, 탄손넛 국제공항에서 차량 약 45~70분 이동을 한국어로 안내합니다.",
   // 12-03 총괄 SEO 4번: 표기를 서치콘솔 노출이 있는 '호짬'(호짬 골프장 노출, 호트람 0)과 사이트 다수 '블러프스'로 통일 → 옛 표기는 설명에 한 번만 병기
-  "the-bluffs-grand-ho-tram": "붕따우 더 블러프스 골프장(더 블러프스 그랜드 호짬·호트람, The Bluffs Grand Ho Tram) 위치·규모(18홀)와 떤선녓 국제공항에서 약 2시간~2시간 30분 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.",
-  "tan-son-nhat-golf-course": "탄손넛 골프장(탄손녓 골프코스, Tan Son Nhat Golf Course) 위치·규모(36홀)와 떤선녓 국제공항에서 약 10~20분 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.",
+  "the-bluffs-grand-ho-tram": "붕따우 더 블러프스 골프장(더 블러프스 그랜드 호짬·호트람, The Bluffs Grand Ho Tram) 위치·규모(18홀)와 탄손넛 국제공항에서 약 2시간~2시간 30분 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.",
+  "tan-son-nhat-golf-course": "탄손넛 골프장(탄손녓 골프코스, Tan Son Nhat Golf Course) 위치·규모(36홀)와 탄손넛 국제공항에서 약 10~20분 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.",
   "dalat-at-1200": "더 달랏 앳 1200(The Dalat at 1200, AT1200) 골프장을 한국어로 예약합니다. 리엔크엉 공항에서 가장 가까운 해발 1,200m 18홀이라 도착일·출국일 라운드에 맞추기 좋습니다. 카톡으로 날짜·인원만 보내면 가능한 티타임과 견적서를 드립니다.",
   "legend-hill-country-club": "하노이 레전드힐 골프장(Legend Hill Country Club)을 한국어로 예약합니다. 노이바이 공항에서 차량 25~40분, 2015년 문을 연 베트남 첫 니클라우스 디자인 18홀이라 도착일·출국일 라운드에 맞추기 좋습니다. 카톡으로 날짜·인원을 보내면 티타임과 견적서를 드립니다.",
 };
@@ -792,7 +792,7 @@ const ratingLine = (course) => { const r = googleRatings.items.find((x) => x.slu
 function roundTimeTable(course) {
   if (course.slug !== "tan-son-nhat-golf-course") return "";
   const rows = [
-    ["떤선녓 공항 → 골프장", `차로 약 ${course.drive}`, `${course.driveKm}, 평소 교통`],
+    ["탄손넛 공항 → 골프장", `차로 약 ${course.drive}`, `${course.driveKm}, 평소 교통`],
     ["A 코스 9홀", "최대 2시간 15분", "파36 · 3,678야드, 큰 호수"],
     ["B 코스 9홀", "최대 2시간 15분", "파36 · 3,618야드, 숲과 호수"],
     ["C 코스 9홀", "최대 2시간 15분", "파36 · 3,749야드, 가장 긴 코스"],
@@ -1333,7 +1333,7 @@ function airportPage() {
     ["출국 패스트트랙", "출국", "체크인 뒤 출국 심사·보안 검색을 전용 줄로 안내합니다.", "여권 영문 이름, 출국 편명, 인원"],
   ];
   const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><span aria-current="page">공항 픽업·패스트트랙</span></nav>
-    <section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/service-vehicle.webp')"><div class="shell"><p class="eyebrow">공항 픽업·샌딩 · 패스트트랙</p><h1>호치민 공항 픽업·골프 픽업·패스트트랙, <span class="nowrap">카톡으로 예약 문의</span></h1><p>탄손넛(떤선녓) 공항에서 숙소까지, 공항과 골프장을 오가는 호치민 골프 픽업까지. 편명·인원·짐만 보내 주시면 차량과 패스트트랙을 함께 잡아 드립니다.</p><div class="hero-x-actions"><a class="button button-kakao" href="#req">1분 요청서 쓰기</a><a class="button button-glass" href="${airportGo}">카톡 바로 문의</a></div><div class="airport-send-card"><p class="airport-send-title">픽업 문의 때 보낼 것</p><ul><li>편명</li><li>도착일과 현지 시각</li><li>인원</li><li>숙소명</li><li>캐리어와 골프백 개수</li></ul><p class="airport-send-ft">차량 없이 패스트트랙만이면 요청서에 기본 선택된 ‘공항 픽업’을 눌러 해제하고 보내 주세요.</p></div></div></section>
+    <section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/service-vehicle.webp')"><div class="shell"><p class="eyebrow">공항 픽업·샌딩 · 패스트트랙</p><h1>호치민 공항 픽업·골프 픽업·패스트트랙, <span class="nowrap">카톡으로 예약 문의</span></h1><p>탄손넛 국제공항에서 숙소까지, 공항과 골프장을 오가는 호치민 골프 픽업까지. 편명·인원·짐만 보내 주시면 차량과 패스트트랙을 함께 잡아 드립니다.</p><div class="hero-x-actions"><a class="button button-kakao" href="#req">1분 요청서 쓰기</a><a class="button button-glass" href="${airportGo}">카톡 바로 문의</a></div><div class="airport-send-card"><p class="airport-send-title">픽업 문의 때 보낼 것</p><ul><li>편명</li><li>도착일과 현지 시각</li><li>인원</li><li>숙소명</li><li>캐리어와 골프백 개수</li></ul><p class="airport-send-ft">차량 없이 패스트트랙만이면 요청서에 기본 선택된 ‘공항 픽업’을 눌러 해제하고 보내 주세요.</p></div></div></section>
     ${airportReqCard()}
     <section class="section shell"><div class="section-heading"><div><p class="eyebrow">도착하는 날</p><h2>비행기에서 숙소까지 이렇게 진행됩니다</h2></div></div>
       <ol class="airport-steps"><li><strong>예약 확정</strong><span>편명·인원·짐을 보내 주시면 차량과 패스트트랙을 확정하고 기사 정보를 카톡으로 보내 드립니다.</span></li><li><strong>입국 패스트트랙 <small>(신청 시)</small></strong><span>공항 직원이 이름 피켓으로 맞이해 입국 심사를 전용 줄로 안내합니다.</span></li><li><strong>짐 찾기</strong><span>골프백·캐리어를 모두 받은 뒤 출구로 나옵니다.</span></li><li><strong>기사 미팅</strong><span>출구에서 이름 피켓을 든 기사를 만납니다. 손님 단톡방에서 기사가 실시간 위치를 알려 드립니다.</span></li><li><strong>숙소·골프장 도착</strong><span>시내 숙소, 풀빌라, 또는 바로 골프장으로 이동합니다.</span></li></ol>
@@ -1453,7 +1453,7 @@ const golfDirectionTable = () => {
     if (!groups.has(name)) groups.set(name, []);
     groups.get(name).push(course);
   }
-  return `<div class="table-scroll"><table class="airport-table"><caption>떤선녓 국제공항(SGN)에서 평소 교통 시간입니다. 같은 방면 골프장은 숙소를 옮기지 않고 이틀 연속 라운드로 묶기 좋고, 편도 1시간 40분~2시간 30분인 붕따우·호짬은 현지 1박이 편합니다. 출퇴근·주말·비 오는 날에는 더 걸립니다.</caption><thead><tr><th scope="col">방면</th><th scope="col">골프장 · 공항에서</th></tr></thead><tbody>${[...groups].map(([name, list]) => `<tr><th scope="row">${escapeHtml(name)}</th><td>${list.map((course) => `<a href="${golfRentPath(course)}">${escapeHtml(courseLabel(course))}</a> ${escapeHtml(course.drive)}`).join(" · ")}</td></tr>`).join("")}</tbody></table></div>`;
+  return `<div class="table-scroll"><table class="airport-table"><caption>탄손넛 국제공항(SGN)에서 평소 교통 시간입니다. 같은 방면 골프장은 숙소를 옮기지 않고 이틀 연속 라운드로 묶기 좋고, 편도 1시간 40분~2시간 30분인 붕따우·호짬은 현지 1박이 편합니다. 출퇴근·주말·비 오는 날에는 더 걸립니다.</caption><thead><tr><th scope="col">방면</th><th scope="col">골프장 · 공항에서</th></tr></thead><tbody>${[...groups].map(([name, list]) => `<tr><th scope="row">${escapeHtml(name)}</th><td>${list.map((course) => `<a href="${golfRentPath(course)}">${escapeHtml(courseLabel(course))}</a> ${escapeHtml(course.drive)}`).join(" · ")}</td></tr>`).join("")}</tbody></table></div>`;
 };
 const golfTimeTable = (caption) => `<div class="table-scroll"><table class="airport-table"><caption>${caption}</caption><thead><tr><th scope="col">골프장</th><th scope="col">방면</th><th scope="col">공항에서</th></tr></thead><tbody>${hcmCourses.map((course) => `<tr><th scope="row"><a href="${golfRentPath(course)}">${escapeHtml(course.name)}까지 차량</a></th><td>${escapeHtml(directionOf(course) || course.location)}</td><td><strong>${escapeHtml(course.drive)}</strong>${course.driveKm ? ` <small>(${escapeHtml(course.driveKm)})</small>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
 
@@ -1532,7 +1532,7 @@ function rentHubPage() {
   const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/services">숙소·차량</a><span>›</span><span aria-current="page">차량 렌트</span></nav>
     <section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/service-vehicle.webp')"><div class="shell"><p class="eyebrow">차량 렌트</p><h1>${rentAnswer.h1}</h1><p>${answerText(rentAnswer.lead)}</p><div class="hero-x-actions"><button class="button button-kakao js-consult" type="button" data-interest="차량 렌트 상담">카카오톡으로 차량 상담</button><a class="button button-glass" href="#rent-golf">골프장별 차량</a></div></div></section>
     <section class="section shell">${hubAnswerSection(rentAnswer)}<section class="guide-group" id="rent-vehicles"><h2>차량 종류별 <span>${vehicleTypes.length}</span></h2><div class="vehicle-grid">${vehicleTypes.map((type) => `<article class="vehicle-card"><a href="${type.page}"><img src="/assets/images/${type.image}" width="1200" height="900" loading="lazy" decoding="async" alt="${type.alt}"></a><div><h3><a href="${type.page}">${type.name}</a></h3><p>${type.text}</p></div></article>`).join("")}</div><p class="vehicle-note">사진은 차량 종류 예시입니다. 실제 배정 차량은 날짜와 인원에 따라 달라질 수 있습니다.</p></section>
-    <section class="guide-group" id="rent-golf"><h2>골프장까지 차량 <span>${hcmCourses.length}곳</span></h2>${golfTimeTable("떤선녓 국제공항(SGN) 기준 평소 교통 시간입니다. 출퇴근 시간·주말·비 오는 날에는 더 걸릴 수 있습니다.")}<p class="hub-more"><a href="/rent/golf-transfer.html">골프장 이동 차량 안내 전체 →</a></p></section>
+    <section class="guide-group" id="rent-golf"><h2>골프장까지 차량 <span>${hcmCourses.length}곳</span></h2>${golfTimeTable("탄손넛 국제공항(SGN) 기준 평소 교통 시간입니다. 출퇴근 시간·주말·비 오는 날에는 더 걸릴 수 있습니다.")}<p class="hub-more"><a href="/rent/golf-transfer.html">골프장 이동 차량 안내 전체 →</a></p></section>
     ${groups.map((group) => `<section class="guide-group"><h2>${group}</h2><ul class="guide-list">${rentPages.filter((page) => page.group === group).map(card).join("")}</ul></section>`).join("")}
     <section class="guide-group"><h2>숙소와 함께</h2><ul class="guide-list"><li><a href="${poolvilla.villaList}" target="_blank" rel="noopener"><em>숙소</em><strong>${poolvilla.name} 풀빌라 목록</strong><span>${poolvilla.villaRooms} 풀빌라를 룸 수로 골라 보고, 골프장·차량과 함께 견적 받으세요.</span></a></li></ul></section></section>
     <section class="cta-section"><div class="shell cta-inner"><div><p class="eyebrow">날짜와 인원만 알려주세요</p><h2>골프·숙소·차량, 한 번에 견적</h2><p>차량은 기본으로 넣어 드리고 필요 없으면 빼 드립니다. 홈페이지에서는 결제하지 않습니다.</p></div><a class="button button-kakao button-lg" href="/go/golf-combo" data-combo="rent-hub">골프·숙소·차량 한 번에 견적</a></div></section>`;

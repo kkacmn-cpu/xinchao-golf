@@ -46,7 +46,7 @@ export const regionAnswers = [
     day: ["오전에 골프 치는 분만 빈펄로 가고, 가족은 숙소나 빈원더스에서 시간을 보냅니다.", "점심에 다시 만나 쉬고, 오후에는 함께 움직입니다.", "한 번 더 치고 싶은 날은 에스츄리 붕바우에 늦은 티타임을 물어봅니다. 야간에 여는 날과 마지막 티타임은 예약할 때 확인합니다."],
   },
   {
-    key: "hochiminh", airport: "떤선녓(탄손넛) 공항", more: "호치민 골프장과 예약 글 모두 보기",
+    key: "hochiminh", airport: "탄손넛 국제공항", more: "호치민 골프장과 예약 글 모두 보기",
     title: "호치민 골프장, 처음이라면 어디부터 칠까",
     paras: [
       "호치민은 고를 골프장이 가장 많은 곳입니다. 처음이라면 공항 옆 {{tan-son-nhat-golf-course|탄손넛}}과 시내 동쪽 {{thu-duc-country-club|투득}}을 먼저 봅니다. 둘 다 36홀이라 같은 골프장에서 이틀을 칠 때 다른 코스로 요청할 수 있습니다.",
@@ -65,7 +65,7 @@ export const rentAnswer = {
   title: "호치민에서 차량을 빌릴 때 먼저 정할 것",
   items: [
     ["몇 인승이 맞나요?", "2명은 7인승, 3명부터는 16인승 한 대가 기본입니다. 짐이 많으면 인원과 함께 캐리어와 골프백 수를 알려 주세요. 17명이 넘으면 16인승을 여러 대로 나눕니다. 편하게 앉아 가고 싶은 날은 카니발이나 9인승 리무진 밴으로 올립니다."],
-    ["골프장까지 얼마나 걸리나요?", "떤선녓 공항에서 {{tan-son-nhat-golf-course|탄손넛}}은 {{t:tan-son-nhat-golf-course}}, {{thu-duc-country-club|투득}}은 {{t:thu-duc-country-club}}, {{long-thanh-golf-club|롱탄}}은 {{t:long-thanh-golf-club}}입니다. {{vung-tau-paradise-golf|붕따우 파라다이스}}는 {{t:vung-tau-paradise-golf}}이라 하루를 비우거나 붕따우에서 묵습니다."],
+    ["골프장까지 얼마나 걸리나요?", "탄손넛 공항에서 {{tan-son-nhat-golf-course|탄손넛 골프장}}은 {{t:tan-son-nhat-golf-course}}, {{thu-duc-country-club|투득}}은 {{t:thu-duc-country-club}}, {{long-thanh-golf-club|롱탄}}은 {{t:long-thanh-golf-club}}입니다. {{vung-tau-paradise-golf|붕따우 파라다이스}}는 {{t:vung-tau-paradise-golf}}이라 하루를 비우거나 붕따우에서 묵습니다."],
     ["공항 픽업과 골프장을 한 차로 다닐 수 있나요?", "됩니다. 공항에서 내려 골프장으로 바로 가거나, 라운드 뒤 시내 식사까지 이어서 움직이는 일정을 함께 잡습니다. 기사가 기다리는 시간과 끝나는 시간은 예약할 때 정해 둡니다."],
     ["상담할 때 무엇을 보내면 되나요?", "날짜, 인원, 골프백과 캐리어 수, 출발하는 곳과 들를 곳을 보내 주세요. 골프장이 정해졌으면 티타임도 같이 적어 주시면 숙소에서 나설 시각까지 맞춰 드립니다."],
   ],
