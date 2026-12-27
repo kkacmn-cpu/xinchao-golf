@@ -20,7 +20,7 @@ draft: false
 
 **베트남 골프 라운드 중 비가 시작됐다고 해서 예약이 자동 취소되거나 환불되는 것은 아닙니다.** 경기 중단·재개 여부와 홀 정산은 골프장 현장 판단과 예약 조건에 따라 달라질 수 있으므로, 날씨 앱만 보고 이동을 취소하지 말고 골프장 또는 예약처의 공식 안내를 확인해야 합니다.
 
-![베트남 골프 우천 라운드의 코스 상태를 확인하는 골퍼](/assets/blog/hochiminh-golf-clothing-guide/course-condition.webp)
+![물길과 연못이 많은 코스를 위에서 본 모습(맑은 날 찍은 사진)](/assets/blog/hochiminh-golf-clothing-guide/course-condition.webp)
 
 ## 예약 전에 우천 규정을 문서로 확인하세요
 
