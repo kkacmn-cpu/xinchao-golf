@@ -20,7 +20,7 @@ draft: false
 
 **더 블러프스 그랜드 호짬(호트람, The Bluffs Grand Ho Tram)을 예약할 때는 골프장 이름만 검색하기보다 실제 라운드 날짜의 공식 요금, 티오프, 포함 항목과 호치민 왕복 차량을 한 번에 맞추는 것이 중요합니다.** 공식 홈페이지는 이 코스를 Greg Norman이 설계한 18홀 링크스 스타일 코스로 소개하며, 별도의 티타임 예약 페이지와 2026년 요금표를 운영하고 있습니다.
 
-![더 블러프스 호짬 골프 예약 조건을 확인하는 코스 전경](/assets/blog/hochiminh-golf-travel-guide/cover.webp)
+![골프 코스 그림(실제 골프장 사진 아님): 햇살 아래 그린과 벙커, 카트 한 대](/assets/blog/hochiminh-golf-travel-guide/cover.webp)
 
 ## 더 블러프스 공식명과 예약 날짜를 먼저 고정하세요
 

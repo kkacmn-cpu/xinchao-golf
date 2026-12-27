@@ -20,7 +20,7 @@ draft: false
 
 **호이아나 쇼어스 골프클럽을 예약할 때는 ‘호이안 골프장’이라는 넓은 표현보다 공식 영문명, 실제 라운드 날짜, 티오프와 출발 숙소를 한 번에 고정하는 것이 중요합니다.** 공식 홈페이지는 Hoiana Shores Golf Club을 Robert Trent Jones Jr.가 설계한 18홀 해안 링크스 코스로 소개하며 별도의 티타임 조회 화면을 운영합니다.
 
-![호이아나 쇼어스 골프클럽 예약 조건을 확인하는 다낭·호이안 골프 코스](/assets/blog/hochiminh-golf-travel-guide/cover.webp)
+![모래 언덕 사이로 이어진 페어웨이와 깃발 꽂힌 그린, 그 앞을 감싼 큰 모래 벙커를 위에서 본 모습](/assets/images/courses/golf-hoiana-shores-golf-club-1.webp)
 
 ## Hoiana Shores Golf Club 공식명으로 조회하세요
 

@@ -66,7 +66,7 @@ draft: false
 
 [호치민 골프장 예약 가이드](/blog/hochiminh-golf-booking-guide.html)에서 날짜·티오프 확인 순서를 보고, 이동이 필요하면 [골프 차량 안내](/services/vehicle.html)를 함께 확인하세요.
 
-![라운드 복장과 현장 규정을 함께 점검하는 골퍼](/assets/blog/hochiminh-golf-clothing-guide/on-course.webp)
+![흰 옷에 모자를 쓰고 티샷하는 골퍼, 옆에 세워 둔 골프백](/assets/blog/hochiminh-golf-clothing-guide/on-course.webp)
 
 ## 출발 전 마지막 체크리스트
 

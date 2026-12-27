@@ -22,7 +22,7 @@ draft: false
 
 이번 글은 ‘호치민 골프장 예약’과 ‘호치민 골프예약’을 찾는 분이 실제 상담 전에 정리해야 할 정보와, 신짜오골프에서 안내하는 골프장 중 동선이 다른 세 곳을 비교하는 내용입니다. 그린피와 티오프는 날짜·요일·운영 상황에 따라 변할 수 있으므로 고정 가격으로 단정하지 않습니다.
 
-![호치민 골프장 예약을 준비하는 골프장 전경](/assets/blog/hochiminh-golf-booking-guide/cover.webp)
+![도시 건물을 뒤로 두고 펼쳐진 코스와 붉은 지붕 클럽하우스를 하늘에서 본 모습](/assets/blog/hochiminh-golf-booking-guide/cover.webp)
 
 ## 호치민 골프장 예약 전에 먼저 정할 네 가지
 
@@ -54,7 +54,7 @@ draft: false
 
 롱탄 방향은 골프장 거리만 보는 것보다 숙소에서 골프장까지의 왕복과 라운드 후 복귀 시간을 함께 계산해야 합니다. 여러 팀이 움직인다면 골프백을 실을 차량 크기, 픽업 순서, 식사 장소까지 한 줄 일정으로 정리해 문의하는 편이 효율적입니다.
 
-![롱탄 골프클럽 예약과 차량 이동을 비교하는 모습](/assets/blog/hochiminh-golf-booking-guide/long-thanh.webp)
+![호수 위 돌다리에 한 줄로 선 카트들과 벙커로 둘러싼 섬 그린](/assets/blog/hochiminh-golf-booking-guide/long-thanh.webp)
 
 ## 호치민 골프장 가격과 티오프는 이렇게 확인합니다
 

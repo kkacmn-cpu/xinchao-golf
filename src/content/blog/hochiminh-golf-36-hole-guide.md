@@ -22,7 +22,7 @@ draft: false
 
 사이트의 골프장 데이터에서 36홀로 확인되는 호치민권 후보는 투득 컨트리클럽, 탄손넛 골프코스, 롱탄 골프클럽입니다. 이 글은 세 골프장의 공통점과 동선 차이를 비교해 `호치민 골프 36홀` 검색자가 예약 상담 전에 정리할 기준을 안내합니다. 빈펄 레만까지 넣은 4곳의 코스 구성·공항 이동 비교는 [호치민 36홀 골프장 4곳 비교](/guide/hochiminh-36-hole-golf-courses-compare.html)에 정리했습니다.
 
-![호치민 골프 36홀 일정과 차량 동선을 확인하는 모습](/assets/blog/hochiminh-golf-rental-car-guide/cover.webp)
+![자동차 그림(실제 차량·장소 사진 아님): 산길에 선 검은 SUV와 여행 가방 세 개](/assets/blog/hochiminh-golf-rental-car-guide/cover.webp)
 
 ## 호치민 36홀 골프장을 고르는 세 가지 기준
 

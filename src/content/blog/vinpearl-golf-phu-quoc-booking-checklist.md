@@ -20,7 +20,7 @@ draft: false
 
 **빈펄 골프 푸꾸옥 예약은 골프장 이름만 확인하는 일이 아니라 공식 코스, 현지 날짜와 티오프, 플레이어·포함 항목, 푸꾸옥 숙소 왕복차량을 한 최종본으로 맞추는 일입니다.** 빈펄 공식 코스 페이지는 Vinpearl Golf Phu Quoc을 18홀 파72 코스로 소개하고 티타임 운영 범위와 편의시설을 안내합니다.
 
-![빈펄 골프 푸꾸옥 예약과 티오프 조건을 확인하는 골프 코스](/assets/blog/hochiminh-golf-travel-guide/cover.webp)
+![골프 코스 그림(실제 골프장 사진 아님): 벙커와 그린 사이에 놓인 공, 뒤의 카트](/assets/blog/hochiminh-golf-travel-guide/cover.webp)
 
 ## Vinpearl Golf Phu Quoc 공식명으로 조회하세요
 

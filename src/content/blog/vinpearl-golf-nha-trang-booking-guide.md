@@ -20,7 +20,7 @@ draft: false
 
 **빈펄 골프 나트랑을 예약할 때는 ‘나트랑 골프장’이라는 넓은 표현보다 Vinpearl Golf Nha Trang, 실제 라운드 날짜, 티오프와 섬 진입 방법을 한 번에 확정해야 합니다.** 빈펄 공식 페이지는 이 코스를 나트랑 베이를 내려다보는 18홀 파71 코스로 소개하며, 현재 골프 예약 시스템 업그레이드 안내와 지점별 공식 연락처를 제공합니다.
 
-![빈펄 골프 나트랑 예약과 혼쩨섬 이동 조건을 확인하는 골프 코스](/assets/blog/hochiminh-golf-travel-guide/cover.webp)
+![골프 코스 그림(실제 골프장 사진 아님): 카트와 깃발, 그린](/assets/blog/hochiminh-golf-travel-guide/cover.webp)
 
 ## Vinpearl Golf Nha Trang 공식명으로 조회하세요
 

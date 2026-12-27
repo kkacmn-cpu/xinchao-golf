@@ -20,7 +20,7 @@ draft: false
 
 **호치민 골프채 대여는 ‘클럽 한 세트’라고만 요청하면 현장에서 필요한 사양과 수량이 맞지 않을 수 있습니다.** 방문일 재고, 좌타·우타, 세트 구성, 수령과 반납 조건을 티오프 예약과 같은 확정본에 묶어야 합니다.
 
-![호치민 골프장에서 대여 클럽 세트를 확인하는 골퍼](/assets/blog/hochiminh-golf-booking-guide/cover.webp)
+![라운드 전에 들르는 클럽하우스 건물과 앞 주차장을 위에서 본 모습](/assets/blog/hochiminh-golf-booking-guide/cover.webp)
 
 ## 골프장과 티오프 정보를 먼저 고정하세요
 
