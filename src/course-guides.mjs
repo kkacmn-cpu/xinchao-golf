@@ -256,7 +256,7 @@ export const courseGuides = {
     sources: [["라구나 골프 랑꼬 공식 소개", "https://www.lagunalangco.com/golf/"], ["라구나 골프 랑꼬 공식 예약", "https://www.lagunalangco.com/golf/booking/"]],
     faqs: [
       ["라구나 랑꼬는 다낭에서 어떻게 가나요?", "다낭에서 하이반 터널을 지나 북쪽으로 약 1시간 거리입니다. 후에 푸바이 공항에서도 비슷한 거리라 다낭과 후에 일정을 잇는 중간 지점으로 많이 씁니다."],
-      ["라구나 랑꼬 예약을 취소하면 언제부터 비용이 생기나요?", "공식 예약 안내는 인원과 취소 시점에 따라 취소 기준을 나눠 둡니다. 결제 전에 취소 기한과 비용이 생기는 시점을 확정서에서 확인하세요."]
+      ["라구나 랑꼬 예약을 취소하면 언제부터 비용이 생기나요?", "골프장 기준으로 1~11명은 14일 전부터 50%, 7일 전부터 100%입니다(2026년 12월 28일 골프장 공식 예약 쪽 확인). 인원이 많으면 기한이 길어집니다. 저희를 통한 예약은 이 쪽의 취소·환불 규정을 봐 주세요."]
     ],
     related: ["guide/laguna-lang-co-1-to-8-player-cancellation-deadline.html", "guide/laguna-lang-co-golf-airport-hue-route-plan.html"]
   },
