@@ -1518,6 +1518,3 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .blog-sources{margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
 .blog-sources h2{font-size:18px;margin:0 0 10px}
 .blog-sources li{font-size:15px;color:var(--muted)}
-
-/* 12-27 ㉢ 홈 제목 밑 1인 1라운드 범위 */
-.hero-x-price{margin:-6px 0 16px;font-size:clamp(1.05rem,2.4vw,1.3rem);font-weight:800;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.45);word-break:keep-all}
