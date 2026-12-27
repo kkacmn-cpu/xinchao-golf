@@ -236,8 +236,8 @@
   "d": "2026-12-26"
  },
  "/golf-booking": {
-  "h": "efc0fb15ad0b",
-  "d": "2026-12-26"
+  "h": "da5ea2e8f221",
+  "d": "2026-12-27"
  },
  "/golf-itinerary": {
   "h": "911421fe2c8d",
@@ -512,8 +512,8 @@
   "d": "2026-12-15"
  },
  "/guide": {
-  "h": "75094171973d",
-  "d": "2026-12-26"
+  "h": "f9a0daf355c9",
+  "d": "2026-12-27"
  },
  "/guide/36-hole-day-transfer-meal-rest-plan.html": {
   "h": "065a609b835d",
@@ -844,8 +844,12 @@
   "d": "2026-11-11"
  },
  "/guide/nha-trang-vinpearl-golf-bag-pier-check-in.html": {
-  "h": "4b579dde29ec",
-  "d": "2026-12-26"
+  "h": "2b24f7fe93ff",
+  "d": "2026-12-27"
+ },
+ "/guide/phu-quoc-golf-airport-vehicle-size.html": {
+  "h": "262eab9cf91b",
+  "d": "2026-12-27"
  },
  "/guide/phu-quoc-golf-stay-north-south.html": {
   "h": "f29ecc56814c",
@@ -1056,16 +1060,16 @@
   "d": "2026-12-26"
  },
  "/regions/hochiminh.html": {
-  "h": "d3185e8957f3",
-  "d": "2026-12-26"
+  "h": "10d834ef295b",
+  "d": "2026-12-27"
  },
  "/regions/nhatrang.html": {
   "h": "8ca0ab7e3249",
   "d": "2026-12-26"
  },
  "/regions/phuquoc.html": {
-  "h": "881ddec39bf4",
-  "d": "2026-12-26"
+  "h": "d3f99b907d61",
+  "d": "2026-12-27"
  },
  "/regions/vungtau.html": {
   "h": "d0313bb5e70d",
