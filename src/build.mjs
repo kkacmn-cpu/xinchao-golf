@@ -711,18 +711,14 @@ function courseBookingSteps(course) {
 
 // 라운드 전 체크 4가지(2026-11-27 총괄 42차: 1위 '골프장 체크 사항'·'여권/비자' 따라잡기). 조인·우천은 site-faq.json 답과 같은 사실, 비자는 공식 사이트 재확인 문구.
 const DAY_CHECKS = [
-  ["👥 조인 라운드", "한 팀이 4명이라 2~3명이면 빈자리에 다른 분이 함께 칠 수 있고, 조인 상대는 골프장이 그날 배정합니다. 둘이서만 치고 싶으면 첫 문의에 \"2인 단독 희망\"이라고 적어 주세요.", "/blog/hochiminh-golf-solo-booking.html", "호치민 골프 조인 규정"],
+  ["👥 인원", "둘이나 셋이 치실 때는 날짜마다 사정이 달라요. 문의하실 때 인원과 날짜를 적어 주시면 저희가 골프장에 먼저 알아봐 드려요."], // 12-27 SITE-JOIN-1227-DU2 초안(대표님 12-16 "조인언급은 하지마라 현지사정이다"). 공개는 대표님 말씀 뒤.
   ["👕 복장", "카라 있는 셔츠가 무난합니다. 반바지 길이·벨트, 골프화 스파이크 기준은 골프장마다 달라 예약이 정해지면 그 골프장 기준으로 함께 확인해 드립니다.", "/blog/hochiminh-golf-clothing-guide.html", "복장·골프화 확인법"],
   ["🌧 비 오는 날", "비가 와도 자동 취소로 단정할 수 없고 골프장의 운영 판단을 따릅니다. 중단되면 마친 홀 수와 중단 시각을 현장 안내와 함께 기록해 두세요.", "/blog/vietnam-golf-rain-delay-resume-condition-check.html", "우천 중단·재개 기준"],
   ["🛂 입국 서류", "한국 여권은 무비자로 최대 45일 머물 수 있고, 입국 때 여권 남은 기간이 6개월 이상이어야 합니다. 더 머물면 전자비자(최대 90일)를 베트남 정부 공식 사이트에서만 신청하세요. 규정은 바뀔 수 있어 출발 전 공식 안내를 다시 확인하세요.", "https://evisa.gov.vn/", "전자비자 공식 사이트"],
 ];
-// 12-27 SITE-JOIN-1227-DU1 초안: 여섯 쪽만 '조인' 말을 뺀 판(대표님 12-16 "조인언급은 하지마라 현지사정이다"). 공개는 대표님 말씀 뒤.
-const noJoinSlugs = new Set(["eschuri-vung-bau-golf", "long-bien-golf-course", "montana-golf-course", "muong-thanh-dien-lam-golf", "thanh-lanh-valley-golf", "vinpearl-golf-phu-quoc"]);
-const noJoinCheck = ["👥 인원", "둘이나 셋이 치실 때는 날짜마다 사정이 달라요. 문의하실 때 인원과 날짜를 적어 주시면 저희가 골프장에 먼저 알아봐 드려요."]; // 조인 이야기로 이어지는 글 링크는 뺀다(DU2)
 function courseDayCheck(course) {
-  const checks = noJoinSlugs.has(course.slug) ? [noJoinCheck, ...DAY_CHECKS.slice(1)] : DAY_CHECKS;
-  if (deepFacts(course)) return `<section class="section shell day-check"><p>더 읽기: ${checks.filter(([, , href]) => href).map(([, , href, label]) => `<a class="text-link" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`).join(" · ")}</p></section>`;
-  return `<section class="section shell day-check" aria-labelledby="day-check-title"><p class="eyebrow">라운드 전에 확인</p><h2 id="day-check-title">${escapeHtml(course.shortName)} 가기 전 체크 4가지</h2><ul class="day-check-list">${checks.map(([t, d, href, label]) => `<li><strong>${t}</strong><p>${escapeHtml(d)}</p>${href ? `<a class="text-link" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${label} →</a>` : ""}</li>`).join("")}</ul></section>`;
+  if (deepFacts(course)) return `<section class="section shell day-check"><p>더 읽기: ${DAY_CHECKS.filter(([, , href]) => href).map(([, , href, label]) => `<a class="text-link" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`).join(" · ")}</p></section>`;
+  return `<section class="section shell day-check" aria-labelledby="day-check-title"><p class="eyebrow">라운드 전에 확인</p><h2 id="day-check-title">${escapeHtml(course.shortName)} 가기 전 체크 4가지</h2><ul class="day-check-list">${DAY_CHECKS.map(([t, d, href, label]) => `<li><strong>${t}</strong><p>${escapeHtml(d)}</p>${href ? `<a class="text-link" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${label} →</a>` : ""}</li>`).join("")}</ul></section>`;
 }
 
 // 12월 티타임 카톡(2026-11-23 대표님 "골프도 문의 더 늘리게 해"): 상세 첫 화면 바로 아래 큰 단추 + 성수기 한 줄(가격 숫자 없음).
