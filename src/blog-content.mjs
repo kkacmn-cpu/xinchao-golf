@@ -37,6 +37,20 @@ function parseFrontMatter(source, filename) {
   return { metadata, body: match[2].trim() };
 }
 
+// 12-27 SEO-FILL(듀엣 00_표읽기_고침): 글 속 | 표를 표로 읽는다. 칸 수가 다르면 빌드를 멈춘다.
+function readTable(lines, start, inline) {
+  const cells = (line) => line.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+  const isRow = (line) => /^\|.*\|$/.test((line || "").trim());
+  if (!isRow(lines[start]) || !/^\|(\s*:?-{3,}:?\s*\|)+$/.test((lines[start + 1] || "").trim())) return null;
+  const head = cells(lines[start]);
+  let i = start + 2;
+  const rows = [];
+  while (isRow(lines[i])) { rows.push(cells(lines[i])); i += 1; }
+  if (rows.some((r) => r.length !== head.length)) throw new Error(`표 칸 수가 다릅니다: ${lines[start]}`);
+  const html = `<div class="table-scroll"><table class="airport-table"><thead><tr>${head.map((c) => `<th scope="col">${inline(c)}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, n) => n ? `<td>${inline(c)}</td>` : `<th scope="row">${inline(c)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  return { html, next: i };
+}
+
 function markdownToHtml(markdown) {
   const lines = markdown.split(/\r?\n/);
   const output = [];
@@ -54,11 +68,19 @@ function markdownToHtml(markdown) {
     listType = null;
   };
 
-  for (const rawLine of lines) {
-    const line = rawLine.trim();
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i].trim();
     if (!line) {
       flushParagraph();
       closeList();
+      continue;
+    }
+    const table = readTable(lines, i, inlineMarkdown);
+    if (table) {
+      flushParagraph();
+      closeList();
+      output.push(table.html);
+      i = table.next - 1;
       continue;
     }
     const heading = line.match(/^(#{2,4})\s+(.+)$/);
