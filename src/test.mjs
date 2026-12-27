@@ -344,7 +344,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
   }
 }
 
-// 홈 자주 묻는 질문: 보이는 문답 = FAQPage JSON-LD(구글 규칙), 5~7문항, 금액·답변 시간 숫자 없음, 다른 페이지 FAQ와 같은 질문 없음.
+// 홈 자주 묻는 질문: 보이는 문답 = FAQPage JSON-LD(구글 규칙), 5~12문항(12-27 SITE-FINAL 최종 글 12문답), 금액·답변 시간 숫자 없음, 다른 페이지 FAQ와 같은 질문 없음.
 {
   const decode = (value) => value.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/&amp;/g, "&");
   const section = home.match(/<section\b[^>]*\bid="faq"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
@@ -357,7 +357,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
   }
   if (faqBlocks.length !== 1) failures.push(`홈 FAQPage 구조화 데이터 ${faqBlocks.length}개 (1개여야 함)`);
   const structured = (faqBlocks[0]?.mainEntity ?? []).map((item) => [item?.["@type"] === "Question" ? item.name : null, item?.acceptedAnswer?.["@type"] === "Answer" ? item.acceptedAnswer.text : null]);
-  if (visible.length < 5 || visible.length > 7) failures.push(`홈 FAQ ${visible.length}문항 (5~7문항이어야 함)`);
+  if (visible.length < 5 || visible.length > 12) failures.push(`홈 FAQ ${visible.length}문항 (5~12문항이어야 함)`);
   if (JSON.stringify(visible) !== JSON.stringify(structured)) failures.push("홈 FAQ 보이는 문답과 FAQPage JSON-LD 불일치");
   for (const [question, answer] of visible) {
     const hit = `${question} ${answer}`.match(PRICE);
