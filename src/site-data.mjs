@@ -572,7 +572,7 @@ export const courses = [
     englishName: "Vinpearl Golf Nha Trang",
     shortName: "빈펄 나트랑",
     region: "나트랑",
-    location: "나트랑 앞바다 혼째섬",
+    location: "나트랑 앞바다 혼쩨섬",
     province: "칸호아성",
     holes: "18홀",
     access: "나트랑 선착장에서 케이블카나 배로 섬에 들어감",
@@ -584,7 +584,7 @@ export const courses = [
     image: "courses/golf-vinpearl-golf-nha-trang-video.webp",
     photoSource: "회사 골프 영상 캡처(구글 드라이브 GOLF_NEW G-48.mp4 24초, 대표님 확인: 회사 사용 가능, 【공통】 이미지 11-21)",
     gallery: ["courses/golf-vinpearl-golf-nha-trang.webp", "courses/golf-vinpearl-golf-nha-trang-1.webp", "courses/golf-vinpearl-golf-nha-trang-2.webp", "courses/golf-vinpearl-golf-nha-trang-3.webp"],
-    summary: "나트랑 앞바다 혼째섬의 빈펄 리조트 안에 있는 18홀 골프장입니다. 섬으로 건너가는 시간까지 함께 계산합니다.",
+    summary: "나트랑 앞바다 혼쩨섬의 빈펄 리조트 안에 있는 18홀 골프장입니다. 섬으로 건너가는 시간까지 함께 계산합니다.",
     points: ["섬 안 골프장", "케이블카·배 이동", "리조트 숙박 연계"],
   },
   {

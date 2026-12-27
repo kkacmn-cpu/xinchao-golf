@@ -273,7 +273,7 @@ export const courseGuides = {
     checkedAt: "2026-11-14",
     sources: [["Vinpearl Golf Nha Trang 공식 코스 안내", "https://vinpearl.com/en/vinpearl-golf-nha-trang"], ["Vinpearl Nha Trang 공식 섬 이동 안내", "https://vinpearl.com/en/how-to-get-to-vinpearl-nha-trang"]],
     faqs: [
-      ["빈펄 골프 나트랑은 섬으로 어떻게 들어가나요?", "골프장은 나트랑 앞바다 혼째섬에 있어 선착장에서 케이블카나 배로 건너갑니다. 케이블카 점검이나 날씨가 나쁜 날에는 배로 바뀔 수 있으니 섬 이동 수단과 첫 출발 시간을 미리 확인하세요."],
+      ["빈펄 골프 나트랑은 섬으로 어떻게 들어가나요?", "골프장은 나트랑 앞바다 혼쩨섬에 있어 선착장에서 케이블카나 배로 건너갑니다. 케이블카 점검이나 날씨가 나쁜 날에는 배로 바뀔 수 있으니 섬 이동 수단과 첫 출발 시간을 미리 확인하세요."],
       ["빈펄 나트랑 단체는 이동을 어떻게 맞추나요?", "단체는 본토 차량, 섬 이동, 섬 안 셔틀을 한 번에 맞춰야 합니다. 조별 티오프 간격과 귀가 시간을 정한 뒤 선착장 집결 시간을 역산해 일행 모두에게 같은 안내를 보내세요."]
     ],
     related: ["vinpearl-golf-nha-trang-booking-guide.html", "guide/nha-trang-island-golf-group-transfer-plan.html"]
