@@ -1,1206 +1,1206 @@
 {
- "/": {
-  "h": "6506e00645bd",
-  "d": "2026-12-27"
- },
- "/about.html": {
-  "h": "c14e5ecc29ce",
-  "d": "2026-12-27"
- },
- "/airport": {
-  "h": "2a8c56712840",
-  "d": "2026-12-26"
- },
- "/blog": {
-  "h": "fc46c1062a44",
-  "d": "2026-12-12"
- },
- "/blog/dai-lai-golf-booking-27-holes.html": {
-  "h": "1d3a9e7dec49",
-  "d": "2026-10-02"
- },
- "/blog/dalat-1200-invitation-booking-guide.html": {
-  "h": "4003d4e19f16",
-  "d": "2026-10-02"
- },
- "/blog/emerald-country-club-jeongsan-name-access-confirmation.html": {
-  "h": "87edb62211ec",
-  "d": "2026-10-09"
- },
- "/blog/ho-chi-minh-4-room-pool-villa-guide.html": {
-  "h": "d9ebc68c8338",
-  "d": "2026-12-27"
- },
- "/blog/ho-chi-minh-8-room-pool-villa-guide.html": {
-  "h": "9ba1028e648d",
-  "d": "2026-11-12"
- },
- "/blog/ho-chi-minh-golf-group-booking-payment-check.html": {
-  "h": "a9c6c2675351",
-  "d": "2026-09-25"
- },
- "/blog/ho-chi-minh-lexington-apartment-guide.html": {
-  "h": "4a2480e43f17",
-  "d": "2026-12-10"
- },
- "/blog/ho-chi-minh-the-sun-avenue-q2-apartment-guide.html": {
-  "h": "5d7e8475ee02",
-  "d": "2026-12-27"
- },
- "/blog/ho-chi-minh-y4-6-room-pool-villa.html": {
-  "h": "df897035889e",
-  "d": "2026-11-30"
- },
- "/blog/hochiminh-airport-fasttrack-golfbag-guide.html": {
-  "h": "fbed569fb0b1",
-  "d": "2026-11-27"
- },
- "/blog/hochiminh-dongnai-golf-booking.html": {
-  "h": "cb64d7789159",
-  "d": "2026-12-04"
- },
- "/blog/hochiminh-golf-36-hole-guide.html": {
-  "h": "89fd64398833",
-  "d": "2026-12-04"
- },
- "/blog/hochiminh-golf-after-round-evening-plan.html": {
-  "h": "e9a6480dd418",
-  "d": "2026-09-11"
- },
- "/blog/hochiminh-golf-booking-guide.html": {
-  "h": "d8158929124d",
-  "d": "2026-12-04"
- },
- "/blog/hochiminh-golf-clothing-guide.html": {
-  "h": "0e6701cf2d38",
-  "d": "2026-09-11"
- },
- "/blog/hochiminh-golf-club-rental-checklist.html": {
-  "h": "da2230ec30be",
-  "d": "2026-11-30"
- },
- "/blog/hochiminh-golf-clubhouse-checkin-order.html": {
-  "h": "f09fa47aa7f0",
-  "d": "2026-09-18"
- },
- "/blog/hochiminh-golf-course-price-guide.html": {
-  "h": "1d39dfaef043",
-  "d": "2026-12-20"
- },
- "/blog/hochiminh-golf-day-before-final-contact.html": {
-  "h": "002e375ec106",
-  "d": "2026-09-11"
- },
- "/blog/hochiminh-golf-departure-time-checklist.html": {
-  "h": "c5651e206747",
-  "d": "2026-11-30"
- },
- "/blog/hochiminh-golf-rainy-season-guide.html": {
-  "h": "8edfbaf1c717",
-  "d": "2026-09-11"
- },
- "/blog/hochiminh-golf-rental-car-guide.html": {
-  "h": "07e85796fc9e",
-  "d": "2026-12-03"
- },
- "/blog/hochiminh-golf-solo-booking.html": {
-  "h": "979a2c54829d",
-  "d": "2026-11-30"
- },
- "/blog/hochiminh-golf-stay-selection-checklist.html": {
-  "h": "465d3db2b07f",
-  "d": "2026-10-02"
- },
- "/blog/hochiminh-golf-tee-time-change-request.html": {
-  "h": "9c9877422925",
-  "d": "2026-09-11"
- },
- "/blog/hochiminh-golf-travel-guide.html": {
-  "h": "493da5d53d92",
-  "d": "2026-12-03"
- },
- "/blog/hochiminh-golf-two-player-booking.html": {
-  "h": "1713dfd138e2",
-  "d": "2026-12-04"
- },
- "/blog/hochiminh-golf-voucher-final-check.html": {
-  "h": "735bda2f02b1",
-  "d": "2026-09-18"
- },
- "/blog/hochiminh-golf-weekend-booking.html": {
-  "h": "cdbb8cab2045",
-  "d": "2026-12-04"
- },
- "/blog/hochiminh-long-thanh-golf-booking.html": {
-  "h": "c97709aa0231",
-  "d": "2026-12-04"
- },
- "/blog/hochiminh-tan-son-nhat-golf-booking.html": {
-  "h": "41d3f144c61e",
-  "d": "2026-12-04"
- },
- "/blog/hochiminh-thu-duc-golf-booking.html": {
-  "h": "59444bac33f8",
-  "d": "2026-12-04"
- },
- "/blog/hoiana-shores-golf-club-booking-guide.html": {
-  "h": "6003fbdacfd3",
-  "d": "2026-11-28"
- },
- "/blog/long-thanh-golf-booking-tee-time-transfer.html": {
-  "h": "dc03e0b0d516",
-  "d": "2026-11-30"
- },
- "/blog/long-thanh-golf-practice-range-locker-guide.html": {
-  "h": "17ac657d6f01",
-  "d": "2026-09-25"
- },
- "/blog/long-thanh-weekend-booking-open-thursday.html": {
-  "h": "14a07a3a4cc8",
-  "d": "2026-10-09"
- },
- "/blog/montana-golf-course-october-booking-check.html": {
-  "h": "d2f13a137456",
-  "d": "2026-12-27"
- },
- "/blog/royal-long-an-golf-shuttle-booking-check.html": {
-  "h": "9cd815c1b8b4",
-  "d": "2026-12-04"
- },
- "/blog/song-be-golf-18-hole-course-selection.html": {
-  "h": "f8ca0b4f78a7",
-  "d": "2026-10-09"
- },
- "/blog/tam-dao-golf-booking-rules-tee-time.html": {
-  "h": "51bdf25b67eb",
-  "d": "2026-10-09"
- },
- "/blog/tan-son-nhat-golf-course-a-b-c-d-selection.html": {
-  "h": "e03a550daf4a",
-  "d": "2026-09-25"
- },
- "/blog/tan-son-nhat-night-golf-last-tee-time.html": {
-  "h": "b31fd5d20a7f",
-  "d": "2026-10-09"
- },
- "/blog/the-bluffs-grand-ho-tram-golf-booking-guide.html": {
-  "h": "28c6b7a93ad9",
-  "d": "2026-12-19"
- },
- "/blog/thu-duc-vgcc-weekday-two-player-pairing.html": {
-  "h": "cabbea2f72a0",
-  "d": "2026-12-04"
- },
- "/blog/twin-doves-guest-tee-time-request-confirmation.html": {
-  "h": "418317120858",
-  "d": "2026-12-04"
- },
- "/blog/vietnam-golf-club-bag-post-round-check.html": {
-  "h": "61f3a6b784af",
-  "d": "2026-09-18"
- },
- "/blog/vietnam-golf-dress-code-shoes-check.html": {
-  "h": "13baf685ad3d",
-  "d": "2026-11-28"
- },
- "/blog/vietnam-golf-rain-delay-resume-condition-check.html": {
-  "h": "c0dc992bfa16",
-  "d": "2026-11-30"
- },
- "/blog/vinpearl-golf-nha-trang-booking-guide.html": {
-  "h": "df822bffea6f",
-  "d": "2026-11-28"
- },
- "/blog/vinpearl-golf-phu-quoc-booking-checklist.html": {
-  "h": "060098a89097",
-  "d": "2026-12-26"
- },
- "/blog/vinpearl-leman-south-nine-waste-bunker-course-check.html": {
-  "h": "b506ffa64833",
-  "d": "2026-12-04"
- },
- "/club-rental": {
-  "h": "5d7b514b963f",
-  "d": "2026-12-15"
- },
- "/editorial-policy.html": {
-  "h": "2a889a962740",
-  "d": "2026-12-03"
- },
- "/faq.html": {
-  "h": "50e462761fe0",
-  "d": "2026-12-01"
- },
- "/golf": {
-  "h": "932c5015a7c3",
-  "d": "2026-12-27"
- },
- "/golf-booking": {
-  "h": "55ebf2795535",
-  "d": "2026-12-27"
- },
- "/golf-itinerary": {
-  "h": "911421fe2c8d",
-  "d": "2026-12-26"
- },
- "/golf-price": {
-  "h": "48ecb0ab5a42",
-  "d": "2026-12-26"
- },
- "/golf/amber-hills-golf-resort.html": {
-  "h": "a2cb635195f4",
-  "d": "2026-12-15"
- },
- "/golf/anara-binh-tien-golf.html": {
-  "h": "cade9e60cb3e",
-  "d": "2026-12-15"
- },
- "/golf/ba-na-hills-golf-club.html": {
-  "h": "6f95dd5335cf",
-  "d": "2026-12-26"
- },
- "/golf/brg-kings-island.html": {
-  "h": "b9206d385495",
-  "d": "2026-12-21"
- },
- "/golf/chi-linh-golf.html": {
-  "h": "f636c28eb91c",
-  "d": "2026-12-15"
- },
- "/golf/corn-hill-golf-resort.html": {
-  "h": "f977a4e9c50d",
-  "d": "2026-12-26"
- },
- "/golf/dai-lai-golf.html": {
-  "h": "afed699e8dcd",
-  "d": "2026-12-26"
- },
- "/golf/dalat-at-1200.html": {
-  "h": "e387d333c3bd",
-  "d": "2026-12-15"
- },
- "/golf/dalat-palace-golf-club.html": {
-  "h": "e8e584976ad6",
-  "d": "2026-12-23"
- },
- "/golf/diamond-bay-golf.html": {
-  "h": "bae932df2a9a",
-  "d": "2026-12-23"
- },
- "/golf/dong-nai-golf-resort.html": {
-  "h": "7b6ec655abc2",
-  "d": "2026-12-26"
- },
- "/golf/dragon-golf-links.html": {
-  "h": "fad2c90346c0",
-  "d": "2026-12-15"
- },
- "/golf/eschuri-vung-bau-golf.html": {
-  "h": "49781fd8871d",
-  "d": "2026-12-15"
- },
- "/golf/flc-ha-long-golf.html": {
-  "h": "278bbe731829",
-  "d": "2026-12-15"
- },
- "/golf/flc-quang-tri-golf-links.html": {
-  "h": "cdc203e8c719",
-  "d": "2026-12-15"
- },
- "/golf/flc-quy-nhon-golf-links.html": {
-  "h": "944628565d4c",
-  "d": "2026-12-15"
- },
- "/golf/flc-samson-golf-links.html": {
-  "h": "2266c36ad999",
-  "d": "2026-12-15"
- },
- "/golf/golden-sands-golf-resort.html": {
-  "h": "b2005d5868b9",
-  "d": "2026-12-15"
- },
- "/golf/hanoi-golf-club.html": {
-  "h": "a231c0074ae8",
-  "d": "2026-12-26"
- },
- "/golf/harmony-golf-park.html": {
-  "h": "9018c3da74de",
-  "d": "2026-12-15"
- },
- "/golf/heron-lake-golf.html": {
-  "h": "439326612ce0",
-  "d": "2026-12-15"
- },
- "/golf/hilltop-valley-golf.html": {
-  "h": "f15365077305",
-  "d": "2026-12-23"
- },
- "/golf/hoiana-shores-golf-club.html": {
-  "h": "36db6ac20515",
-  "d": "2026-12-15"
- },
- "/golf/kn-golf-links-cam-ranh.html": {
-  "h": "48983b0eb324",
-  "d": "2026-12-21"
- },
- "/golf/laguna-golf-lang-co.html": {
-  "h": "7ccaf2d7abc0",
-  "d": "2026-12-15"
- },
- "/golf/legend-danang-golf-resort.html": {
-  "h": "5f8ebb695137",
-  "d": "2026-12-15"
- },
- "/golf/legend-hill-country-club.html": {
-  "h": "c94511f1970e",
-  "d": "2026-12-15"
- },
- "/golf/legend-valley-country-club.html": {
-  "h": "4069a21d934c",
-  "d": "2026-12-15"
- },
- "/golf/leman-golf-club.html": {
-  "h": "47b35ef0fd93",
-  "d": "2026-12-27"
- },
- "/golf/long-bien-golf-course.html": {
-  "h": "7023d6f376af",
-  "d": "2026-12-26"
- },
- "/golf/long-thanh-golf-club.html": {
-  "h": "cb77991735b7",
-  "d": "2026-12-27"
- },
- "/golf/montana-golf-course.html": {
-  "h": "cca50ececfae",
-  "d": "2026-12-15"
- },
- "/golf/montgomerie-links-vietnam.html": {
-  "h": "2a2c0b867b0a",
-  "d": "2026-12-26"
- },
- "/golf/muong-thanh-dien-lam-golf.html": {
-  "h": "659bdf1b3843",
-  "d": "2026-12-15"
- },
- "/golf/muong-thanh-xuan-thanh-golf.html": {
-  "h": "4466d8086a69",
-  "d": "2026-12-23"
- },
- "/golf/novaworld-phan-thiet-golf.html": {
-  "h": "f7b3d245439e",
-  "d": "2026-12-15"
- },
- "/golf/phoenix-golf-resort.html": {
-  "h": "5a622896d94f",
-  "d": "2026-12-15"
- },
- "/golf/royal-golf-club-ninh-binh.html": {
-  "h": "58c8a7ddabb4",
-  "d": "2026-12-15"
- },
- "/golf/royal-island-golf-villas.html": {
-  "h": "e5a56f4dcd40",
-  "d": "2026-12-15"
- },
- "/golf/royal-long-an-golf.html": {
-  "h": "8cd4699ef540",
-  "d": "2026-12-15"
- },
- "/golf/ruby-tree-golf.html": {
-  "h": "8f1859c21531",
-  "d": "2026-12-15"
- },
- "/golf/sam-tuyen-lam-golf.html": {
-  "h": "5d50ad4c3f04",
-  "d": "2026-12-27"
- },
- "/golf/sea-links-golf.html": {
-  "h": "f277f4205e56",
-  "d": "2026-12-15"
- },
- "/golf/silk-path-dong-trieu-golf.html": {
-  "h": "b0930268fa70",
-  "d": "2026-12-15"
- },
- "/golf/sky-lake-golf.html": {
-  "h": "9afd87384919",
-  "d": "2026-12-15"
- },
- "/golf/sonadezi-chau-duc-golf.html": {
-  "h": "4e0f81100b30",
-  "d": "2026-12-15"
- },
- "/golf/song-be-golf-resort.html": {
-  "h": "6c538f2eeb03",
-  "d": "2026-12-26"
- },
- "/golf/sono-felice-country-club.html": {
-  "h": "75f6d02850af",
-  "d": "2026-12-26"
- },
- "/golf/stone-highland-golf-resort.html": {
-  "h": "18722087e638",
-  "d": "2026-12-15"
- },
- "/golf/stone-valley-golf-resort.html": {
-  "h": "5edc47891313",
-  "d": "2026-12-26"
- },
- "/golf/taekwang-jeongsan-country-club.html": {
-  "h": "48ca3315f1e3",
-  "d": "2026-12-15"
- },
- "/golf/tam-dao-golf.html": {
-  "h": "97b6f45ac251",
-  "d": "2026-12-27"
- },
- "/golf/tan-son-nhat-golf-course.html": {
-  "h": "0c5e58b0e1e1",
-  "d": "2026-12-26"
- },
- "/golf/thanh-lanh-valley-golf.html": {
-  "h": "350d6aa91d1f",
-  "d": "2026-12-26"
- },
- "/golf/the-bluffs-grand-ho-tram.html": {
-  "h": "7d91ed236c5f",
-  "d": "2026-12-15"
- },
- "/golf/thu-duc-country-club.html": {
-  "h": "bc05d2f90074",
-  "d": "2026-12-26"
- },
- "/golf/trang-an-golf-resort.html": {
-  "h": "d4b77bead490",
-  "d": "2026-12-15"
- },
- "/golf/tuan-chau-golf.html": {
-  "h": "354a7527d27e",
-  "d": "2026-12-23"
- },
- "/golf/twin-doves-golf-club.html": {
-  "h": "a3181c91e854",
-  "d": "2026-12-26"
- },
- "/golf/van-lang-empire-golf-club.html": {
-  "h": "016467aa3f66",
-  "d": "2026-12-26"
- },
- "/golf/vinpearl-golf-hai-phong.html": {
-  "h": "dddfe15ae039",
-  "d": "2026-12-15"
- },
- "/golf/vinpearl-golf-nam-hoi-an.html": {
-  "h": "e34722b0b3d4",
-  "d": "2026-12-15"
- },
- "/golf/vinpearl-golf-nha-trang.html": {
-  "h": "1339c051cc25",
-  "d": "2026-12-27"
- },
- "/golf/vinpearl-golf-phu-quoc.html": {
-  "h": "16096401284a",
-  "d": "2026-12-26"
- },
- "/golf/vung-tau-paradise-golf.html": {
-  "h": "655b3d856d13",
-  "d": "2026-12-27"
- },
- "/golf/west-lakes-golf-villas.html": {
-  "h": "8a9d1d39d307",
-  "d": "2026-12-15"
- },
- "/guide": {
-  "h": "f9a0daf355c9",
-  "d": "2026-12-27"
- },
- "/guide/36-hole-day-transfer-meal-rest-plan.html": {
-  "h": "065a609b835d",
-  "d": "2026-11-11"
- },
- "/guide/ba-na-hills-golf-club-night-tee-time-booking.html": {
-  "h": "938c8ab7436f",
-  "d": "2026-11-11"
- },
- "/guide/ba-na-hills-october-night-golf-return-transfer-plan.html": {
-  "h": "6aebc70abd33",
-  "d": "2026-12-27"
- },
- "/guide/caddie-tip-onsite-cost-separation-check.html": {
-  "h": "0fccf7565345",
-  "d": "2026-12-19"
- },
- "/guide/cam-ranh-airport-kn-golf-nha-trang-route-plan.html": {
-  "h": "df253e9fa015",
-  "d": "2026-11-11"
- },
- "/guide/da-nang-arrival-day-golf-tee-time.html": {
-  "h": "9056b5129c3d",
-  "d": "2026-12-26"
- },
- "/guide/da-nang-golf-club-rental.html": {
-  "h": "7de827c0368a",
-  "d": "2026-12-26"
- },
- "/guide/da-nang-golf-locker-room-shower.html": {
-  "h": "6b65a91b8280",
-  "d": "2026-12-26"
- },
- "/guide/dalat-golf-2-night-3-day-two-course-schedule.html": {
-  "h": "b52bdb4732d6",
-  "d": "2026-12-27"
- },
- "/guide/dalat-golf-bag-storage-consecutive-days.html": {
-  "h": "76b1f4680656",
-  "d": "2026-12-26"
- },
- "/guide/dalat-golf-morning-round-outfit.html": {
-  "h": "11e96e19fad5",
-  "d": "2026-12-26"
- },
- "/guide/dalat-golf-palace-tuyen-lam-sightseeing.html": {
-  "h": "00ec0c46c61e",
-  "d": "2026-12-26"
- },
- "/guide/dalat-tuyen-lam-golf-cart-walking-parents.html": {
-  "h": "172c0f53a65a",
-  "d": "2026-12-27"
- },
- "/guide/danang-airport-montgomerie-links-arrival-day-plan.html": {
-  "h": "12b7429c6693",
-  "d": "2026-11-11"
- },
- "/guide/danang-bana-hills-child-spectator-cart.html": {
-  "h": "80c12a1498f4",
-  "d": "2026-12-26"
- },
- "/guide/danang-early-golf-hotel-breakfast-guide.html": {
-  "h": "7b9bcb5d30a5",
-  "d": "2026-12-14"
- },
- "/guide/danang-golf-resort-stay-on-site.html": {
-  "h": "b1def3b284c5",
-  "d": "2026-12-15"
- },
- "/guide/danang-golf-trip-sightseeing-five-day-itinerary.html": {
-  "h": "62d4fb681ce7",
-  "d": "2026-12-26"
- },
- "/guide/danang-legend-norman-nicklaus-course-differences.html": {
-  "h": "f696e3049ea6",
-  "d": "2026-12-26"
- },
- "/guide/dong-nai-golf-courses-compare-long-thanh-emerald.html": {
-  "h": "b7899da21954",
-  "d": "2026-12-26"
- },
- "/guide/first-day-flight-tee-time-buffer.html": {
-  "h": "1b83f267169f",
-  "d": "2026-11-11"
- },
- "/guide/group-pairing-final-submission-check.html": {
-  "h": "c074ff7e2031",
-  "d": "2026-11-11"
- },
- "/guide/haiphong-halong-golf-courses-compare.html": {
-  "h": "940df3f18879",
-  "d": "2026-12-15"
- },
- "/guide/hanoi-beginner-golf-course-difficulty.html": {
-  "h": "71c4f67e6941",
-  "d": "2026-12-26"
- },
- "/guide/hanoi-business-trip-golf-course.html": {
-  "h": "75e0bfdd0b2f",
-  "d": "2026-12-26"
- },
- "/guide/hanoi-golf-club-soc-son-27-holes-airport-guide.html": {
-  "h": "78688aad4211",
-  "d": "2026-12-26"
- },
- "/guide/hanoi-golf-korean-speaking-caddie-request.html": {
-  "h": "5c81589b0102",
-  "d": "2026-12-26"
- },
- "/guide/hanoi-golf-three-player-join-booking.html": {
-  "h": "50eb65f6dd3e",
-  "d": "2026-12-26"
- },
- "/guide/hanoi-golf-trip-my-dinh-hoan-kiem-stay.html": {
-  "h": "4160f593c72a",
-  "d": "2026-12-26"
- },
- "/guide/hanoi-kings-island-golf-boat-transfer.html": {
-  "h": "768051f887a8",
-  "d": "2026-12-26"
- },
- "/guide/hanoi-noi-bai-airport-nearby-golf-courses.html": {
-  "h": "2f2ea3c02cd8",
-  "d": "2026-12-15"
- },
- "/guide/hanoi-winter-golf-best-tee-time.html": {
-  "h": "3baf812df11c",
-  "d": "2026-12-27"
- },
- "/guide/harmonie-golf-park-reservation-lani-dani-request.html": {
-  "h": "5fc626b6df71",
-  "d": "2026-12-04"
- },
- "/guide/ho-chi-minh-dalat-golf-road-trip.html": {
-  "h": "2ef30c911457",
-  "d": "2026-12-26"
- },
- "/guide/ho-chi-minh-golf-airport-pickup-groups.html": {
-  "h": "363f96f0f26e",
-  "d": "2026-12-27"
- },
- "/guide/ho-chi-minh-golf-checkin-passport-original.html": {
-  "h": "faf154a611bc",
-  "d": "2026-12-27"
- },
- "/guide/ho-chi-minh-golf-transfer-luggage.html": {
-  "h": "e4521a75da76",
-  "d": "2026-12-27"
- },
- "/guide/ho-chi-minh-group-golf-vehicle-waiting.html": {
-  "h": "cfce12926ccb",
-  "d": "2026-12-27"
- },
- "/guide/ho-chi-minh-independent-golf-course-car-booking.html": {
-  "h": "79d298368cb2",
-  "d": "2026-12-27"
- },
- "/guide/hochiminh-36-hole-golf-courses-compare.html": {
-  "h": "06e368850fcc",
-  "d": "2026-12-15"
- },
- "/guide/hochiminh-airport-nearest-golf-courses-drive-time.html": {
-  "h": "b8b72dea2fb3",
-  "d": "2026-12-27"
- },
- "/guide/hochiminh-beginner-golf-course-easy.html": {
-  "h": "745fe9c104e6",
-  "d": "2026-12-04"
- },
- "/guide/hochiminh-golf-2-nights-4-days-itinerary.html": {
-  "h": "7ed49dedf5d5",
-  "d": "2026-12-07"
- },
- "/guide/hochiminh-golf-3-nights-5-days-itinerary.html": {
-  "h": "e61f01e52f38",
-  "d": "2026-12-07"
- },
- "/guide/hochiminh-golf-4-nights-6-days-itinerary.html": {
-  "h": "f06e56b7a833",
-  "d": "2026-12-07"
- },
- "/guide/hochiminh-golf-booking-where-how.html": {
-  "h": "18ebc3e0d3b2",
-  "d": "2026-12-26"
- },
- "/guide/hochiminh-golf-caddie-tip-amount.html": {
-  "h": "8ac87f5fc42e",
-  "d": "2026-12-07"
- },
- "/guide/hochiminh-golf-club-rental-available.html": {
-  "h": "ae43949761db",
-  "d": "2026-11-27"
- },
- "/guide/hochiminh-golf-december-dry-season.html": {
-  "h": "15586235d127",
-  "d": "2026-12-08"
- },
- "/guide/hochiminh-golf-december-green-fee-table.html": {
-  "h": "5452d5f14912",
-  "d": "2026-12-27"
- },
- "/guide/hochiminh-golf-early-tee-time-departure.html": {
-  "h": "629412341940",
-  "d": "2026-12-04"
- },
- "/guide/hochiminh-golf-grab-golf-bag-transfer.html": {
-  "h": "7714d56ef09e",
-  "d": "2026-12-04"
- },
- "/guide/hochiminh-golf-heat-tee-time-plan.html": {
-  "h": "995046bf07be",
-  "d": "2026-12-26"
- },
- "/guide/hochiminh-night-golf-tan-son-nhat-long-thanh.html": {
-  "h": "ba8d5faf2044",
-  "d": "2026-12-26"
- },
- "/guide/hoi-an-golf-courses-for-parents.html": {
-  "h": "68731efc1fb9",
-  "d": "2026-12-26"
- },
- "/guide/hoi-an-golf-da-nang-hotel-transfer.html": {
-  "h": "7567a61d8539",
-  "d": "2026-12-26"
- },
- "/guide/hoi-an-golf-hotel-pickup-planning.html": {
-  "h": "6e5fabcc82db",
-  "d": "2026-12-26"
- },
- "/guide/hoi-an-golf-old-town-itinerary.html": {
-  "h": "5207740d397f",
-  "d": "2026-12-26"
- },
- "/guide/hoiana-golf-family-non-golfer-plan.html": {
-  "h": "47d1c6e2e6c8",
-  "d": "2026-11-28"
- },
- "/guide/hoiana-shores-golf-group-over-eight-booking.html": {
-  "h": "ddd92cad017d",
-  "d": "2026-12-04"
- },
- "/guide/hoiana-shores-group-golf-stay-transport-plan.html": {
-  "h": "c38da8a49a55",
-  "d": "2026-11-28"
- },
- "/guide/kings-island-booking-window-player-limit-check.html": {
-  "h": "2fc6a4042af6",
-  "d": "2026-12-04"
- },
- "/guide/kn-golf-links-cam-ranh-18-27-hole-booking-check.html": {
-  "h": "8d413186e968",
-  "d": "2026-12-04"
- },
- "/guide/kn-golf-links-cam-ranh-2026-price-included-check.html": {
-  "h": "e1af6f735ffc",
-  "d": "2026-11-11"
- },
- "/guide/laguna-lang-co-1-to-8-player-cancellation-deadline.html": {
-  "h": "82148636bf82",
-  "d": "2026-11-28"
- },
- "/guide/laguna-lang-co-fairway-cart-permitted-holes-2026.html": {
-  "h": "89c5acbe6eed",
-  "d": "2026-11-11"
- },
- "/guide/laguna-lang-co-golf-airport-hue-route-plan.html": {
-  "h": "c3ad0349d341",
-  "d": "2026-11-11"
- },
- "/guide/leman-27-36-hole-day-plan.html": {
-  "h": "ffd3a674e9ca",
-  "d": "2026-11-11"
- },
- "/guide/lien-khuong-airport-sam-tuyen-lam-golf-route-plan.html": {
-  "h": "4947df098aee",
-  "d": "2026-12-27"
- },
- "/guide/long-bien-golf-course-night-round-booking.html": {
-  "h": "23701afe801b",
-  "d": "2026-11-11"
- },
- "/guide/long-thanh-golf-club-arrival-day-route-plan.html": {
-  "h": "ceff7e8c3455",
-  "d": "2026-11-11"
- },
- "/guide/long-thanh-golf-club-price-lake-hill-check.html": {
-  "h": "2061f49a911a",
-  "d": "2026-12-19"
- },
- "/guide/montgomerie-links-agent-voucher-checkin-visitor-rate.html": {
-  "h": "6c7c599452ec",
-  "d": "2026-12-19"
- },
- "/guide/montgomerie-links-vietnam-tee-time-dress-code-booking.html": {
-  "h": "4bfb95fae50f",
-  "d": "2026-11-11"
- },
- "/guide/multi-city-transfer-day-plan.html": {
-  "h": "dbda5c0f2801",
-  "d": "2026-11-11"
- },
- "/guide/multi-course-consecutive-round-transfer-plan.html": {
-  "h": "407c3237f66a",
-  "d": "2026-11-11"
- },
- "/guide/nha-trang-cam-ranh-golf-course-order.html": {
-  "h": "e38117483708",
-  "d": "2026-12-25"
- },
- "/guide/nha-trang-golf-city-dinner.html": {
-  "h": "9983dae869fc",
-  "d": "2026-12-26"
- },
- "/guide/nha-trang-golf-hotel-transfer-luggage-storage.html": {
-  "h": "b7f04cfef27b",
-  "d": "2026-12-26"
- },
- "/guide/nha-trang-golf-island-hopping-schedule.html": {
-  "h": "7a44aa34f977",
-  "d": "2026-12-26"
- },
- "/guide/nha-trang-golf-stay-area-cam-ranh-city-island.html": {
-  "h": "a5c1e727b347",
-  "d": "2026-12-26"
- },
- "/guide/nha-trang-island-golf-group-transfer-plan.html": {
-  "h": "37e2982557d5",
-  "d": "2026-11-11"
- },
- "/guide/nha-trang-vinpearl-golf-bag-pier-check-in.html": {
-  "h": "2b24f7fe93ff",
-  "d": "2026-12-27"
- },
- "/guide/phu-quoc-golf-airport-vehicle-size.html": {
-  "h": "262eab9cf91b",
-  "d": "2026-12-27"
- },
- "/guide/phu-quoc-golf-stay-north-south.html": {
-  "h": "f29ecc56814c",
-  "d": "2026-12-26"
- },
- "/guide/phu-quoc-parents-golf-stay.html": {
-  "h": "7dc395b3d30b",
-  "d": "2026-12-26"
- },
- "/guide/phu-quoc-two-golf-courses-itinerary.html": {
-  "h": "08b254aa1b21",
-  "d": "2026-12-26"
- },
- "/guide/phu-quoc-vinpearl-golf-non-resort-guests.html": {
-  "h": "13c3ae7847ca",
-  "d": "2026-12-26"
- },
- "/guide/phu-quoc-vinpearl-golf-vinwonders-schedule.html": {
-  "h": "7b3670f294f0",
-  "d": "2026-12-26"
- },
- "/guide/phu-quoc-vinpearl-stay-play-2026-room-round-transfer-plan.html": {
-  "h": "1023bf8fb1b7",
-  "d": "2026-11-28"
- },
- "/guide/player-name-handicap-submission-check.html": {
-  "h": "6f97da340134",
-  "d": "2026-11-11"
- },
- "/guide/quote-change-fee-check.html": {
-  "h": "324cdb04ed86",
-  "d": "2026-11-11"
- },
- "/guide/quote-currency-exchange-payment-check.html": {
-  "h": "a4ee1193983d",
-  "d": "2026-11-11"
- },
- "/guide/rental-club-shoes-deposit-cost-check.html": {
-  "h": "71b5d7cf58f2",
-  "d": "2026-12-03"
- },
- "/guide/round-next-day-flight-transfer-plan.html": {
-  "h": "9004f3a68a2e",
-  "d": "2026-11-11"
- },
- "/guide/royal-long-an-27-hole-hochiminh-day-trip-plan.html": {
-  "h": "8916982986c0",
-  "d": "2026-12-04"
- },
- "/guide/royal-long-an-free-hcm-shuttle-booking-check.html": {
-  "h": "c0927568e227",
-  "d": "2026-12-04"
- },
- "/guide/sky-lake-online-booking-48-hour-confirmation-call.html": {
-  "h": "a9198e3481e6",
-  "d": "2026-11-12"
- },
- "/guide/song-be-dong-nai-27-hole-day-plan.html": {
-  "h": "f42cddfdede3",
-  "d": "2026-12-26"
- },
- "/guide/sono-felice-haiphong-songgia-sonobelle-name-guide.html": {
-  "h": "eb29aef68346",
-  "d": "2026-12-26"
- },
- "/guide/tam-dao-golf-27-36-hole-fee-formula-2026.html": {
-  "h": "99999bafa45d",
-  "d": "2026-12-19"
- },
- "/guide/tam-dao-golf-booking-tee-time-pairing-check.html": {
-  "h": "272971526429",
-  "d": "2026-12-01"
- },
- "/guide/tam-dao-noi-bai-airport-tee-time-transfer-plan.html": {
-  "h": "19ded7fe962c",
-  "d": "2026-12-04"
- },
- "/guide/tan-son-nhat-golf-booking-flight-time-check.html": {
-  "h": "d40cfdd470d6",
-  "d": "2026-11-11"
- },
- "/guide/tan-son-nhat-golf-course-how-to-get-there.html": {
-  "h": "c593dbd13230",
-  "d": "2026-12-07"
- },
- "/guide/tee-time-change-cancellation-deadline-check.html": {
-  "h": "a394dd75fcbe",
-  "d": "2026-11-11"
- },
- "/guide/tee-time-confirmation-course-name-check.html": {
-  "h": "8ccb5acc2bee",
-  "d": "2026-11-11"
- },
- "/guide/thanh-lanh-hanoi-day-trip-address-route-check.html": {
-  "h": "17a8e11d6def",
-  "d": "2026-11-12"
- },
- "/guide/the-bluffs-ho-tram-stay-play-1-night-golf-plan.html": {
-  "h": "5a4f67fd9bab",
-  "d": "2026-12-04"
- },
- "/guide/the-bluffs-ho-tram-two-player-pairing-policy.html": {
-  "h": "1f9e18a43b91",
-  "d": "2026-12-04"
- },
- "/guide/twin-doves-golf-club-price-included-check.html": {
-  "h": "98733bb826a8",
-  "d": "2026-12-19"
- },
- "/guide/twin-doves-hochiminh-day-trip-18-27-hole-plan.html": {
-  "h": "b75a291c6d1d",
-  "d": "2026-12-04"
- },
- "/guide/vietnam-golf-booking-korea-vietnam-local-time.html": {
-  "h": "1818f14bb82a",
-  "d": "2026-11-11"
- },
- "/guide/vietnam-golf-cancellation-fees-check.html": {
-  "h": "aae42b9cddc8",
-  "d": "2026-11-28"
- },
- "/guide/vietnam-golf-club-airline-baggage-checklist.html": {
-  "h": "909e99f3675b",
-  "d": "2026-11-11"
- },
- "/guide/vietnam-golf-course-ranking-google-reviews.html": {
-  "h": "3b997251335e",
-  "d": "2026-11-30"
- },
- "/guide/vietnam-golf-regions-compare-airport-courses.html": {
-  "h": "7e4e217b457c",
-  "d": "2026-12-15"
- },
- "/guide/vietnam-golf-weather-contingency-plan.html": {
-  "h": "3eed5738c62e",
-  "d": "2026-11-11"
- },
- "/guide/vinclub-golf-october-2026-member-booking-check.html": {
-  "h": "c43a490e7b87",
-  "d": "2026-12-27"
- },
- "/guide/vinpearl-golf-fit-deposit-payment-confirmation.html": {
-  "h": "a62edcdbaef9",
-  "d": "2026-12-04"
- },
- "/guide/vinpearl-golf-group-minimum-guests-deposit-settlement.html": {
-  "h": "7fad6063aff3",
-  "d": "2026-12-04"
- },
- "/guide/vinpearl-golf-hai-phong-2026-price-check.html": {
-  "h": "b2b92a555f22",
-  "d": "2026-12-19"
- },
- "/guide/vinpearl-golf-online-request-confirmation-check.html": {
-  "h": "888848e02039",
-  "d": "2026-11-11"
- },
- "/guide/vinpearl-leman-27-hole-rate-formula-2026.html": {
-  "h": "b23a6649bab6",
-  "d": "2026-12-19"
- },
- "/guide/vinpearl-nam-hoi-an-tee-time-arrival-check.html": {
-  "h": "bc6d9c4caa99",
-  "d": "2026-11-11"
- },
- "/guide/vinpearl-nha-trang-9-27-36-hole-rates-2026.html": {
-  "h": "9618cc0e1fcb",
-  "d": "2026-11-11"
- },
- "/guide/vinpearl-phu-quoc-arrival-day-3pm-tee-window.html": {
-  "h": "2fdc32463577",
-  "d": "2026-12-04"
- },
- "/guide/vinpearl-resort-nha-trang-pier.html": {
-  "h": "a8c8994c9d3c",
-  "d": "2026-12-21"
- },
- "/guide/waitlist-confirmation-check.html": {
-  "h": "0a17e575f276",
-  "d": "2026-11-11"
- },
- "/guide/weekend-holiday-time-rate-check.html": {
-  "h": "80026299a825",
-  "d": "2026-12-19"
- },
- "/guide/west-lakes-hochiminh-address-pin-transfer-plan.html": {
-  "h": "17b3eb1bba00",
-  "d": "2026-12-04"
- },
- "/map": {
-  "h": "f6834d72bbf3",
-  "d": "2026-12-26"
- },
- "/regions": {
-  "h": "d7984bb4450b",
-  "d": "2026-12-27"
- },
- "/regions/dalat.html": {
-  "h": "dc80c7dce7a2",
-  "d": "2026-12-21"
- },
- "/regions/danang.html": {
-  "h": "540020283a3a",
-  "d": "2026-12-27"
- },
- "/regions/hanoi.html": {
-  "h": "666023f6197e",
-  "d": "2026-12-27"
- },
- "/regions/hochiminh.html": {
-  "h": "cdef6a639404",
-  "d": "2026-12-27"
- },
- "/regions/nhatrang.html": {
-  "h": "8ca0ab7e3249",
-  "d": "2026-12-26"
- },
- "/regions/phuquoc.html": {
-  "h": "c73000dc555f",
-  "d": "2026-12-27"
- },
- "/regions/vungtau.html": {
-  "h": "823cece11b9e",
-  "d": "2026-12-27"
- },
- "/rent": {
-  "h": "e36c5f0cc199",
-  "d": "2026-12-27"
- },
- "/rent/16-seater.html": {
-  "h": "4b64df51365f",
-  "d": "2026-11-27"
- },
- "/rent/7-seater.html": {
-  "h": "6c873812b1ab",
-  "d": "2026-11-27"
- },
- "/rent/cangio-day-trip.html": {
-  "h": "a36d80c10fe5",
-  "d": "2026-12-04"
- },
- "/rent/city-full-day.html": {
-  "h": "baceede1a55c",
-  "d": "2026-11-20"
- },
- "/rent/city-half-day.html": {
-  "h": "3fc359bd39a8",
-  "d": "2026-11-27"
- },
- "/rent/family-luggage.html": {
-  "h": "293d53c2b91a",
-  "d": "2026-11-27"
- },
- "/rent/golf-dong-nai-golf-resort.html": {
-  "h": "bc589378c076",
-  "d": "2026-11-30"
- },
- "/rent/golf-harmony-golf-park.html": {
-  "h": "9382c345fc49",
-  "d": "2026-11-30"
- },
- "/rent/golf-leman-golf-club.html": {
-  "h": "29df4baa2b0c",
-  "d": "2026-11-30"
- },
- "/rent/golf-long-thanh-golf-club.html": {
-  "h": "730a6a84a3ba",
-  "d": "2026-12-10"
- },
- "/rent/golf-royal-island-golf-villas.html": {
-  "h": "c008c732df27",
-  "d": "2026-11-30"
- },
- "/rent/golf-royal-long-an-golf.html": {
-  "h": "5030f1736e20",
-  "d": "2026-11-30"
- },
- "/rent/golf-sonadezi-chau-duc-golf.html": {
-  "h": "f9f9550187e3",
-  "d": "2026-12-03"
- },
- "/rent/golf-song-be-golf-resort.html": {
-  "h": "099f5c0ea798",
-  "d": "2026-11-30"
- },
- "/rent/golf-taekwang-jeongsan-country-club.html": {
-  "h": "a6b8fa99e7f4",
-  "d": "2026-11-30"
- },
- "/rent/golf-tan-son-nhat-golf-course.html": {
-  "h": "a4cd4db73063",
-  "d": "2026-12-10"
- },
- "/rent/golf-the-bluffs-grand-ho-tram.html": {
-  "h": "18adfc217cb2",
-  "d": "2026-12-03"
- },
- "/rent/golf-thu-duc-country-club.html": {
-  "h": "5d0ef1bc6f60",
-  "d": "2026-11-30"
- },
- "/rent/golf-transfer.html": {
-  "h": "76b28fade0d8",
-  "d": "2026-12-27"
- },
- "/rent/golf-twin-doves-golf-club.html": {
-  "h": "8c7ca7c6464a",
-  "d": "2026-11-30"
- },
- "/rent/golf-vung-tau-paradise-golf.html": {
-  "h": "2104a3968427",
-  "d": "2026-12-03"
- },
- "/rent/golf-west-lakes-golf-villas.html": {
-  "h": "c916dc498513",
-  "d": "2026-12-10"
- },
- "/rent/group-bus.html": {
-  "h": "e4d9c69ca8de",
-  "d": "2026-11-20"
- },
- "/rent/limousine-van.html": {
-  "h": "893cea29140c",
-  "d": "2026-12-03"
- },
- "/rent/muine-day-trip.html": {
-  "h": "bbcc935af2d7",
-  "d": "2026-12-04"
- },
- "/rent/vungtau-day-trip.html": {
-  "h": "c23df14339cc",
-  "d": "2026-12-04"
- },
- "/services": {
-  "h": "a55f68bc488d",
-  "d": "2026-12-26"
- },
- "/services/apartments.html": {
-  "h": "1ecad92fa105",
-  "d": "2026-11-20"
- },
- "/services/vehicle.html": {
-  "h": "85fed0f5da7e",
-  "d": "2026-11-27"
- },
- "/services/villas.html": {
-  "h": "8507f3da7428",
-  "d": "2026-11-20"
- },
- "/source-policy.html": {
-  "h": "1cbc0fcc54be",
-  "d": "2026-12-19"
- }
+  "/": {
+    "h": "6506e00645bd",
+    "d": "2026-12-27"
+  },
+  "/about.html": {
+    "h": "c14e5ecc29ce",
+    "d": "2026-12-27"
+  },
+  "/airport": {
+    "h": "2a8c56712840",
+    "d": "2026-12-26"
+  },
+  "/blog": {
+    "h": "fc46c1062a44",
+    "d": "2026-12-12"
+  },
+  "/blog/dai-lai-golf-booking-27-holes.html": {
+    "h": "1d3a9e7dec49",
+    "d": "2026-10-02"
+  },
+  "/blog/dalat-1200-invitation-booking-guide.html": {
+    "h": "4003d4e19f16",
+    "d": "2026-10-02"
+  },
+  "/blog/emerald-country-club-jeongsan-name-access-confirmation.html": {
+    "h": "87edb62211ec",
+    "d": "2026-10-09"
+  },
+  "/blog/ho-chi-minh-4-room-pool-villa-guide.html": {
+    "h": "d9ebc68c8338",
+    "d": "2026-12-27"
+  },
+  "/blog/ho-chi-minh-8-room-pool-villa-guide.html": {
+    "h": "9ba1028e648d",
+    "d": "2026-11-12"
+  },
+  "/blog/ho-chi-minh-golf-group-booking-payment-check.html": {
+    "h": "a9c6c2675351",
+    "d": "2026-09-25"
+  },
+  "/blog/ho-chi-minh-lexington-apartment-guide.html": {
+    "h": "4a2480e43f17",
+    "d": "2026-12-10"
+  },
+  "/blog/ho-chi-minh-the-sun-avenue-q2-apartment-guide.html": {
+    "h": "5d7e8475ee02",
+    "d": "2026-12-27"
+  },
+  "/blog/ho-chi-minh-y4-6-room-pool-villa.html": {
+    "h": "df897035889e",
+    "d": "2026-11-30"
+  },
+  "/blog/hochiminh-airport-fasttrack-golfbag-guide.html": {
+    "h": "fbed569fb0b1",
+    "d": "2026-11-27"
+  },
+  "/blog/hochiminh-dongnai-golf-booking.html": {
+    "h": "cb64d7789159",
+    "d": "2026-12-04"
+  },
+  "/blog/hochiminh-golf-36-hole-guide.html": {
+    "h": "89fd64398833",
+    "d": "2026-12-04"
+  },
+  "/blog/hochiminh-golf-after-round-evening-plan.html": {
+    "h": "e9a6480dd418",
+    "d": "2026-09-11"
+  },
+  "/blog/hochiminh-golf-booking-guide.html": {
+    "h": "d8158929124d",
+    "d": "2026-12-04"
+  },
+  "/blog/hochiminh-golf-clothing-guide.html": {
+    "h": "0e6701cf2d38",
+    "d": "2026-09-11"
+  },
+  "/blog/hochiminh-golf-club-rental-checklist.html": {
+    "h": "da2230ec30be",
+    "d": "2026-11-30"
+  },
+  "/blog/hochiminh-golf-clubhouse-checkin-order.html": {
+    "h": "f09fa47aa7f0",
+    "d": "2026-09-18"
+  },
+  "/blog/hochiminh-golf-course-price-guide.html": {
+    "h": "1d39dfaef043",
+    "d": "2026-12-20"
+  },
+  "/blog/hochiminh-golf-day-before-final-contact.html": {
+    "h": "002e375ec106",
+    "d": "2026-09-11"
+  },
+  "/blog/hochiminh-golf-departure-time-checklist.html": {
+    "h": "c5651e206747",
+    "d": "2026-11-30"
+  },
+  "/blog/hochiminh-golf-rainy-season-guide.html": {
+    "h": "8edfbaf1c717",
+    "d": "2026-09-11"
+  },
+  "/blog/hochiminh-golf-rental-car-guide.html": {
+    "h": "07e85796fc9e",
+    "d": "2026-12-03"
+  },
+  "/blog/hochiminh-golf-solo-booking.html": {
+    "h": "979a2c54829d",
+    "d": "2026-11-30"
+  },
+  "/blog/hochiminh-golf-stay-selection-checklist.html": {
+    "h": "465d3db2b07f",
+    "d": "2026-10-02"
+  },
+  "/blog/hochiminh-golf-tee-time-change-request.html": {
+    "h": "9c9877422925",
+    "d": "2026-09-11"
+  },
+  "/blog/hochiminh-golf-travel-guide.html": {
+    "h": "493da5d53d92",
+    "d": "2026-12-03"
+  },
+  "/blog/hochiminh-golf-two-player-booking.html": {
+    "h": "1713dfd138e2",
+    "d": "2026-12-04"
+  },
+  "/blog/hochiminh-golf-voucher-final-check.html": {
+    "h": "735bda2f02b1",
+    "d": "2026-09-18"
+  },
+  "/blog/hochiminh-golf-weekend-booking.html": {
+    "h": "cdbb8cab2045",
+    "d": "2026-12-04"
+  },
+  "/blog/hochiminh-long-thanh-golf-booking.html": {
+    "h": "c97709aa0231",
+    "d": "2026-12-04"
+  },
+  "/blog/hochiminh-tan-son-nhat-golf-booking.html": {
+    "h": "41d3f144c61e",
+    "d": "2026-12-04"
+  },
+  "/blog/hochiminh-thu-duc-golf-booking.html": {
+    "h": "59444bac33f8",
+    "d": "2026-12-04"
+  },
+  "/blog/hoiana-shores-golf-club-booking-guide.html": {
+    "h": "6003fbdacfd3",
+    "d": "2026-11-28"
+  },
+  "/blog/long-thanh-golf-booking-tee-time-transfer.html": {
+    "h": "dc03e0b0d516",
+    "d": "2026-11-30"
+  },
+  "/blog/long-thanh-golf-practice-range-locker-guide.html": {
+    "h": "17ac657d6f01",
+    "d": "2026-09-25"
+  },
+  "/blog/long-thanh-weekend-booking-open-thursday.html": {
+    "h": "14a07a3a4cc8",
+    "d": "2026-10-09"
+  },
+  "/blog/montana-golf-course-october-booking-check.html": {
+    "h": "d2f13a137456",
+    "d": "2026-12-27"
+  },
+  "/blog/royal-long-an-golf-shuttle-booking-check.html": {
+    "h": "9cd815c1b8b4",
+    "d": "2026-12-04"
+  },
+  "/blog/song-be-golf-18-hole-course-selection.html": {
+    "h": "f8ca0b4f78a7",
+    "d": "2026-10-09"
+  },
+  "/blog/tam-dao-golf-booking-rules-tee-time.html": {
+    "h": "51bdf25b67eb",
+    "d": "2026-10-09"
+  },
+  "/blog/tan-son-nhat-golf-course-a-b-c-d-selection.html": {
+    "h": "e03a550daf4a",
+    "d": "2026-09-25"
+  },
+  "/blog/tan-son-nhat-night-golf-last-tee-time.html": {
+    "h": "b31fd5d20a7f",
+    "d": "2026-10-09"
+  },
+  "/blog/the-bluffs-grand-ho-tram-golf-booking-guide.html": {
+    "h": "28c6b7a93ad9",
+    "d": "2026-12-19"
+  },
+  "/blog/thu-duc-vgcc-weekday-two-player-pairing.html": {
+    "h": "cabbea2f72a0",
+    "d": "2026-12-04"
+  },
+  "/blog/twin-doves-guest-tee-time-request-confirmation.html": {
+    "h": "418317120858",
+    "d": "2026-12-04"
+  },
+  "/blog/vietnam-golf-club-bag-post-round-check.html": {
+    "h": "61f3a6b784af",
+    "d": "2026-09-18"
+  },
+  "/blog/vietnam-golf-dress-code-shoes-check.html": {
+    "h": "13baf685ad3d",
+    "d": "2026-11-28"
+  },
+  "/blog/vietnam-golf-rain-delay-resume-condition-check.html": {
+    "h": "c0dc992bfa16",
+    "d": "2026-11-30"
+  },
+  "/blog/vinpearl-golf-nha-trang-booking-guide.html": {
+    "h": "df822bffea6f",
+    "d": "2026-11-28"
+  },
+  "/blog/vinpearl-golf-phu-quoc-booking-checklist.html": {
+    "h": "060098a89097",
+    "d": "2026-12-26"
+  },
+  "/blog/vinpearl-leman-south-nine-waste-bunker-course-check.html": {
+    "h": "b506ffa64833",
+    "d": "2026-12-04"
+  },
+  "/club-rental": {
+    "h": "5d7b514b963f",
+    "d": "2026-12-15"
+  },
+  "/editorial-policy.html": {
+    "h": "2a889a962740",
+    "d": "2026-12-03"
+  },
+  "/faq.html": {
+    "h": "50e462761fe0",
+    "d": "2026-12-01"
+  },
+  "/golf": {
+    "h": "932c5015a7c3",
+    "d": "2026-12-27"
+  },
+  "/golf-booking": {
+    "h": "55ebf2795535",
+    "d": "2026-12-27"
+  },
+  "/golf-itinerary": {
+    "h": "911421fe2c8d",
+    "d": "2026-12-26"
+  },
+  "/golf-price": {
+    "h": "48ecb0ab5a42",
+    "d": "2026-12-26"
+  },
+  "/golf/amber-hills-golf-resort.html": {
+    "h": "a2cb635195f4",
+    "d": "2026-12-15"
+  },
+  "/golf/anara-binh-tien-golf.html": {
+    "h": "cade9e60cb3e",
+    "d": "2026-12-15"
+  },
+  "/golf/ba-na-hills-golf-club.html": {
+    "h": "6f95dd5335cf",
+    "d": "2026-12-26"
+  },
+  "/golf/brg-kings-island.html": {
+    "h": "b9206d385495",
+    "d": "2026-12-21"
+  },
+  "/golf/chi-linh-golf.html": {
+    "h": "f636c28eb91c",
+    "d": "2026-12-15"
+  },
+  "/golf/corn-hill-golf-resort.html": {
+    "h": "f977a4e9c50d",
+    "d": "2026-12-26"
+  },
+  "/golf/dai-lai-golf.html": {
+    "h": "afed699e8dcd",
+    "d": "2026-12-26"
+  },
+  "/golf/dalat-at-1200.html": {
+    "h": "e387d333c3bd",
+    "d": "2026-12-15"
+  },
+  "/golf/dalat-palace-golf-club.html": {
+    "h": "e8e584976ad6",
+    "d": "2026-12-23"
+  },
+  "/golf/diamond-bay-golf.html": {
+    "h": "bae932df2a9a",
+    "d": "2026-12-23"
+  },
+  "/golf/dong-nai-golf-resort.html": {
+    "h": "7b6ec655abc2",
+    "d": "2026-12-26"
+  },
+  "/golf/dragon-golf-links.html": {
+    "h": "fad2c90346c0",
+    "d": "2026-12-15"
+  },
+  "/golf/eschuri-vung-bau-golf.html": {
+    "h": "49781fd8871d",
+    "d": "2026-12-15"
+  },
+  "/golf/flc-ha-long-golf.html": {
+    "h": "278bbe731829",
+    "d": "2026-12-15"
+  },
+  "/golf/flc-quang-tri-golf-links.html": {
+    "h": "cdc203e8c719",
+    "d": "2026-12-15"
+  },
+  "/golf/flc-quy-nhon-golf-links.html": {
+    "h": "944628565d4c",
+    "d": "2026-12-15"
+  },
+  "/golf/flc-samson-golf-links.html": {
+    "h": "2266c36ad999",
+    "d": "2026-12-15"
+  },
+  "/golf/golden-sands-golf-resort.html": {
+    "h": "b2005d5868b9",
+    "d": "2026-12-15"
+  },
+  "/golf/hanoi-golf-club.html": {
+    "h": "a231c0074ae8",
+    "d": "2026-12-26"
+  },
+  "/golf/harmony-golf-park.html": {
+    "h": "9018c3da74de",
+    "d": "2026-12-15"
+  },
+  "/golf/heron-lake-golf.html": {
+    "h": "439326612ce0",
+    "d": "2026-12-15"
+  },
+  "/golf/hilltop-valley-golf.html": {
+    "h": "f15365077305",
+    "d": "2026-12-23"
+  },
+  "/golf/hoiana-shores-golf-club.html": {
+    "h": "36db6ac20515",
+    "d": "2026-12-15"
+  },
+  "/golf/kn-golf-links-cam-ranh.html": {
+    "h": "48983b0eb324",
+    "d": "2026-12-21"
+  },
+  "/golf/laguna-golf-lang-co.html": {
+    "h": "7ccaf2d7abc0",
+    "d": "2026-12-15"
+  },
+  "/golf/legend-danang-golf-resort.html": {
+    "h": "5f8ebb695137",
+    "d": "2026-12-15"
+  },
+  "/golf/legend-hill-country-club.html": {
+    "h": "c94511f1970e",
+    "d": "2026-12-15"
+  },
+  "/golf/legend-valley-country-club.html": {
+    "h": "4069a21d934c",
+    "d": "2026-12-15"
+  },
+  "/golf/leman-golf-club.html": {
+    "h": "47b35ef0fd93",
+    "d": "2026-12-27"
+  },
+  "/golf/long-bien-golf-course.html": {
+    "h": "7023d6f376af",
+    "d": "2026-12-26"
+  },
+  "/golf/long-thanh-golf-club.html": {
+    "h": "cb77991735b7",
+    "d": "2026-12-27"
+  },
+  "/golf/montana-golf-course.html": {
+    "h": "cca50ececfae",
+    "d": "2026-12-15"
+  },
+  "/golf/montgomerie-links-vietnam.html": {
+    "h": "2a2c0b867b0a",
+    "d": "2026-12-26"
+  },
+  "/golf/muong-thanh-dien-lam-golf.html": {
+    "h": "659bdf1b3843",
+    "d": "2026-12-15"
+  },
+  "/golf/muong-thanh-xuan-thanh-golf.html": {
+    "h": "4466d8086a69",
+    "d": "2026-12-23"
+  },
+  "/golf/novaworld-phan-thiet-golf.html": {
+    "h": "f7b3d245439e",
+    "d": "2026-12-15"
+  },
+  "/golf/phoenix-golf-resort.html": {
+    "h": "5a622896d94f",
+    "d": "2026-12-15"
+  },
+  "/golf/royal-golf-club-ninh-binh.html": {
+    "h": "58c8a7ddabb4",
+    "d": "2026-12-15"
+  },
+  "/golf/royal-island-golf-villas.html": {
+    "h": "e5a56f4dcd40",
+    "d": "2026-12-15"
+  },
+  "/golf/royal-long-an-golf.html": {
+    "h": "8cd4699ef540",
+    "d": "2026-12-15"
+  },
+  "/golf/ruby-tree-golf.html": {
+    "h": "8f1859c21531",
+    "d": "2026-12-15"
+  },
+  "/golf/sam-tuyen-lam-golf.html": {
+    "h": "5d50ad4c3f04",
+    "d": "2026-12-27"
+  },
+  "/golf/sea-links-golf.html": {
+    "h": "f277f4205e56",
+    "d": "2026-12-15"
+  },
+  "/golf/silk-path-dong-trieu-golf.html": {
+    "h": "b0930268fa70",
+    "d": "2026-12-15"
+  },
+  "/golf/sky-lake-golf.html": {
+    "h": "9afd87384919",
+    "d": "2026-12-15"
+  },
+  "/golf/sonadezi-chau-duc-golf.html": {
+    "h": "4e0f81100b30",
+    "d": "2026-12-15"
+  },
+  "/golf/song-be-golf-resort.html": {
+    "h": "6c538f2eeb03",
+    "d": "2026-12-26"
+  },
+  "/golf/sono-felice-country-club.html": {
+    "h": "75f6d02850af",
+    "d": "2026-12-26"
+  },
+  "/golf/stone-highland-golf-resort.html": {
+    "h": "18722087e638",
+    "d": "2026-12-15"
+  },
+  "/golf/stone-valley-golf-resort.html": {
+    "h": "5edc47891313",
+    "d": "2026-12-26"
+  },
+  "/golf/taekwang-jeongsan-country-club.html": {
+    "h": "48ca3315f1e3",
+    "d": "2026-12-15"
+  },
+  "/golf/tam-dao-golf.html": {
+    "h": "97b6f45ac251",
+    "d": "2026-12-27"
+  },
+  "/golf/tan-son-nhat-golf-course.html": {
+    "h": "0c5e58b0e1e1",
+    "d": "2026-12-26"
+  },
+  "/golf/thanh-lanh-valley-golf.html": {
+    "h": "350d6aa91d1f",
+    "d": "2026-12-26"
+  },
+  "/golf/the-bluffs-grand-ho-tram.html": {
+    "h": "7d91ed236c5f",
+    "d": "2026-12-15"
+  },
+  "/golf/thu-duc-country-club.html": {
+    "h": "bc05d2f90074",
+    "d": "2026-12-26"
+  },
+  "/golf/trang-an-golf-resort.html": {
+    "h": "d4b77bead490",
+    "d": "2026-12-15"
+  },
+  "/golf/tuan-chau-golf.html": {
+    "h": "354a7527d27e",
+    "d": "2026-12-23"
+  },
+  "/golf/twin-doves-golf-club.html": {
+    "h": "a3181c91e854",
+    "d": "2026-12-26"
+  },
+  "/golf/van-lang-empire-golf-club.html": {
+    "h": "016467aa3f66",
+    "d": "2026-12-26"
+  },
+  "/golf/vinpearl-golf-hai-phong.html": {
+    "h": "dddfe15ae039",
+    "d": "2026-12-15"
+  },
+  "/golf/vinpearl-golf-nam-hoi-an.html": {
+    "h": "e34722b0b3d4",
+    "d": "2026-12-15"
+  },
+  "/golf/vinpearl-golf-nha-trang.html": {
+    "h": "1339c051cc25",
+    "d": "2026-12-27"
+  },
+  "/golf/vinpearl-golf-phu-quoc.html": {
+    "h": "16096401284a",
+    "d": "2026-12-26"
+  },
+  "/golf/vung-tau-paradise-golf.html": {
+    "h": "655b3d856d13",
+    "d": "2026-12-27"
+  },
+  "/golf/west-lakes-golf-villas.html": {
+    "h": "8a9d1d39d307",
+    "d": "2026-12-15"
+  },
+  "/guide": {
+    "h": "f9a0daf355c9",
+    "d": "2026-12-27"
+  },
+  "/guide/36-hole-day-transfer-meal-rest-plan.html": {
+    "h": "065a609b835d",
+    "d": "2026-11-11"
+  },
+  "/guide/ba-na-hills-golf-club-night-tee-time-booking.html": {
+    "h": "938c8ab7436f",
+    "d": "2026-11-11"
+  },
+  "/guide/ba-na-hills-october-night-golf-return-transfer-plan.html": {
+    "h": "6aebc70abd33",
+    "d": "2026-12-27"
+  },
+  "/guide/caddie-tip-onsite-cost-separation-check.html": {
+    "h": "0fccf7565345",
+    "d": "2026-12-19"
+  },
+  "/guide/cam-ranh-airport-kn-golf-nha-trang-route-plan.html": {
+    "h": "df253e9fa015",
+    "d": "2026-11-11"
+  },
+  "/guide/da-nang-arrival-day-golf-tee-time.html": {
+    "h": "9056b5129c3d",
+    "d": "2026-12-26"
+  },
+  "/guide/da-nang-golf-club-rental.html": {
+    "h": "7de827c0368a",
+    "d": "2026-12-26"
+  },
+  "/guide/da-nang-golf-locker-room-shower.html": {
+    "h": "6b65a91b8280",
+    "d": "2026-12-26"
+  },
+  "/guide/dalat-golf-2-night-3-day-two-course-schedule.html": {
+    "h": "b52bdb4732d6",
+    "d": "2026-12-27"
+  },
+  "/guide/dalat-golf-bag-storage-consecutive-days.html": {
+    "h": "76b1f4680656",
+    "d": "2026-12-26"
+  },
+  "/guide/dalat-golf-morning-round-outfit.html": {
+    "h": "11e96e19fad5",
+    "d": "2026-12-26"
+  },
+  "/guide/dalat-golf-palace-tuyen-lam-sightseeing.html": {
+    "h": "00ec0c46c61e",
+    "d": "2026-12-26"
+  },
+  "/guide/dalat-tuyen-lam-golf-cart-walking-parents.html": {
+    "h": "172c0f53a65a",
+    "d": "2026-12-27"
+  },
+  "/guide/danang-airport-montgomerie-links-arrival-day-plan.html": {
+    "h": "12b7429c6693",
+    "d": "2026-11-11"
+  },
+  "/guide/danang-bana-hills-child-spectator-cart.html": {
+    "h": "80c12a1498f4",
+    "d": "2026-12-26"
+  },
+  "/guide/danang-early-golf-hotel-breakfast-guide.html": {
+    "h": "7b9bcb5d30a5",
+    "d": "2026-12-14"
+  },
+  "/guide/danang-golf-resort-stay-on-site.html": {
+    "h": "b1def3b284c5",
+    "d": "2026-12-15"
+  },
+  "/guide/danang-golf-trip-sightseeing-five-day-itinerary.html": {
+    "h": "62d4fb681ce7",
+    "d": "2026-12-26"
+  },
+  "/guide/danang-legend-norman-nicklaus-course-differences.html": {
+    "h": "f696e3049ea6",
+    "d": "2026-12-26"
+  },
+  "/guide/dong-nai-golf-courses-compare-long-thanh-emerald.html": {
+    "h": "b7899da21954",
+    "d": "2026-12-26"
+  },
+  "/guide/first-day-flight-tee-time-buffer.html": {
+    "h": "1b83f267169f",
+    "d": "2026-11-11"
+  },
+  "/guide/group-pairing-final-submission-check.html": {
+    "h": "c074ff7e2031",
+    "d": "2026-11-11"
+  },
+  "/guide/haiphong-halong-golf-courses-compare.html": {
+    "h": "940df3f18879",
+    "d": "2026-12-15"
+  },
+  "/guide/hanoi-beginner-golf-course-difficulty.html": {
+    "h": "71c4f67e6941",
+    "d": "2026-12-26"
+  },
+  "/guide/hanoi-business-trip-golf-course.html": {
+    "h": "75e0bfdd0b2f",
+    "d": "2026-12-26"
+  },
+  "/guide/hanoi-golf-club-soc-son-27-holes-airport-guide.html": {
+    "h": "78688aad4211",
+    "d": "2026-12-26"
+  },
+  "/guide/hanoi-golf-korean-speaking-caddie-request.html": {
+    "h": "5c81589b0102",
+    "d": "2026-12-26"
+  },
+  "/guide/hanoi-golf-three-player-join-booking.html": {
+    "h": "50eb65f6dd3e",
+    "d": "2026-12-26"
+  },
+  "/guide/hanoi-golf-trip-my-dinh-hoan-kiem-stay.html": {
+    "h": "4160f593c72a",
+    "d": "2026-12-26"
+  },
+  "/guide/hanoi-kings-island-golf-boat-transfer.html": {
+    "h": "768051f887a8",
+    "d": "2026-12-26"
+  },
+  "/guide/hanoi-noi-bai-airport-nearby-golf-courses.html": {
+    "h": "2f2ea3c02cd8",
+    "d": "2026-12-15"
+  },
+  "/guide/hanoi-winter-golf-best-tee-time.html": {
+    "h": "3baf812df11c",
+    "d": "2026-12-27"
+  },
+  "/guide/harmonie-golf-park-reservation-lani-dani-request.html": {
+    "h": "5fc626b6df71",
+    "d": "2026-12-04"
+  },
+  "/guide/ho-chi-minh-dalat-golf-road-trip.html": {
+    "h": "2ef30c911457",
+    "d": "2026-12-26"
+  },
+  "/guide/ho-chi-minh-golf-airport-pickup-groups.html": {
+    "h": "363f96f0f26e",
+    "d": "2026-12-27"
+  },
+  "/guide/ho-chi-minh-golf-checkin-passport-original.html": {
+    "h": "faf154a611bc",
+    "d": "2026-12-27"
+  },
+  "/guide/ho-chi-minh-golf-transfer-luggage.html": {
+    "h": "e4521a75da76",
+    "d": "2026-12-27"
+  },
+  "/guide/ho-chi-minh-group-golf-vehicle-waiting.html": {
+    "h": "cfce12926ccb",
+    "d": "2026-12-27"
+  },
+  "/guide/ho-chi-minh-independent-golf-course-car-booking.html": {
+    "h": "79d298368cb2",
+    "d": "2026-12-27"
+  },
+  "/guide/hochiminh-36-hole-golf-courses-compare.html": {
+    "h": "06e368850fcc",
+    "d": "2026-12-15"
+  },
+  "/guide/hochiminh-airport-nearest-golf-courses-drive-time.html": {
+    "h": "b8b72dea2fb3",
+    "d": "2026-12-27"
+  },
+  "/guide/hochiminh-beginner-golf-course-easy.html": {
+    "h": "745fe9c104e6",
+    "d": "2026-12-04"
+  },
+  "/guide/hochiminh-golf-2-nights-4-days-itinerary.html": {
+    "h": "7ed49dedf5d5",
+    "d": "2026-12-07"
+  },
+  "/guide/hochiminh-golf-3-nights-5-days-itinerary.html": {
+    "h": "e61f01e52f38",
+    "d": "2026-12-07"
+  },
+  "/guide/hochiminh-golf-4-nights-6-days-itinerary.html": {
+    "h": "f06e56b7a833",
+    "d": "2026-12-07"
+  },
+  "/guide/hochiminh-golf-booking-where-how.html": {
+    "h": "18ebc3e0d3b2",
+    "d": "2026-12-26"
+  },
+  "/guide/hochiminh-golf-caddie-tip-amount.html": {
+    "h": "8ac87f5fc42e",
+    "d": "2026-12-07"
+  },
+  "/guide/hochiminh-golf-club-rental-available.html": {
+    "h": "ae43949761db",
+    "d": "2026-11-27"
+  },
+  "/guide/hochiminh-golf-december-dry-season.html": {
+    "h": "15586235d127",
+    "d": "2026-12-08"
+  },
+  "/guide/hochiminh-golf-december-green-fee-table.html": {
+    "h": "5452d5f14912",
+    "d": "2026-12-27"
+  },
+  "/guide/hochiminh-golf-early-tee-time-departure.html": {
+    "h": "629412341940",
+    "d": "2026-12-04"
+  },
+  "/guide/hochiminh-golf-grab-golf-bag-transfer.html": {
+    "h": "7714d56ef09e",
+    "d": "2026-12-04"
+  },
+  "/guide/hochiminh-golf-heat-tee-time-plan.html": {
+    "h": "995046bf07be",
+    "d": "2026-12-26"
+  },
+  "/guide/hochiminh-night-golf-tan-son-nhat-long-thanh.html": {
+    "h": "ba8d5faf2044",
+    "d": "2026-12-26"
+  },
+  "/guide/hoi-an-golf-courses-for-parents.html": {
+    "h": "68731efc1fb9",
+    "d": "2026-12-26"
+  },
+  "/guide/hoi-an-golf-da-nang-hotel-transfer.html": {
+    "h": "7567a61d8539",
+    "d": "2026-12-26"
+  },
+  "/guide/hoi-an-golf-hotel-pickup-planning.html": {
+    "h": "6e5fabcc82db",
+    "d": "2026-12-26"
+  },
+  "/guide/hoi-an-golf-old-town-itinerary.html": {
+    "h": "5207740d397f",
+    "d": "2026-12-26"
+  },
+  "/guide/hoiana-golf-family-non-golfer-plan.html": {
+    "h": "47d1c6e2e6c8",
+    "d": "2026-11-28"
+  },
+  "/guide/hoiana-shores-golf-group-over-eight-booking.html": {
+    "h": "ddd92cad017d",
+    "d": "2026-12-04"
+  },
+  "/guide/hoiana-shores-group-golf-stay-transport-plan.html": {
+    "h": "c38da8a49a55",
+    "d": "2026-11-28"
+  },
+  "/guide/kings-island-booking-window-player-limit-check.html": {
+    "h": "2fc6a4042af6",
+    "d": "2026-12-04"
+  },
+  "/guide/kn-golf-links-cam-ranh-18-27-hole-booking-check.html": {
+    "h": "8d413186e968",
+    "d": "2026-12-04"
+  },
+  "/guide/kn-golf-links-cam-ranh-2026-price-included-check.html": {
+    "h": "e1af6f735ffc",
+    "d": "2026-11-11"
+  },
+  "/guide/laguna-lang-co-1-to-8-player-cancellation-deadline.html": {
+    "h": "82148636bf82",
+    "d": "2026-11-28"
+  },
+  "/guide/laguna-lang-co-fairway-cart-permitted-holes-2026.html": {
+    "h": "89c5acbe6eed",
+    "d": "2026-11-11"
+  },
+  "/guide/laguna-lang-co-golf-airport-hue-route-plan.html": {
+    "h": "c3ad0349d341",
+    "d": "2026-11-11"
+  },
+  "/guide/leman-27-36-hole-day-plan.html": {
+    "h": "ffd3a674e9ca",
+    "d": "2026-11-11"
+  },
+  "/guide/lien-khuong-airport-sam-tuyen-lam-golf-route-plan.html": {
+    "h": "4947df098aee",
+    "d": "2026-12-27"
+  },
+  "/guide/long-bien-golf-course-night-round-booking.html": {
+    "h": "23701afe801b",
+    "d": "2026-11-11"
+  },
+  "/guide/long-thanh-golf-club-arrival-day-route-plan.html": {
+    "h": "ceff7e8c3455",
+    "d": "2026-11-11"
+  },
+  "/guide/long-thanh-golf-club-price-lake-hill-check.html": {
+    "h": "2061f49a911a",
+    "d": "2026-12-19"
+  },
+  "/guide/montgomerie-links-agent-voucher-checkin-visitor-rate.html": {
+    "h": "6c7c599452ec",
+    "d": "2026-12-19"
+  },
+  "/guide/montgomerie-links-vietnam-tee-time-dress-code-booking.html": {
+    "h": "4bfb95fae50f",
+    "d": "2026-11-11"
+  },
+  "/guide/multi-city-transfer-day-plan.html": {
+    "h": "dbda5c0f2801",
+    "d": "2026-11-11"
+  },
+  "/guide/multi-course-consecutive-round-transfer-plan.html": {
+    "h": "407c3237f66a",
+    "d": "2026-11-11"
+  },
+  "/guide/nha-trang-cam-ranh-golf-course-order.html": {
+    "h": "e38117483708",
+    "d": "2026-12-25"
+  },
+  "/guide/nha-trang-golf-city-dinner.html": {
+    "h": "9983dae869fc",
+    "d": "2026-12-26"
+  },
+  "/guide/nha-trang-golf-hotel-transfer-luggage-storage.html": {
+    "h": "b7f04cfef27b",
+    "d": "2026-12-26"
+  },
+  "/guide/nha-trang-golf-island-hopping-schedule.html": {
+    "h": "7a44aa34f977",
+    "d": "2026-12-26"
+  },
+  "/guide/nha-trang-golf-stay-area-cam-ranh-city-island.html": {
+    "h": "a5c1e727b347",
+    "d": "2026-12-26"
+  },
+  "/guide/nha-trang-island-golf-group-transfer-plan.html": {
+    "h": "37e2982557d5",
+    "d": "2026-11-11"
+  },
+  "/guide/nha-trang-vinpearl-golf-bag-pier-check-in.html": {
+    "h": "2b24f7fe93ff",
+    "d": "2026-12-27"
+  },
+  "/guide/phu-quoc-golf-airport-vehicle-size.html": {
+    "h": "262eab9cf91b",
+    "d": "2026-12-27"
+  },
+  "/guide/phu-quoc-golf-stay-north-south.html": {
+    "h": "f29ecc56814c",
+    "d": "2026-12-26"
+  },
+  "/guide/phu-quoc-parents-golf-stay.html": {
+    "h": "7dc395b3d30b",
+    "d": "2026-12-26"
+  },
+  "/guide/phu-quoc-two-golf-courses-itinerary.html": {
+    "h": "08b254aa1b21",
+    "d": "2026-12-26"
+  },
+  "/guide/phu-quoc-vinpearl-golf-non-resort-guests.html": {
+    "h": "13c3ae7847ca",
+    "d": "2026-12-26"
+  },
+  "/guide/phu-quoc-vinpearl-golf-vinwonders-schedule.html": {
+    "h": "7b3670f294f0",
+    "d": "2026-12-26"
+  },
+  "/guide/phu-quoc-vinpearl-stay-play-2026-room-round-transfer-plan.html": {
+    "h": "1023bf8fb1b7",
+    "d": "2026-11-28"
+  },
+  "/guide/player-name-handicap-submission-check.html": {
+    "h": "6f97da340134",
+    "d": "2026-11-11"
+  },
+  "/guide/quote-change-fee-check.html": {
+    "h": "324cdb04ed86",
+    "d": "2026-11-11"
+  },
+  "/guide/quote-currency-exchange-payment-check.html": {
+    "h": "a4ee1193983d",
+    "d": "2026-11-11"
+  },
+  "/guide/rental-club-shoes-deposit-cost-check.html": {
+    "h": "71b5d7cf58f2",
+    "d": "2026-12-03"
+  },
+  "/guide/round-next-day-flight-transfer-plan.html": {
+    "h": "9004f3a68a2e",
+    "d": "2026-11-11"
+  },
+  "/guide/royal-long-an-27-hole-hochiminh-day-trip-plan.html": {
+    "h": "8916982986c0",
+    "d": "2026-12-04"
+  },
+  "/guide/royal-long-an-free-hcm-shuttle-booking-check.html": {
+    "h": "c0927568e227",
+    "d": "2026-12-04"
+  },
+  "/guide/sky-lake-online-booking-48-hour-confirmation-call.html": {
+    "h": "a9198e3481e6",
+    "d": "2026-11-12"
+  },
+  "/guide/song-be-dong-nai-27-hole-day-plan.html": {
+    "h": "f42cddfdede3",
+    "d": "2026-12-26"
+  },
+  "/guide/sono-felice-haiphong-songgia-sonobelle-name-guide.html": {
+    "h": "eb29aef68346",
+    "d": "2026-12-26"
+  },
+  "/guide/tam-dao-golf-27-36-hole-fee-formula-2026.html": {
+    "h": "99999bafa45d",
+    "d": "2026-12-19"
+  },
+  "/guide/tam-dao-golf-booking-tee-time-pairing-check.html": {
+    "h": "272971526429",
+    "d": "2026-12-01"
+  },
+  "/guide/tam-dao-noi-bai-airport-tee-time-transfer-plan.html": {
+    "h": "19ded7fe962c",
+    "d": "2026-12-04"
+  },
+  "/guide/tan-son-nhat-golf-booking-flight-time-check.html": {
+    "h": "d40cfdd470d6",
+    "d": "2026-11-11"
+  },
+  "/guide/tan-son-nhat-golf-course-how-to-get-there.html": {
+    "h": "c593dbd13230",
+    "d": "2026-12-07"
+  },
+  "/guide/tee-time-change-cancellation-deadline-check.html": {
+    "h": "a394dd75fcbe",
+    "d": "2026-11-11"
+  },
+  "/guide/tee-time-confirmation-course-name-check.html": {
+    "h": "8ccb5acc2bee",
+    "d": "2026-11-11"
+  },
+  "/guide/thanh-lanh-hanoi-day-trip-address-route-check.html": {
+    "h": "17a8e11d6def",
+    "d": "2026-11-12"
+  },
+  "/guide/the-bluffs-ho-tram-stay-play-1-night-golf-plan.html": {
+    "h": "5a4f67fd9bab",
+    "d": "2026-12-04"
+  },
+  "/guide/the-bluffs-ho-tram-two-player-pairing-policy.html": {
+    "h": "1f9e18a43b91",
+    "d": "2026-12-04"
+  },
+  "/guide/twin-doves-golf-club-price-included-check.html": {
+    "h": "98733bb826a8",
+    "d": "2026-12-19"
+  },
+  "/guide/twin-doves-hochiminh-day-trip-18-27-hole-plan.html": {
+    "h": "b75a291c6d1d",
+    "d": "2026-12-04"
+  },
+  "/guide/vietnam-golf-booking-korea-vietnam-local-time.html": {
+    "h": "1818f14bb82a",
+    "d": "2026-11-11"
+  },
+  "/guide/vietnam-golf-cancellation-fees-check.html": {
+    "h": "aae42b9cddc8",
+    "d": "2026-11-28"
+  },
+  "/guide/vietnam-golf-club-airline-baggage-checklist.html": {
+    "h": "909e99f3675b",
+    "d": "2026-11-11"
+  },
+  "/guide/vietnam-golf-course-ranking-google-reviews.html": {
+    "h": "3b997251335e",
+    "d": "2026-11-30"
+  },
+  "/guide/vietnam-golf-regions-compare-airport-courses.html": {
+    "h": "7e4e217b457c",
+    "d": "2026-12-15"
+  },
+  "/guide/vietnam-golf-weather-contingency-plan.html": {
+    "h": "3eed5738c62e",
+    "d": "2026-11-11"
+  },
+  "/guide/vinclub-golf-october-2026-member-booking-check.html": {
+    "h": "c43a490e7b87",
+    "d": "2026-12-27"
+  },
+  "/guide/vinpearl-golf-fit-deposit-payment-confirmation.html": {
+    "h": "a62edcdbaef9",
+    "d": "2026-12-04"
+  },
+  "/guide/vinpearl-golf-group-minimum-guests-deposit-settlement.html": {
+    "h": "7fad6063aff3",
+    "d": "2026-12-04"
+  },
+  "/guide/vinpearl-golf-hai-phong-2026-price-check.html": {
+    "h": "b2b92a555f22",
+    "d": "2026-12-19"
+  },
+  "/guide/vinpearl-golf-online-request-confirmation-check.html": {
+    "h": "888848e02039",
+    "d": "2026-11-11"
+  },
+  "/guide/vinpearl-leman-27-hole-rate-formula-2026.html": {
+    "h": "b23a6649bab6",
+    "d": "2026-12-19"
+  },
+  "/guide/vinpearl-nam-hoi-an-tee-time-arrival-check.html": {
+    "h": "bc6d9c4caa99",
+    "d": "2026-11-11"
+  },
+  "/guide/vinpearl-nha-trang-9-27-36-hole-rates-2026.html": {
+    "h": "9618cc0e1fcb",
+    "d": "2026-11-11"
+  },
+  "/guide/vinpearl-phu-quoc-arrival-day-3pm-tee-window.html": {
+    "h": "2fdc32463577",
+    "d": "2026-12-04"
+  },
+  "/guide/vinpearl-resort-nha-trang-pier.html": {
+    "h": "a8c8994c9d3c",
+    "d": "2026-12-21"
+  },
+  "/guide/waitlist-confirmation-check.html": {
+    "h": "0a17e575f276",
+    "d": "2026-11-11"
+  },
+  "/guide/weekend-holiday-time-rate-check.html": {
+    "h": "80026299a825",
+    "d": "2026-12-19"
+  },
+  "/guide/west-lakes-hochiminh-address-pin-transfer-plan.html": {
+    "h": "17b3eb1bba00",
+    "d": "2026-12-04"
+  },
+  "/map": {
+    "h": "f6834d72bbf3",
+    "d": "2026-12-26"
+  },
+  "/regions": {
+    "h": "d7984bb4450b",
+    "d": "2026-12-27"
+  },
+  "/regions/dalat.html": {
+    "h": "dc80c7dce7a2",
+    "d": "2026-12-21"
+  },
+  "/regions/danang.html": {
+    "h": "540020283a3a",
+    "d": "2026-12-27"
+  },
+  "/regions/hanoi.html": {
+    "h": "666023f6197e",
+    "d": "2026-12-27"
+  },
+  "/regions/hochiminh.html": {
+    "h": "cdef6a639404",
+    "d": "2026-12-27"
+  },
+  "/regions/nhatrang.html": {
+    "h": "8ca0ab7e3249",
+    "d": "2026-12-26"
+  },
+  "/regions/phuquoc.html": {
+    "h": "c73000dc555f",
+    "d": "2026-12-27"
+  },
+  "/regions/vungtau.html": {
+    "h": "823cece11b9e",
+    "d": "2026-12-27"
+  },
+  "/rent": {
+    "h": "e36c5f0cc199",
+    "d": "2026-12-27"
+  },
+  "/rent/16-seater.html": {
+    "h": "4b64df51365f",
+    "d": "2026-11-27"
+  },
+  "/rent/7-seater.html": {
+    "h": "6c873812b1ab",
+    "d": "2026-11-27"
+  },
+  "/rent/cangio-day-trip.html": {
+    "h": "a36d80c10fe5",
+    "d": "2026-12-04"
+  },
+  "/rent/city-full-day.html": {
+    "h": "baceede1a55c",
+    "d": "2026-11-20"
+  },
+  "/rent/city-half-day.html": {
+    "h": "3fc359bd39a8",
+    "d": "2026-11-27"
+  },
+  "/rent/family-luggage.html": {
+    "h": "293d53c2b91a",
+    "d": "2026-11-27"
+  },
+  "/rent/golf-dong-nai-golf-resort.html": {
+    "h": "bc589378c076",
+    "d": "2026-11-30"
+  },
+  "/rent/golf-harmony-golf-park.html": {
+    "h": "9382c345fc49",
+    "d": "2026-11-30"
+  },
+  "/rent/golf-leman-golf-club.html": {
+    "h": "29df4baa2b0c",
+    "d": "2026-11-30"
+  },
+  "/rent/golf-long-thanh-golf-club.html": {
+    "h": "730a6a84a3ba",
+    "d": "2026-12-10"
+  },
+  "/rent/golf-royal-island-golf-villas.html": {
+    "h": "c008c732df27",
+    "d": "2026-11-30"
+  },
+  "/rent/golf-royal-long-an-golf.html": {
+    "h": "5030f1736e20",
+    "d": "2026-11-30"
+  },
+  "/rent/golf-sonadezi-chau-duc-golf.html": {
+    "h": "f9f9550187e3",
+    "d": "2026-12-03"
+  },
+  "/rent/golf-song-be-golf-resort.html": {
+    "h": "099f5c0ea798",
+    "d": "2026-11-30"
+  },
+  "/rent/golf-taekwang-jeongsan-country-club.html": {
+    "h": "a6b8fa99e7f4",
+    "d": "2026-11-30"
+  },
+  "/rent/golf-tan-son-nhat-golf-course.html": {
+    "h": "a4cd4db73063",
+    "d": "2026-12-10"
+  },
+  "/rent/golf-the-bluffs-grand-ho-tram.html": {
+    "h": "18adfc217cb2",
+    "d": "2026-12-03"
+  },
+  "/rent/golf-thu-duc-country-club.html": {
+    "h": "5d0ef1bc6f60",
+    "d": "2026-11-30"
+  },
+  "/rent/golf-transfer.html": {
+    "h": "76b28fade0d8",
+    "d": "2026-12-27"
+  },
+  "/rent/golf-twin-doves-golf-club.html": {
+    "h": "8c7ca7c6464a",
+    "d": "2026-11-30"
+  },
+  "/rent/golf-vung-tau-paradise-golf.html": {
+    "h": "2104a3968427",
+    "d": "2026-12-03"
+  },
+  "/rent/golf-west-lakes-golf-villas.html": {
+    "h": "c916dc498513",
+    "d": "2026-12-10"
+  },
+  "/rent/group-bus.html": {
+    "h": "e4d9c69ca8de",
+    "d": "2026-11-20"
+  },
+  "/rent/limousine-van.html": {
+    "h": "893cea29140c",
+    "d": "2026-12-03"
+  },
+  "/rent/muine-day-trip.html": {
+    "h": "bbcc935af2d7",
+    "d": "2026-12-04"
+  },
+  "/rent/vungtau-day-trip.html": {
+    "h": "c23df14339cc",
+    "d": "2026-12-04"
+  },
+  "/services": {
+    "h": "a55f68bc488d",
+    "d": "2026-12-26"
+  },
+  "/services/apartments.html": {
+    "h": "1ecad92fa105",
+    "d": "2026-11-20"
+  },
+  "/services/vehicle.html": {
+    "h": "85fed0f5da7e",
+    "d": "2026-11-27"
+  },
+  "/services/villas.html": {
+    "h": "8507f3da7428",
+    "d": "2026-11-20"
+  },
+  "/source-policy.html": {
+    "h": "1cbc0fcc54be",
+    "d": "2026-12-19"
+  }
 }

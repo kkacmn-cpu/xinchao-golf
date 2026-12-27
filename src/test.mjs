@@ -166,12 +166,11 @@ if (/consult-dialog|consult-form|js-consult/.test(script)) failures.push("상담
 // + data-one-tap 클립보드가 막힌 브라우저용 대체 복사(execCommand, 2026-11-27 골프 일정 바로 짜기 독립 확인)
 if (count(script, /navigator\.clipboard\.writeText\(/g) !== 5 || !script.includes('querySelectorAll("[data-one-tap]")') || !script.includes("window.golfTrip") || count(script, /document\.execCommand\(/g) !== 3 || count(script, /copyPrepSummary\(/g) !== 1 || !script.includes('document.querySelector(".quick-quote")')) failures.push("클립보드 복사는 상담 준비표 요약과 빠른 견적 카드 두 곳에서만 써야 함");
 const home = await readFile(path.join(dist, "index.html"), "utf8");
-for (const required of ["id=\"home-prep-form\"", "name=\"region\"", "name=\"date\"", "name=\"people\"", "name=\"purpose\"", "id=\"home-prep-result\"", "id=\"home-prep-candidates\"", "id=\"home-prep-copy-status\""]) {
-  if (!home.includes(required)) failures.push(`홈 상담 준비표 누락: ${required}`);
-}
-if (!home.includes("예약 가능 여부·티오프·가격은 확정 정보가 아닙니다")) failures.push("홈 상담 준비표의 미확정 조건 안내 누락");
-if (!home.includes(`id="home-prep-continue" href="#home-cta"`) || !home.includes('id="home-cta"')) failures.push("홈 상담 준비표의 끝 카톡 문의 연결 누락");
-{ const contact = (home.match(/href="(?:https:\/\/pf\.kakao\.com[^"]*|\/go\/[^"]*)"/g) || []).length; if (contact > 3) failures.push(`홈 카톡 연락 링크 ${contact}개(3개 이하여야 함)`); }
+// 12-27 SITE-FIX-1227-GOLF ㉤(대표님 18:38 '사이트 효과 없음'): 홈 날짜·인원 칸은 맨 위 묶음 견적(#combo) 하나, 일정 짜기 단추는 카톡으로 바로.
+if (home.includes('id="home-prep-form"')) failures.push("홈 1분 상담 준비표가 남음(날짜·인원 칸은 #combo 하나)");
+if ((home.match(/type="date"/g) || []).length !== 1 || !home.includes('id="combo"')) failures.push("홈 날짜 칸이 하나가 아님");
+if (!home.includes('id="plan-go" href="/go/quick-golf?from=plan"')) failures.push("홈 일정 짜기 단추가 카톡으로 바로 가지 않음");
+{ const contact = (home.match(/href="(?:https:\/\/pf\.kakao\.com[^"]*|\/go\/[^"]*)"/g) || []).length; if (contact > 4) failures.push(`홈 카톡 연락 링크 ${contact}개(4개 이하여야 함 — 12-27 ㉤ 일정 짜기 단추 1개 더함)`); }
 for (const relative of ["css/site.css", "js/site.js"]) {
   const version = createHash("sha256").update(await readFile(path.join(root, "public/assets", relative))).digest("hex").slice(0, 12);
   if (!home.includes(`/assets/${relative}?v=${version}`)) failures.push(`브라우저 캐시 우회용 콘텐츠 버전 누락: ${relative}`);
