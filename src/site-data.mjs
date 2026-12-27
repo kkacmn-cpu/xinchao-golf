@@ -183,6 +183,9 @@ export const courses = [
     location: "동나이 롱탄",
     holes: "36홀",
     access: "호치민에서 당일 이동하기 좋은 편",
+    // 12-27 총괄 5칸(G3): 검색어 "롱탄 골프장 예약"에 맞춘 h1·첫 문장(카드·스키마의 summary는 그대로).
+    h1: "롱탄 골프장 예약: 힐·레이크 36홀",
+    heroLead: "롱탄 골프장은 힐 18홀과 레이크 18홀, 모두 36홀이고 떤선녓 공항에서 차로 약 45~70분입니다. 예약은 날짜, 인원, 원하는 코스를 카톡으로 보내 주시면 티오프를 확인해 드려요.",
     image: "courses/golf-long-thanh-golf-club-1.webp",
     gallery: ["courses/golf-long-thanh-golf-club-2.webp", "courses/golf-long-thanh-golf-club-3.webp", "course-long-thanh.webp"],
     summary: "힐 18홀과 레이크 18홀을 갖춘 골프장입니다. 원하는 코스와 이용 홀 수를 나누어 상담합니다.",
