@@ -466,6 +466,8 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
   }
   // 붕따우 글을 붕따우 게시판에 모아도 호치민 게시판에서는 빠지지 않는다.
   const hcmBoard = await readFile(path.join(dist, "regions/hochiminh.html"), "utf8");
+  const hcmStay = hcmBoard.match(/id="region-stay"[\s\S]*?<\/section>/)?.[0] || "";
+  if (!/탄손넛 골프코스<\/a><\/th><td[^>]*><strong>1군 시내 약 8km/.test(hcmStay) || /레만[^<]*<\/a>|웨스트레이크[^<]*<\/a>/.test(hcmStay)) failures.push("regions/hochiminh.html: 골프장별 가까운 숙소 동네 표가 없거나 위치가 확실하지 않은 골프장 거리를 적음");
   const vtBoard = await readFile(path.join(dist, "regions/vungtau.html"), "utf8");
   for (const href of ["/blog/the-bluffs-grand-ho-tram-golf-booking-guide.html"]) {
     if (!hcmBoard.includes(`href="${href}"`)) failures.push(`호치민 게시판에서 글이 빠짐: ${href}`);
