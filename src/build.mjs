@@ -1038,7 +1038,7 @@ const regionHubs = {
   danang: {
     // 첫 문장은 답으로(12-26 총괄, 시간은 site-data의 drive와 같게). 12-27 총괄 5칸(G5): 손님 검색어 "다낭 골프장 예약"에 맞춘 h1·첫 문장·묻는 소제목·표 칸.
     // 7곳 가운데 랑꼬·골든 샌즈는 후에 쪽이라 "다낭·호이안·후에 쪽". 템플릿이 뒤에 " 숙소와 차량도 함께 맞춥니다."를 붙인다.
-    answer: "다낭 공항에서 20~30분이면 몽고메리와 레전드 다낭에 닿아 도착한 날에도 칠 수 있습니다. 다낭·호이안·후에 쪽에서 모두 7곳을 예약합니다.",
+    answer: "다낭 공항에서 20~30분이면 몽고메리와 레전드 다낭에 닿아 도착한 날 치기 좋습니다. 다낭·호이안·후에 쪽에서 모두 7곳을 예약합니다.",
     // 12-27 첫 검수(스킬 정비): 검색 제목이 나트랑·푸꾸옥과 같은 틀이라 다낭만의 제목.
     title: "다낭 골프장 예약 — 도착한 날 몽고메리·레전드, 밤엔 바나힐스",
     h1: "다낭 골프장 예약: 도착한 날 칠 곳과 야간 라운드",
@@ -1167,7 +1167,7 @@ function regionHubPage(board) {
       <section class="guide-group dn-car" id="dn-car"><h2>${hub.carTitle}</h2><p>${hub.carLead}</p><div class="dn-cars">${hub.cars.map((c) => `<article class="dn-car-item"><img src="/assets/images/${c.img}" width="1200" height="900" loading="lazy" decoding="async" alt="${c.title} 차량"><h3>${c.title}</h3><p>${c.text}</p></article>`).join("")}</div><p><a class="text-link" href="/rent">상황별 차량 보기 →</a></p></section>
       <section class="guide-group course-guide" id="region-plans"><h2>${hub.short} 골프 일정 예시</h2><div class="dn-plans">${hub.plans.map(([name, days]) => `<article><h3>${name}</h3><ol>${days.map((day) => `<li>${day}</li>`).join("")}</ol></article>`).join("")}</div><p>항공편·인원에 맞춰 골프장 순서와 티오프를 바꿔 드립니다. 위 일정은 예시입니다.</p></section>
       <section class="guide-group course-guide" id="region-price"><h2>${hub.short} 골프 요금 안내</h2><p>${escapeHtml(pricingSummary)}</p><p>${escapeHtml(pricing.split)} 골프·숙소·차량을 함께 물으시면 한 장의 견적으로 받아 볼 수 있습니다.</p></section>
-      <section class="guide-group course-guide" id="region-booking"><h2>${hub.bookTitle || `${hub.short} 골프 예약 순서`}</h2><ol><li>날짜·인원·희망 골프장(또는 "추천")·숙소 종류를 카카오톡으로 보냅니다.</li><li>가능한 티타임과 숙소·차량, 포함 조건이 적힌 견적을 받습니다.</li><li>입금 후 예약이 확정되면 바우처를 받습니다.</li></ol><p>${escapeHtml(pricing.howTo)} ${escapeHtml(pricing.reply)}</p>${hub.ask ? teeAskBox(...hub.ask) : ""}${hub.bookFacts ? bookFactsHtml(hub.short, hub.bookFacts) : ""}</section>
+      <section class="guide-group course-guide" id="region-booking"><h2>${hub.bookTitle || `${hub.short} 골프 예약 순서`}</h2><ol><li>날짜·인원·희망 골프장(또는 "추천")·숙소 종류를 카카오톡으로 보냅니다.</li><li>가능한 티타임과 숙소·차량, 포함 조건이 적힌 견적을 받습니다.</li><li>입금 후 예약이 확정되면 바우처를 받습니다.</li></ol><p>${escapeHtml(pricing.howTo)} ${escapeHtml(pricing.reply)}</p>${hub.bookFacts ? bookFactsHtml(hub.short, hub.bookFacts) : ""}</section>
       <section class="guide-group dn-faq" id="dn-faq"><h2>${hub.short} 골프 자주 묻는 질문</h2>${hub.faq.map(([q, a]) => `<details><summary>${escapeHtml(q)}</summary><p>${escapeHtml(a)}</p></details>`).join("")}</section>
       <section class="guide-group"><h2>${board.name} 골프 글 <span>${items.length}</span></h2>${items.length ? `<ul class="guide-list">${items.map((item) => `<li><a href="${item.href}"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.text || "")}</span></a></li>`).join("")}</ul>` : ""}</section>
       <section class="guide-group"><h2>다른 지역 골프</h2><div class="guide-jump">${others}</div></section>
