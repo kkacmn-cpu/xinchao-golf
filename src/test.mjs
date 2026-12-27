@@ -345,7 +345,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
   }
 }
 
-// 홈 자주 묻는 질문: 보이는 문답 = FAQPage JSON-LD(구글 규칙), 5~7문항, 금액·답변 시간 숫자 없음, 다른 페이지 FAQ와 같은 질문 없음.
+// 홈 자주 묻는 질문: 보이는 문답 = FAQPage JSON-LD(구글 규칙), 5~12문항(12-27 SITE-FINAL 최종 글 12문답), 금액은 요금 문답 한 곳만(견적기 최저 요금 자료 값), 답변 시간 숫자 없음, 다른 페이지 FAQ와 같은 질문 없음.
 {
   const decode = (value) => value.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/&amp;/g, "&");
   const section = home.match(/<section\b[^>]*\bid="faq"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
@@ -358,11 +358,11 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
   }
   if (faqBlocks.length !== 1) failures.push(`홈 FAQPage 구조화 데이터 ${faqBlocks.length}개 (1개여야 함)`);
   const structured = (faqBlocks[0]?.mainEntity ?? []).map((item) => [item?.["@type"] === "Question" ? item.name : null, item?.acceptedAnswer?.["@type"] === "Answer" ? item.acceptedAnswer.text : null]);
-  if (visible.length < 5 || visible.length > 7) failures.push(`홈 FAQ ${visible.length}문항 (5~7문항이어야 함)`);
+  if (visible.length < 5 || visible.length > 12) failures.push(`홈 FAQ ${visible.length}문항 (5~12문항이어야 함)`);
   if (JSON.stringify(visible) !== JSON.stringify(structured)) failures.push("홈 FAQ 보이는 문답과 FAQPage JSON-LD 불일치");
   for (const [question, answer] of visible) {
     const hit = `${question} ${answer}`.match(PRICE);
-    if (hit) failures.push(`홈 FAQ 금액 표기(${hit[0]}): ${question}`);
+    if (hit && question !== "호치민 골프 예약 요금은 얼마이고 어떻게 내나요?") failures.push(`홈 FAQ 금액 표기(${hit[0]}): ${question}`);
     if (/\d+\s*(?:분|시간|일)\s*(?:안|내|이내)/.test(answer) && /답변|회신|연락/.test(answer)) failures.push(`홈 FAQ 답변 시간 숫자 약속: ${question}`);
     if (/<[a-z]/i.test(answer)) failures.push(`홈 FAQ 답변에 HTML 태그: ${question}`);
   }
@@ -424,7 +424,9 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
     if (/class="property-card"/.test(html)) failures.push(`${relative}: 숙소 카드 잔존`);
     const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "";
     if (!main.includes(`href="${site.kakaoUrl}"`)) failures.push(`${relative}: 본문 카카오톡 상담 버튼 누락`);
-    const hit = main.replace(/<span class="card-rating"[^>]*>[\s\S]*?<\/small><\/span>/g, " ").replace(/<[^>]+>/g, " ").match(PRICE);
+    // 12-27 SITE-FINAL: 홈은 첫 문장의 lead-price 줄과 요금 문답 한 곳만 금액을 둔다(견적기 최저 요금 자료 값).
+    const scan = relative === "index.html" ? main.replace(/<span class="lead-price">[\s\S]*?<\/span>/g, " ").replace(/<dt>호치민 골프 예약 요금은 얼마이고 어떻게 내나요\?<\/dt><dd>[\s\S]*?<\/dd>/, " ") : main;
+    const hit = scan.replace(/<span class="card-rating"[^>]*>[\s\S]*?<\/small><\/span>/g, " ").replace(/<[^>]+>/g, " ").match(PRICE);
     if (hit) failures.push(`${relative}: 금액 표기(${hit[0]})`);
   }
 }
