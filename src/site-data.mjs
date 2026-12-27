@@ -185,6 +185,9 @@ export const courses = [
     location: "동나이 롱탄",
     holes: "36홀",
     access: "호치민에서 당일 이동하기 좋은 편",
+    // 12-27 총괄 5칸(G3): 검색어 "롱탄 골프장 예약"에 맞춘 h1·첫 문장(카드·스키마의 summary는 그대로).
+    h1: "롱탄 골프장 예약: 힐·레이크 36홀",
+    heroLead: "롱탄 골프장은 힐 18홀과 레이크 18홀, 모두 36홀이고 떤선녓 공항에서 차로 약 45~70분입니다. 예약은 날짜, 인원, 원하는 코스를 카톡으로 보내 주시면 티오프를 확인해 드려요.",
     image: "courses/golf-long-thanh-golf-club-1.webp",
     gallery: ["courses/golf-long-thanh-golf-club-2.webp", "courses/golf-long-thanh-golf-club-3.webp", "course-long-thanh.webp"],
     summary: "힐 18홀과 레이크 18홀을 갖춘 골프장입니다. 원하는 코스와 이용 홀 수를 나누어 상담합니다.",
@@ -575,7 +578,8 @@ export const courses = [
     access: "나트랑 선착장에서 케이블카나 배로 섬에 들어감",
     drive: "70~90분",
     driveKm: "차량 약 35~40km + 바다 건너기",
-    driveNote: "차량으로 나트랑 빈펄 선착장까지 40~50분, 케이블카나 배로 10~15분, 섬 안 셔틀까지 합친 시간입니다.",
+    // 12-27 총괄PC(매뉴얼 1:1 찾음): 선착장 안내 가이드(빈펄 공식 안내 12-21)와 같은 깜란 공항 출발이라 그 값(45~60분)으로 맞춤.
+    driveNote: "깜란 국제공항에서 차량으로 나트랑 빈펄 선착장(꺼우다 항)까지 45~60분, 케이블카나 배로 10~15분, 섬 안 셔틀까지 합친 시간입니다.",
     // 첫 사진: 회사 골프 영상 캡처(구글 드라이브 GOLF_NEW G-48.mp4 24초, 대표님 확인: 회사 사용 가능, 【공통】 이미지 11-21). 이전 첫 사진은 갤러리 첫 장으로.
     image: "courses/golf-vinpearl-golf-nha-trang-video.webp",
     photoSource: "회사 골프 영상 캡처(구글 드라이브 GOLF_NEW G-48.mp4 24초, 대표님 확인: 회사 사용 가능, 【공통】 이미지 11-21)",
