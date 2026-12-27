@@ -242,7 +242,7 @@ function footer(pathname = "") {
   return `
     <footer class="site-footer">
       <div class="shell footer-grid">
-        <div><strong>${site.name}</strong><p>베트남 골프장·차량·숙소 한국어 상담</p><p>상담 채널: 카카오톡 「신짜오베트남 골프예약」</p><p class="footer-company">운영: 베트남 현지 법인 NURIGO CO., LTD · 사업자번호(MST) 0319810922 · 2026-11-26 호치민시 등록</p><p class="footer-sister">골프 숙소(자매 사이트): <a href="https://hochiminhpoolvilla.com/" target="_blank" rel="noopener">호치민 풀빌라</a> · <a href="https://hochiminhpoolvilla.com/collection/hochiminh-golf-group-pool-villa.html" target="_blank" rel="noopener">골프 단체 풀빌라</a> · <a href="https://hochiminhpoolvilla.com/collection/hochiminh-golf-near-pool-villa.html" target="_blank" rel="noopener">골프장 가까운 풀빌라</a> · <a href="https://hochiminhpoolvilla.com/collection/hochiminh-group-10-pool-villa.html" target="_blank" rel="noopener">10명 단체 풀빌라</a></p></div>
+        <div><strong>${site.name}</strong><p>베트남 골프장·차량·숙소 한국어 상담</p><p>상담 채널: 카카오톡 「${site.name}」</p><p class="footer-company">운영: 베트남 현지 법인 NURIGO CO., LTD · 사업자번호(MST) 0319810922</p><p class="footer-sister">골프 숙소(자매 사이트): <a href="https://hochiminhpoolvilla.com/" target="_blank" rel="noopener">호치민 풀빌라</a> · <a href="https://hochiminhpoolvilla.com/collection/hochiminh-golf-group-pool-villa.html" target="_blank" rel="noopener">골프 단체 풀빌라</a> · <a href="https://hochiminhpoolvilla.com/collection/hochiminh-golf-near-pool-villa.html" target="_blank" rel="noopener">골프장 가까운 풀빌라</a> · <a href="https://hochiminhpoolvilla.com/collection/hochiminh-group-10-pool-villa.html" target="_blank" rel="noopener">10명 단체 풀빌라</a></p></div>
         <div><p>홈페이지에서는 상품을 판매하거나 결제받지 않습니다.</p><p><a href="/faq.html">자주 묻는 질문</a> · <a href="/about.html">브랜드 소개</a> · <a href="/editorial-policy.html">편집 원칙</a> · <a href="/source-policy.html">출처 원칙</a></p></div>
       </div>
       <div class="shell copyright">© ${new Date().getFullYear()} ${site.englishName}. All rights reserved.</div>
@@ -254,7 +254,7 @@ function footer(pathname = "") {
 }
 
 // 믿음 칸(한 줄, 2026-11-22 대표님 "보완"): 첫 화면 아래와 골프장 상세 맨 아래. 가격·묶음상품 표현 없음.
-const trustLine = (href = "/#ops") => `<div class="trust-line" aria-label="운영 안내"><span>🏢 운영 신짜오</span><span>📍 호치민 현지 사무실</span><span>💬 카톡 ID kkacmn</span><a href="/#ops">📱 실제 운영 화면</a></div>`.replace('href="/#ops"', `href="${href}"`);
+const trustLine = (href = "/#ops") => `<div class="trust-line" aria-label="운영 안내"><span>🏢 운영 ${site.name}</span><span>📍 호치민 현지 사무실</span><span>💬 카카오톡 한국어 상담</span><a href="/#ops">📱 실제 운영 화면</a></div>`.replace('href="/#ops"', `href="${href}"`);
 const courseOfPath = (pathname) => courses.find((course) => pathname === `/golf/${course.slug}.html`);
 function layout({ title, description, pathname, active, content, image, schema = [], robots, pageType, publishedTime, modifiedTime, keywords = [], preloadImage }) {
   const organization = {
@@ -394,7 +394,7 @@ function homeFaqs() {
     ["티타임은 어떻게 정하나요?", "희망 시간대를 알려 주시면 골프장에 가능한 티타임을 확인해 안내합니다. 도착일 라운드라면 항공 도착 시각에 입국 심사·짐 찾기와 공항 이동시간을 더해 티오프를 잡으세요."],
     ["예약 확정은 언제 되나요?", "문의 접수만으로는 예약이 확정되지 않습니다. 날짜·인원·티오프를 확인한 뒤 골프장별 결제 방식에 따라 입금하시면 부킹을 진행하고, 부킹이 완료되면 바우처를 안내해 드립니다."],
     ["공항에서 골프장까지 이동시간은 어디서 보나요?", "골프장마다 가장 가까운 공항에서 차로 걸리는 시간을 표시해 두었고, 골프장 안내의 공항→골프장 시간표에서 한 번에 비교할 수 있습니다. 평소 교통 기준이라 출퇴근 시간·주말·비 오는 날에는 더 걸릴 수 있습니다."],
-    ["한국어로 상담할 수 있나요?", "네. 골프장·차량·숙소 상담을 모두 한국어로 진행합니다. 카카오톡 「신짜오베트남 골프예약」 채널에 희망 지역·날짜·인원을 보내 주시면 상담을 시작합니다."],
+    ["한국어로 상담할 수 있나요?", "네. 골프장·차량·숙소 상담을 모두 한국어로 진행합니다. 카카오톡 「신짜오골프」 채널에 희망 지역·날짜·인원을 보내 주시면 상담을 시작합니다."],
   ];
 }
 
@@ -412,7 +412,7 @@ function homePage() {
           <button class="button button-kakao button-lg js-consult" type="button" data-interest="첫 화면 상담">카카오톡 예약 문의</button>
           <a class="button button-glass button-lg" href="/golf">골프장 ${courses.length}곳 공항시간 보기</a>
         </div>
-        <p class="hero-x-note">한국어로 상담합니다 · 문의는 확인 후 순서대로 답변드립니다</p>
+        <p class="hero-x-note">한국어로 상담합니다 · 문의는 확인 후 순서대로 답변드립니다${site.replyTime ? ` · 보통 ${escapeHtml(site.replyTime)} 안에 답장드립니다` : ""}</p>
       </div>
     </section>
     ${comboReqCard()}
@@ -445,32 +445,7 @@ function homePage() {
         <p class="ranking-line">어느 골프장부터 볼지 고민이면 구글 후기 수와 평점으로 줄 세운 <a href="${rankingPath}">베트남 골프장 순위 TOP 10</a>을 먼저 보세요.</p>
       </div>
     </section>
-    <section class="section prep-section">
-      <div class="shell prep-grid">
-        <div class="prep-copy"><p class="eyebrow">1분 상담 준비</p><h2>네 가지만 고르면<br>상담이 빨라집니다</h2><p>지역·날짜·인원·목적을 고르면 그 지역 골프장과 공항 이동시간을 바로 보여드립니다. 요약 문장은 자동으로 복사되니 카카오톡에 붙여 넣어 보내 주세요.</p><ul class="trust-list" aria-label="상담 서비스 특징"><li>한국어 상담</li><li>현지 일정 확인</li><li>부킹 후 바우처 안내</li></ul></div>
-        <div class="prep-card">
-          <form class="home-prep-form" id="home-prep-form" aria-label="골프 상담 준비표 만들기">
-            <p class="home-prep-heading">상담 전에 네 가지만 정하세요</p>
-            <div class="home-prep-fields">
-              <label>희망 지역<select name="region" required><option value="">지역 선택</option>${regions.map((region) => `<option value="${region.name}">${region.name}</option>`).join("")}</select></label>
-              <label>희망 날짜<input name="date" type="date" required></label>
-              <label>인원<input name="people" type="number" min="1" max="40" inputmode="numeric" placeholder="예: 4" required></label>
-              <label>상담 목적<select name="purpose" required><option value="">목적 선택</option><option value="골프장 후보">골프장 후보</option><option value="골프·차량">골프·차량</option><option value="골프·숙소">골프·숙소</option><option value="골프·차량·숙소">골프·차량·숙소</option></select></label>
-            </div>
-            <button class="button" type="submit">상담 준비 요약 보기·복사 →</button>
-            <p class="home-prep-caveat">예약 가능 여부·티오프·가격은 확정 정보가 아닙니다. 상담 시 확인합니다.</p>
-          </form>
-          <div class="home-prep-result" id="home-prep-result" hidden aria-live="polite">
-            <h2>상담 준비 요약</h2>
-            <p id="home-prep-summary"></p>
-            <p id="home-prep-copy-status" role="status"></p>
-            <div id="home-prep-candidates" hidden><strong>선택한 지역 골프장</strong><p>아래는 상세 정보가 있는 골프장입니다. 선택한 날짜의 예약 가능 여부나 추천 순위가 아닙니다.</p>${regions.map((region) => { const list = courses.filter((course) => areaOf(course).homeRegion === region.name); return list.length ? `<ul data-region="${region.name}" hidden>${list.map((course) => `<li><a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a> <small>✈ ${escapeHtml(course.drive)}</small></li>`).join("")}</ul>` : ""; }).join("")}</div>
-            <p id="home-prep-other-region" hidden>선택한 지역은 아직 안내하는 골프장이 없습니다. <a href="/regions">지역 상담 범위</a>를 보고 상담 시 후보 확인을 요청하세요.</p>
-            <a class="button button-outline" id="home-prep-continue" href="#home-cta">요약 복사 후 아래 카톡 문의로 ↓</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- 12-27 SITE-FIX-1227-GOLF ㉤: 날짜·인원 고르는 칸은 맨 위 묶음 견적(#combo) 하나로 합침. 1분 상담 준비표는 뺌. -->
     <section class="section shell">
       <div class="section-heading"><div><p class="eyebrow">지역별 대표 골프장</p><h2>호치민부터 푸꾸옥까지, 공항 이동시간과 함께</h2></div><a class="text-link" href="/golf">전체 ${courses.length}곳 보기 →</a></div>
       <div class="course-grid">${featured.map((course) => courseCard(course, { price: false })).join("")}</div>
@@ -763,16 +738,14 @@ function homePlan() {
   const data = courses.filter((course) => course.image).map((course) => { const r = googleRatings.items.find((x) => x.slug === course.slug); return { s: course.slug, n: course.shortName, a: course.area, d: course.drive, m: driveMinMinutes(course.drive), ap: airportShort(course).replace(" 국제공항", "").replace(" 공항", ""), r: r ? r.rating : 0, v: r ? r.reviews || 0 : 0, h: course.holes.split(" ")[0], i: course.image }; });
   const areas = golfAreas.filter((area) => data.some((x) => x.a === area.key));
   const chips = (name, list, on) => list.map(([value, label]) => `<button type="button" class="plan-chip" data-plan="${name}" data-value="${value}" aria-pressed="${value === on}">${label}</button>`).join("");
-  return `<section class="section shell golf-plan" id="plan" aria-labelledby="plan-title"><div class="section-heading"><div><p class="eyebrow">골프 일정 바로 짜기</p><h2 id="plan-title">누르기만 하면 날짜별 골프장 조합이 나옵니다</h2></div></div>
+  return `<section class="section shell golf-plan" id="plan" aria-labelledby="plan-title"><div class="section-heading"><div><p class="eyebrow">골프 일정 바로 짜기</p><h2 id="plan-title">누르기만 하면 라운드별 골프장 조합이 나옵니다</h2></div></div>
     <div class="plan-box"><div class="plan-controls">
       <div class="plan-row"><p class="plan-label">지역</p><div class="plan-chips">${chips("area", areas.map((area) => [area.key, area.name]), "hcm")}</div></div>
       <div class="plan-row"><p class="plan-label">라운드</p><div class="plan-chips">${chips("rounds", [["1", "1번"], ["2", "2번"], ["3", "3번"], ["4", "4번"]], "2")}</div></div>
-      <div class="plan-row"><p class="plan-label">인원</p><div class="plan-chips">${chips("people", [["2", "2명"], ["3", "3명"], ["4", "4명"], ["8", "5~8명"], ["9", "9명 이상"]], "4")}</div></div>
       <div class="plan-row"><p class="plan-label">고르는 기준</p><div class="plan-chips">${chips("sort", [["near", "공항 가까운 순"], ["pop", "후기 많은 순"]], "pop")}</div></div>
-      <div class="plan-row"><label class="plan-label" for="plan-date">첫 라운드 날짜 <small>(몰라도 됩니다)</small></label><input type="date" id="plan-date" class="plan-date"></div>
     </div>
     <div class="plan-result" aria-live="polite"><p class="plan-cap" id="plan-cap" hidden></p><ol class="plan-list" id="plan-list"></ol><p class="plan-note">이동시간은 가장 가까운 공항에서 차로 걸리는 평소 기준입니다. 예약 가능 여부·티타임·요금은 카톡에서 날짜로 확인해 드립니다. 주말 티타임은 일찍 차니 날짜가 정해지면 먼저 보내 주세요.</p>
-      <div class="plan-actions"><button type="button" class="button button-quiet" id="plan-next">🔁 다른 조합 보기</button><a class="button button-outline button-lg" id="plan-go" href="#home-cta" data-one-tap="">이 일정 복사하고 카톡 문의로 ↓</a></div></div></div>
+      <div class="plan-actions"><button type="button" class="button button-quiet" id="plan-next">🔁 다른 조합 보기</button><a class="button button-kakao button-lg" id="plan-go" href="/go/quick-golf?from=plan" data-cta="home-plan" data-one-tap="">이 일정 복사하고 카톡으로 문의 →</a></div></div></div>
     <script type="application/json" id="plan-data">${JSON.stringify(data).replace(/</g, "\\u003c")}</script></section>`;
 }
 

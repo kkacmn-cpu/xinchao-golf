@@ -13,6 +13,8 @@ export const site = {
   englishName: "XIN CHAO GOLF",
   siteUrl,
   kakaoUrl: "https://pf.kakao.com/_xdBALn/chat",
+  // 12-27 SITE-FIX-1227-GOLF ㉦: 답장 시간 자리. 숫자는 대표님이 정하면 넣는다(예: "30분"). 비어 있으면 화면에 안 나온다.
+  replyTime: "",
   lastUpdated: "2026-07-17",
   description: "호치민·하노이·다낭·하롱·나트랑·달랏·푸꾸옥 베트남 전역 골프장과 차량, 아파트와 풀빌라 상담을 연결하는 한국어 골프 전문 안내 사이트",
 };
