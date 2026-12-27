@@ -386,22 +386,16 @@ function deferHomeBackgrounds(html) {
 }
 
 // 홈 자주 묻는 질문(손님용). 보이는 문답과 FAQPage JSON-LD는 이 배열 하나에서 만든다(구글 규칙: 내용 일치).
-// 12-27 SITE-FINAL(듀엣 최종 글 12문답). 금액은 요금 문답 한 곳뿐이고, 값은 견적기 최저 요금 자료(golf-price-floor.json)에서 만든다(새 숫자 없음). 답변 시간 숫자는 넣지 않는다.
-const homePriceQuestion = "호치민 골프 예약 요금은 얼마이고 어떻게 내나요?";
-function homePriceFrom() {
-  const man = floorItems.filter((item) => courses.find((course) => course.slug === item.slug)?.area === "hcm").map((item) => item.man);
-  return { range: `${Math.min(...man)}만~${Math.max(...man)}만 원대부터`, label: decLive ? priceFloor.next.label : `${Number(priceFloor.validMonth.slice(5))}월` };
-}
+// 12-27 SITE-FINAL(듀엣 최종 글 12문답). 금액·답변 시간 숫자는 넣지 않는다(첫 화면 값은 대표님께 여쭌 뒤. 금액 든 판은 커밋 23689fc).
 const hcmCourseCount = () => courses.filter((course) => course.area === "hcm").length;
 const tsnDrive = () => courses.find((course) => course.slug === "tan-son-nhat-golf-course").drive;
 function homeFaqs() {
-  const price = homePriceFrom();
   return [
     ["골프·숙소·차량을 한 번에 예약할 수 있나요?", "네. 골프장·숙소·공항 차량 세 가지를 카톡 한 번으로 묶어 견적 드립니다."],
     ["공항에서 가장 가까운 골프장은 어디인가요?", `호치민에서는 탄손넛 골프코스로, 떤선녓 국제공항에서 차로 ${tsnDrive()}입니다.`],
     ["호치민 골프 예약은 어떤 순서로 진행되나요?", "카톡 상담 → 골프장·차량·숙소 가능 여부 확인 → 조건 확인 후 예약 진행 → 부킹 완료 후 바우처 안내, 네 단계입니다. 문의만으로는 예약이 확정되지 않습니다."],
     ["예약하면 현지에서는 어떻게 챙겨 주나요?", "차량이나 숙소를 함께 맡기신 팀은 기사·숙소 담당과 전용 단톡방을 만들어, 공항 픽업부터 골프장 이동, 귀국 샌딩까지 한 방에서 안내합니다."],
-    [homePriceQuestion, `골프장 그린피에 예약대행 수수료를 더한 금액이며, 호치민 골프장은 1인 1라운드 ${price.range}(평일, ${price.label} 요금 기준)입니다. 견적서에 미리 입금할 금액과 현장에서 결제할 금액을 나눠 적어 드립니다.`],
+    ["호치민 골프 예약 요금은 얼마이고 어떻게 내나요?", "골프장 그린피에 예약대행 수수료를 더한 금액이며, 골프장과 요일, 달마다 다릅니다. 견적서에 미리 입금할 금액과 현장에서 결제할 금액을 나눠 적어 드립니다."],
     ["어떤 골프장을 예약할 수 있나요?", `베트남 ${golfAreas.length}개 지역(${golfAreas.map((area) => area.name).join(", ")})의 골프장 ${courses.length}곳을 안내합니다. 원하는 날짜의 예약 가능 여부는 상담 때 확인합니다.`],
     ["차량·숙소도 함께 예약되나요?", "네. 골프장과 함께 공항 픽업·골프장 왕복 차량, 호치민 아파트·풀빌라를 한 번에 상담합니다. 이용 가능 여부는 날짜와 인원에 따라 달라 상담 때 확인합니다."],
     ["티타임은 어떻게 정하나요?", "희망 시간대를 알려 주시면 골프장에 가능한 티타임을 확인해 안내합니다. 도착일 라운드라면 항공편을 알려 주세요. 입국 심사·짐 찾기와 공항에서 골프장까지 시간을 더해 저희가 티오프를 맞춰 드려요."],
@@ -414,7 +408,6 @@ function homeFaqs() {
 
 function homePage() {
   const faqs = homeFaqs();
-  const price = homePriceFrom();
   const featured = golfAreas.flatMap((area) => courses.filter((course) => course.area === area.key).slice(0, area.key === "hcm" ? 2 : 1)).slice(0, 6);
   const content = `
     <section class="hero-x">
@@ -422,7 +415,7 @@ function homePage() {
       <div class="shell hero-x-inner">
         <p class="hero-x-kicker">호치민 골프 예약 · 한국어 상담</p>
         <h1>호치민 골프 예약,<br>카톡 한 번으로</h1>
-        <p class="hero-x-lead"><span class="lead-long">호치민 골프장 ${hcmCourseCount()}곳을 포함해 베트남 ${golfAreas.length}개 지역 ${courses.length}곳의 티타임을 신짜오골프가 대신 잡아 드립니다. 공항에서 가장 가까운 탄손넛은 차로 ${tsnDrive()}이고, 공항·골프장 차량과 숙소까지 한국어로 묶어 한 장의 견적으로 드립니다. <span class="lead-price">호치민 골프장 1인 1라운드 ${price.range}(평일·예약대행 수수료 포함 · ${price.label} 요금 기준)</span></span><span class="lead-short">호치민 ${hcmCourseCount()}곳을 포함해 베트남 골프장 ${courses.length}곳의 티타임을 대신 잡아 드립니다. <span class="nowrap">차량·숙소까지</span> 한국어로 한 번에. <span class="lead-price">1인 1라운드 ${price.range}(평일, ${price.label})</span></span></p>
+        <p class="hero-x-lead"><span class="lead-long">호치민 골프장 ${hcmCourseCount()}곳을 포함해 베트남 ${golfAreas.length}개 지역 ${courses.length}곳의 티타임을 신짜오골프가 대신 잡아 드립니다. 공항에서 가장 가까운 탄손넛은 차로 ${tsnDrive()}이고, 공항·골프장 차량과 숙소까지 한국어로 묶어 한 장의 견적으로 드립니다.</span><span class="lead-short">호치민 ${hcmCourseCount()}곳을 포함해 베트남 골프장 ${courses.length}곳의 티타임을 대신 잡아 드립니다. <span class="nowrap">차량·숙소까지</span> 한국어로 한 번에.</span></p>
         <div class="hero-x-actions">
           <button class="button button-kakao button-lg js-consult" type="button" data-interest="첫 화면 상담">카카오톡 예약 문의</button>
           <a class="button button-glass button-lg" href="/golf">골프장 ${courses.length}곳 공항시간 보기</a>
@@ -510,7 +503,7 @@ function homePage() {
     <section class="cta-section cta-photo" id="home-cta" style="--hero-img:url('/assets/images/courses/golf-hoiana-shores-golf-club.webp')"><div class="shell cta-inner"><div><p class="eyebrow">날짜와 인원만 알려주세요</p><h2>베트남 어디든,<br>골프 일정부터 카톡으로 상담하세요</h2><p>골프장·티타임·공항 차량·숙소까지 한국어로 한 번에 맞춰 드립니다. 홈페이지에서는 결제하지 않습니다.</p></div><button class="button button-kakao button-lg js-consult" type="button" data-interest="베트남 골프 빠른 상담">카카오톡 예약 문의</button></div></section>`;
   return layout({
     title: "호치민 골프 예약 — 베트남 골프장 66곳 티타임·공항 픽업·숙소 | 신짜오골프",
-    description: `탄손넛·롱탄·트윈도브 등 베트남 골프장 ${courses.length}곳의 티타임을 대신 잡고, 공항·골프장 차량과 숙소까지 한국어로 묶어 호치민 골프 예약 견적을 드립니다. 호치민 1인 1라운드 ${price.range}(평일, ${price.label} 요금).`,
+    description: `탄손넛·롱탄·트윈도브 등 베트남 골프장 ${courses.length}곳의 티타임을 대신 잡고, 공항·골프장 차량과 숙소까지 한국어로 묶어 호치민 골프 예약 견적을 드립니다.`,
     pathname: "/",
     content: deferHomeBackgrounds(content),
     schema: [{ "@context": "https://schema.org", "@type": "FAQPage", "@id": `${site.siteUrl}/#faq`, mainEntity: faqs.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }],
