@@ -983,7 +983,6 @@ function regionKeywordSections(board) {
   const hcm = board.key === "hochiminh";
   const drive = (slug) => { const course = list.find((item) => item.slug === slug); if (!course) throw new Error(`호치민 표 골프장 없음: ${slug}`); return course.drive; };
   const hasFloor = list.some((course) => floorOf(course));
-  const minutes = (drive) => { const low = drive.split("~")[0]; const hour = low.match(/(\d+)\s*시간/); const min = low.match(/(\d+)\s*분/); return hour ? Number(hour[1]) * 60 + (min ? Number(min[1]) : 0) : parseInt(low, 10); }; // "1시간~1시간 30분" → 60
   const rows = (hcm ? [...list].sort((a, b) => minutes(a.drive) - minutes(b.drive)) : list).map((course) => `<tr><th scope="row"><a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a></th><td>${escapeHtml(course.region)}</td><td>${escapeHtml(course.holes)}</td><td>${escapeHtml(airportShort(course))}에서 <strong>${escapeHtml(course.drive)}</strong>${course.driveKm ? ` <small>(${escapeHtml(course.driveKm)})</small>` : ""}</td>${hasFloor ? `<td class="floor-cell">${floorOf(course) ? `<strong>${dec(floorOf(course).man, nextOf(course)?.man)}만 원~</strong>` : "견적 문의"}</td>` : ""}</tr>`).join("");
   const airport = `<section class="guide-group course-guide" id="region-airport"><h2>${hcm ? "공항에서 가장 가까운 호치민 골프장은 어디인가요?" : `${board.name} 골프장 이동시간`}</h2>${hcm ? `<p><strong>공항에서 가장 가까운 곳은 탄손넛으로 차로 ${drive("tan-son-nhat-golf-course")}입니다.</strong> 도착한 날이나 밤 비행기를 타는 날 한 라운드를 넣기 좋습니다. 탄손넛·투득·롱탄은 모두 36홀이라 이틀을 쳐도 다른 코스를 돌 수 있습니다. 하루를 골프에 쓸 수 있으면 투득(${drive("thu-duc-country-club")})이나 롱탄(${drive("long-thanh-golf-club")})도 보세요. 아래 표는 가까운 순입니다.</p>` : ""}<div class="table-scroll"><table class="airport-table"><caption>평소 교통 기준 이동 시간입니다. 출퇴근 시간·주말·비 오는 날에는 더 걸릴 수 있습니다.</caption><thead><tr><th scope="col">골프장</th><th scope="col">지역</th><th scope="col">규모</th><th scope="col">공항에서 이동</th>${hasFloor ? '<th scope="col">1인 1라운드</th>' : ""}</tr></thead><tbody>${rows}</tbody></table></div>${hcm ? teeAskBox("1월 20일 / 4명 / 탄손넛 18홀", "호치민 골프장 티오프 문의", "골프장 티오프 카톡으로 묻기") : ""}<p>도착일 라운드는 입국 심사·짐 찾기 시간을 더해 티오프를 잡으세요. 골프장 왕복 차량은 <a href="/services/vehicle.html">차량 상담</a>, 하루 동선은 <a href="/golf-itinerary">일정 짜기 글 모음</a>에서 볼 수 있습니다.</p></section>`;
   return `${hcm ? airport : ""}<section class="guide-group" id="region-courses"><h2>${board.name} 골프장 <span>${list.length}곳</span></h2>${boardScope(board) ? `<p class="board-scope">${boardScope(board).trim().replace(/^\(|\)$/g, "")}</p>` : ""}${vungtau}<div class="course-grid">${list.map(courseCard).join("")}</div>${priceBasis(list)}${rankingLine(board.key)}</section>${board.key === "hanoi" ? hanoiQuoteSection() : ""}${hcm ? hcmStaySection(list) : ""}
@@ -1461,6 +1460,17 @@ const rentPageTitle = (pathname) => {
 };
 const stayItems = () => `<li>숙소: 자매 사이트 ${poolvilla.name}에서 ${poolvilla.villaRooms} 풀빌라를 룸 수로 골라 볼 수 있습니다. <a href="${poolvilla.villaList}" target="_blank" rel="noopener">룸 수별 풀빌라 목록</a> · <a href="${poolvilla.apartmentList}" target="_blank" rel="noopener">아파트 목록</a></li>`;
 const chooseTable = (caption) => `<div class="table-scroll"><table class="airport-table rent-choose"><caption>${escapeHtml(caption)}</caption><thead><tr><th scope="col">인원·짐</th><th scope="col">차량</th></tr></thead><tbody>${chooseRows.map(([who, name, href]) => `<tr><th scope="row">${escapeHtml(who)}</th><td><a href="${href}">${escapeHtml(name)}</a></td></tr>`).join("")}</tbody></table></div><p>${escapeHtml(luggageNote)} 사진은 차량 종류 예시이며, 실제 배정 차량은 날짜와 인원에 따라 달라질 수 있습니다.</p>`;
+const minutes = (drive) => { const low = drive.split("~")[0]; const hour = low.match(/(\d+)\s*시간/); const min = low.match(/(\d+)\s*분/); return hour ? Number(hour[1]) * 60 + (min ? Number(min[1]) : 0) : parseInt(low, 10); }; // "1시간~1시간 30분" → 60
+// 골프장 픽업 쪽(G4, 12-27)만: /rent 첫 쪽의 골프장 표와 같은 표 대신 방면으로 묶어, 이틀 연속 라운드 동선을 한눈에.
+const golfDirectionTable = () => {
+  const groups = new Map();
+  for (const course of [...hcmCourses].sort((a, b) => minutes(a.drive) - minutes(b.drive))) {
+    const name = directionOf(course) || "호치민시 안";
+    if (!groups.has(name)) groups.set(name, []);
+    groups.get(name).push(course);
+  }
+  return `<div class="table-scroll"><table class="airport-table"><caption>떤선녓 국제공항(SGN)에서 평소 교통 시간입니다. 같은 방면 골프장은 숙소를 옮기지 않고 이틀 연속 라운드로 묶기 좋습니다. 출퇴근·주말·비 오는 날에는 더 걸립니다.</caption><thead><tr><th scope="col">방면</th><th scope="col">골프장 · 공항에서</th></tr></thead><tbody>${[...groups].map(([name, list]) => `<tr><th scope="row">${escapeHtml(name)}</th><td>${list.map((course) => `<a href="${golfRentPath(course)}">${escapeHtml(courseLabel(course))}</a> ${escapeHtml(course.drive)}`).join(" · ")}</td></tr>`).join("")}</tbody></table></div>`;
+};
 const golfTimeTable = (caption) => `<div class="table-scroll"><table class="airport-table"><caption>${caption}</caption><thead><tr><th scope="col">골프장</th><th scope="col">방면</th><th scope="col">공항에서</th></tr></thead><tbody>${hcmCourses.map((course) => `<tr><th scope="row"><a href="${golfRentPath(course)}">${escapeHtml(course.name)}까지 차량</a></th><td>${escapeHtml(directionOf(course) || course.location)}</td><td><strong>${escapeHtml(course.drive)}</strong>${course.driveKm ? ` <small>(${escapeHtml(course.driveKm)})</small>` : ""}</td></tr>`).join("")}</tbody></table></div>`;
 
 function rentShell({ pathname, title, description, image, eyebrow, h1, lead, go, body, faqs, ctaText }) {
@@ -1482,10 +1492,11 @@ function rentSituationPage(page) {
   const list = page.courses.map((slug) => courses.find((course) => course.slug === slug));
   const route = page.trip ? dayTripRoutes[page.trip] : null;
   const body = `
+      ${page.slug === "golf-transfer" ? `<h2>차량 고르는 기준</h2>${chooseTable("인원과 골프백·캐리어 수로 고르는 기준입니다.")}` : ""}
       <h2>이런 분께 맞습니다</h2><ul>${page.fit.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
       ${route ? `<h2>이동시간</h2><p>호치민 1군(벤탄 시장)에서 ${escapeHtml(route.to)}까지 공개 도로 경로 계산으로 ${escapeHtml(route.km)}, ${escapeHtml(route.time)}입니다(교통 상황에 따라 다름). 막힘 없는 경우의 계산이라 출퇴근·주말에는 더 걸립니다. ${escapeHtml(page.tripNote)}</p>` : ""}
-      ${page.slug === "golf-transfer" ? `<h2>골프장까지 이동시간</h2>${golfTimeTable("떤선녓 국제공항(SGN) 기준 평소 교통 시간입니다. 숙소에서 출발하면 숙소 위치에 따라 달라지고, 출퇴근·주말·비 오는 날에는 더 걸릴 수 있습니다.")}` : ""}
-      <h2>차량 고르는 기준</h2>${chooseTable("인원과 골프백·캐리어 수로 고르는 기준입니다.")}
+      ${page.slug === "golf-transfer" ? `<h2>방면별 골프장 이동시간: 같은 방면은 이틀 연속으로</h2>${golfDirectionTable()}` : ""}
+      ${page.slug === "golf-transfer" ? "" : `<h2>차량 고르는 기준</h2>${chooseTable("인원과 골프백·캐리어 수로 고르는 기준입니다.")}`}
       <h2>일정 예시</h2><ol>${page.schedule.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>
       <h2>함께 묶으면 좋은 것</h2><ul>${list.map((course) => `<li>골프: <a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a> — ${escapeHtml(airportShort(course))}에서 약 ${escapeHtml(course.drive)}${course.area === "hcm" ? ` · <a href="${golfRentPath(course)}">이 골프장까지 차량</a>` : ""}</li>`).join("")}${stayItems()}<li>다른 차량 안내: ${rentLinks(page.related)}</li></ul>`;
   return rentShell({ pathname, title: page.title, description: page.description, image: page.image, eyebrow: `차량 렌트 · ${page.group}`, h1: page.h1, lead: escapeHtml(page.lead), go: page.go, body, faqs: page.faq });
@@ -1626,6 +1637,7 @@ function topicHubPage(hub) {
 ${hubReqCard(hub)}
 <section class="section shell">
 <p class="hub-notice">${escapeHtml(hub.notice)}</p>
+${hub.stepTable ? `<section class="guide-group course-guide" id="hub-steps"><h2>${escapeHtml(hub.stepTable.title)}</h2><div class="table-scroll"><table class="airport-table"><caption>문의부터 바우처까지 순서입니다. 바우처를 받기 전에는 확정이 아닙니다.</caption><thead><tr><th scope="col">할 일</th><th scope="col">손님이 줄 것</th><th scope="col">우리가 드리는 것</th></tr></thead><tbody>${hub.stepTable.rows.map(([step, give, get], index) => `<tr><th scope="row">${index + 1}. ${escapeHtml(step)}</th><td>${escapeHtml(give)}</td><td>${escapeHtml(get)}</td></tr>`).join("")}</tbody></table></div>${teeAskBox(...hub.stepTable.ask)}${hub.whereLink ? `<p class="hub-more"><a href="${hub.whereLink[0]}">${escapeHtml(hub.whereLink[1])}</a></p>` : ""}</section>` : ""}
 <section class="guide-group"><h2>${escapeHtml(hub.stepsTitle)}</h2><ol class="guide-list">${stepGuides.map((guide, index) => guideItem(guide, String(index + 1).padStart(2, "0"))).join("")}</ol>${hub.key === "itinerary" ? `<p class="hub-more"><a href="/golf#airport-times">공항→골프장 이동시간표</a> · <a href="/services/vehicle.html">골프장 왕복 차량 상담</a></p>` : ""}</section>
 ${courseRows.length ? `<section class="guide-group"><h2>${escapeHtml(hub.courseTitle)} <span>${courseRows.length}곳</span></h2><div class="table-scroll"><table class="airport-table"><caption>골프장 이름을 누르면 위치·홀 수·공항 이동시간을, 글 제목을 누르면 확인 순서를 볼 수 있습니다.</caption><thead><tr><th scope="col">골프장</th><th scope="col">지역</th><th scope="col">관련 글</th></tr></thead><tbody>${courseRows.map(({ course, list }) => `<tr><th scope="row"><a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a></th><td>${escapeHtml(areaOf(course).name)}</td><td>${list.map((guide) => `<a href="/guide/${guide.slug}.html">${escapeHtml(guide.title)}</a>`).join("<br>")}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
 <section class="guide-group"><h2>${escapeHtml(hub.category)} 글 전체 <span>${items.length}</span></h2><ul class="guide-list">${items.map((guide) => guideItem(guide)).join("")}</ul></section>

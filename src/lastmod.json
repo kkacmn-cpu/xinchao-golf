@@ -1,11 +1,11 @@
 {
  "/": {
-  "h": "7dfcf1ea9eb0",
-  "d": "2026-12-26"
+  "h": "7ff6d6006b1e",
+  "d": "2026-12-27"
  },
  "/about.html": {
-  "h": "9ac551f360f6",
-  "d": "2026-11-30"
+  "h": "ddd5d96314a5",
+  "d": "2026-12-27"
  },
  "/airport": {
   "h": "2a8c56712840",
@@ -232,11 +232,11 @@
   "d": "2026-12-01"
  },
  "/golf": {
-  "h": "9b248eaa7a8c",
-  "d": "2026-12-26"
+  "h": "932c5015a7c3",
+  "d": "2026-12-27"
  },
  "/golf-booking": {
-  "h": "da5ea2e8f221",
+  "h": "28e394fd00fd",
   "d": "2026-12-27"
  },
  "/golf-itinerary": {
@@ -360,15 +360,15 @@
   "d": "2026-12-15"
  },
  "/golf/leman-golf-club.html": {
-  "h": "ac2a12e436d4",
-  "d": "2026-12-15"
+  "h": "47b35ef0fd93",
+  "d": "2026-12-27"
  },
  "/golf/long-bien-golf-course.html": {
   "h": "7023d6f376af",
   "d": "2026-12-26"
  },
  "/golf/long-thanh-golf-club.html": {
-  "h": "b196ab107fc8",
+  "h": "0802d859cd30",
   "d": "2026-12-27"
  },
  "/golf/montana-golf-course.html": {
@@ -676,8 +676,8 @@
   "d": "2026-12-15"
  },
  "/guide/hochiminh-airport-nearest-golf-courses-drive-time.html": {
-  "h": "25901b018ca3",
-  "d": "2026-12-06"
+  "h": "b8b72dea2fb3",
+  "d": "2026-12-27"
  },
  "/guide/hochiminh-beginner-golf-course-easy.html": {
   "h": "745fe9c104e6",
@@ -712,8 +712,8 @@
   "d": "2026-12-08"
  },
  "/guide/hochiminh-golf-december-green-fee-table.html": {
-  "h": "952d5feca405",
-  "d": "2026-12-07"
+  "h": "5452d5f14912",
+  "d": "2026-12-27"
  },
  "/guide/hochiminh-golf-early-tee-time-departure.html": {
   "h": "629412341940",
@@ -1044,23 +1044,23 @@
   "d": "2026-12-26"
  },
  "/regions": {
-  "h": "5916d380ffcd",
-  "d": "2026-12-26"
+  "h": "d7984bb4450b",
+  "d": "2026-12-27"
  },
  "/regions/dalat.html": {
   "h": "dc80c7dce7a2",
   "d": "2026-12-21"
  },
  "/regions/danang.html": {
-  "h": "9f6ddf503a9d",
+  "h": "540020283a3a",
   "d": "2026-12-27"
  },
  "/regions/hanoi.html": {
-  "h": "961dd84e7e8f",
-  "d": "2026-12-26"
+  "h": "666023f6197e",
+  "d": "2026-12-27"
  },
  "/regions/hochiminh.html": {
-  "h": "43546e5f9479",
+  "h": "cdef6a639404",
   "d": "2026-12-27"
  },
  "/regions/nhatrang.html": {
@@ -1072,12 +1072,12 @@
   "d": "2026-12-27"
  },
  "/regions/vungtau.html": {
-  "h": "d0313bb5e70d",
-  "d": "2026-12-26"
+  "h": "823cece11b9e",
+  "d": "2026-12-27"
  },
  "/rent": {
-  "h": "f8393de8dd7f",
-  "d": "2026-12-26"
+  "h": "e36c5f0cc199",
+  "d": "2026-12-27"
  },
  "/rent/16-seater.html": {
   "h": "4b64df51365f",
@@ -1152,8 +1152,8 @@
   "d": "2026-11-30"
  },
  "/rent/golf-transfer.html": {
-  "h": "c29dc08cd9c0",
-  "d": "2026-12-26"
+  "h": "6bf633deebdf",
+  "d": "2026-12-27"
  },
  "/rent/golf-twin-doves-golf-club.html": {
   "h": "8c7ca7c6464a",
