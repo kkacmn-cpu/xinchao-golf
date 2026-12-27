@@ -612,7 +612,7 @@ export const courses = [
     access: "공항과 달랏 시내 사이 호수 관광지구",
     drive: "30~40분",
     driveKm: "약 25~28km",
-    driveNote: "골프장 공식 소개는 공항 북쪽 약 15km, 달랏 시내 남쪽 약 15km에 있다고 안내합니다.",
+    driveNote: "달랏 시내에서 골프장까지는 출발하는 곳에 따라 약 15~19km입니다.",
     image: "courses/golf-sam-tuyen-lam-golf.webp",
     gallery: ["courses/golf-sam-tuyen-lam-golf-1.webp", "courses/golf-sam-tuyen-lam-golf-2.webp", "courses/golf-sam-tuyen-lam-golf-3.webp"],
     summary: "뚜옌럼 호수와 소나무 숲에 둘러싸인 18홀 골프장입니다. 공항과 시내 사이에 있어 동선이 편합니다.",
