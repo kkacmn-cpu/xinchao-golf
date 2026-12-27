@@ -423,7 +423,8 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
     if (/class="property-card"/.test(html)) failures.push(`${relative}: 숙소 카드 잔존`);
     const main = html.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? "";
     if (!main.includes(`href="${site.kakaoUrl}"`)) failures.push(`${relative}: 본문 카카오톡 상담 버튼 누락`);
-    const hit = main.replace(/<span class="card-rating"[^>]*>[\s\S]*?<\/small><\/span>/g, " ").replace(/<[^>]+>/g, " ").match(PRICE);
+    // 12-27 SITE-FIX-1227-GOLF ㉢ 넣은 판: 홈 제목 밑 1인 1라운드 범위(견적기 하한 자료 그대로) 한 줄만 예외. 이 커밋을 되돌리면 예외도 없어진다.
+    const hit = main.replace(/<span class="card-rating"[^>]*>[\s\S]*?<\/small><\/span>/g, " ").replace(/<p class="hero-x-price">[^<]*<\/p>/g, " ").replace(/<[^>]+>/g, " ").match(PRICE);
     if (hit) failures.push(`${relative}: 금액 표기(${hit[0]})`);
   }
 }

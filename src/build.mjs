@@ -407,6 +407,7 @@ function homePage() {
       <div class="shell hero-x-inner">
         <p class="hero-x-kicker">호치민 골프 예약 · 한국어 상담</p>
         <h1>호치민 골프 예약,<br>카톡 한 번으로</h1>
+        ${homeHeroPrice()}
         <p class="hero-x-lead"><span class="lead-long">공항에서 가까운 탄손넛부터 동나이 롱탄까지, 골프장마다 공항 이동시간을 비교할 수 있습니다. 베트남 골프장 ${courses.length}곳 예약과 차량, 숙소를 카카오톡으로 한 번에 상담하세요.</span><span class="lead-short">공항에서 가까운 탄손넛부터 동나이 롱탄까지, 골프장마다 공항 이동시간을 비교할 수 있습니다. <span class="nowrap">예약·차량·숙소는</span> 한국어로 한 번에.</span></p>
         <div class="hero-x-actions">
           <button class="button button-kakao button-lg js-consult" type="button" data-interest="첫 화면 상담">카카오톡 예약 문의</button>
@@ -768,6 +769,8 @@ const priceFloor = JSON.parse(readFileSync(new URL("./golf-price-floor.json", im
 // 12월 하한(11-26 총괄): 빌드 시각이 next.from(12-01 0시 베트남) 뒤면 12월 값을 그대로 쓰고, 그 전 빌드는 12월 값을 data-dec에 담아 site.js가 0시에 바꾼다.
 const decLive = Date.now() >= Date.parse(priceFloor.next.from);
 const floorItems = decLive ? priceFloor.next.items : priceFloor.items;
+// 12-27 SITE-FIX-1227-GOLF ㉢: 홈 제목 밑 1인 1라운드 범위. 새 값 없이 golf-price-floor.json(견적기 하한)의 최저~최고 만 원을 그대로 쓴다. 넣을지 뺄지는 대표님이 정한다(이 커밋을 되돌리면 뺀 판).
+const homeHeroPrice = () => { const man = floorItems.map((x) => x.man).filter(Number.isFinite); if (!man.length) return ""; const label = decLive ? priceFloor.next.label : `${Number(priceFloor.validMonth.slice(5))}월`; return `<p class="hero-x-price">1인 1라운드 ${Math.min(...man)}만~${Math.max(...man)}만 원대부터(${escapeHtml(label)})</p>`; };
 const floorOf = (course) => floorItems.find((x) => x.slug === course.slug);
 const nextOf = (course) => (decLive ? null : priceFloor.next.items.find((x) => x.slug === course.slug));
 const dec = (now, next) => (next == null || String(next) === String(now) ? String(now) : `<span data-dec="${escapeHtml(String(next))}" data-dec-from="${priceFloor.next.from}">${now}</span>`);
