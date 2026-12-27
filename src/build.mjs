@@ -36,10 +36,9 @@ const heroImageOverride = {
   "harmony-golf-park": "course-harmony.webp",
   "sky-lake-golf": "courses/golf-sky-lake-golf-2.webp",
   "thanh-lanh-valley-golf": "courses/golf-thanh-lanh-valley-golf-1.webp",
-  "ruby-tree-golf": "courses/golf-ruby-tree-golf-1.webp",
+  "ruby-tree-golf": "courses/golf-ruby-tree-golf-2.webp", // 12-28 1번은 다른 골프장으로 보여 뺌(의심 사진 표), 가진 실사 중 가장 큰 장
   // 11-22 대표님 "흐린 첫 사진 보완": 가진 실사 중 가장 선명한 장 + 가벼운 선명 보정(UnsharpMask)
   "sea-links-golf": "courses/golf-sea-links-golf-3.webp",
-  "heron-lake-golf": "courses/golf-heron-lake-golf-1.webp",
 };
 // 사진마다 잘리면 안 되는 곳(클럽하우스·그린·사람)에 맞춘 초점. 없으면 가운데.
 const photoFocus = { "course-tan-son-nhat.webp": "30% center", "courses/ai-amber-hills-golf-resort.webp": "25% center", "courses/ai-legend-valley-country-club.webp": "70% center", "courses/ai-silk-path-dong-trieu-golf.webp": "80% center", "courses/golf-stone-valley-golf-resort-video.webp": "center top", "courses/ai-corn-hill-golf-resort.webp": "35% center", "courses/ai-royal-golf-club-ninh-binh.webp": "60% center", "courses/ai-flc-samson-golf-links.webp": "40% center", "courses/ai-royal-island-golf-villas.webp": "60% center", "courses/ai-flc-quang-tri-golf-links.webp": "25% center", "courses/ai-muong-thanh-xuan-thanh-golf.webp": "60% center" };
