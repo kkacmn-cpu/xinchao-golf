@@ -415,7 +415,7 @@ function homePage() {
       <div class="shell hero-x-inner">
         <p class="hero-x-kicker">호치민 골프 예약 · 한국어 상담</p>
         <h1>호치민 골프 예약,<br>카톡 한 번으로</h1>
-        <p class="hero-x-lead"><span class="lead-long">호치민 골프장 ${hcmCourseCount()}곳을 포함해 베트남 ${golfAreas.length}개 지역 ${courses.length}곳의 티타임을 신짜오골프가 대신 잡아 드립니다. 공항에서 가장 가까운 탄손넛은 차로 ${tsnDrive()}이고, 공항·골프장 차량과 숙소까지 한국어로 묶어 한 장의 견적으로 드립니다.</span><span class="lead-short">호치민 ${hcmCourseCount()}곳을 포함해 베트남 골프장 ${courses.length}곳의 티타임을 대신 잡아 드립니다. <span class="nowrap">차량·숙소까지</span> 한국어로 한 번에.</span></p>
+        <p class="hero-x-lead"><span class="lead-long">호치민권 골프장 ${hcmCourseCount()}곳을 포함해 베트남 ${golfAreas.length}개 지역 ${courses.length}곳의 티타임을 신짜오골프가 대신 잡아 드립니다. 공항에서 가장 가까운 탄손넛은 차로 ${tsnDrive()}이고, 공항·골프장 차량과 숙소까지 한국어로 묶어 한 장의 견적으로 드립니다.</span><span class="lead-short">호치민권 ${hcmCourseCount()}곳을 포함해 베트남 골프장 ${courses.length}곳의 티타임을 대신 잡아 드립니다. <span class="nowrap">차량·숙소까지</span> 한국어로 한 번에.</span></p>
         <div class="hero-x-actions">
           <button class="button button-kakao button-lg js-consult" type="button" data-interest="첫 화면 상담">카카오톡 예약 문의</button>
           <a class="button button-glass button-lg" href="/golf">골프장 ${courses.length}곳 공항시간 보기</a>
