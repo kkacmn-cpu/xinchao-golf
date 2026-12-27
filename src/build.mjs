@@ -718,11 +718,11 @@ const DAY_CHECKS = [
 ];
 // 12-27 SITE-JOIN-1227-DU1 초안: 여섯 쪽만 '조인' 말을 뺀 판(대표님 12-16 "조인언급은 하지마라 현지사정이다"). 공개는 대표님 말씀 뒤.
 const noJoinSlugs = new Set(["eschuri-vung-bau-golf", "long-bien-golf-course", "montana-golf-course", "muong-thanh-dien-lam-golf", "thanh-lanh-valley-golf", "vinpearl-golf-phu-quoc"]);
-const noJoinCheck = ["👥 인원", "둘이나 셋이 치실 때는 날짜마다 사정이 달라요. 문의하실 때 인원과 날짜를 적어 주시면 저희가 골프장에 먼저 알아봐 드려요.", "/blog/hochiminh-golf-solo-booking.html", "혼자·둘이 예약할 때 볼 글"];
+const noJoinCheck = ["👥 인원", "둘이나 셋이 치실 때는 날짜마다 사정이 달라요. 문의하실 때 인원과 날짜를 적어 주시면 저희가 골프장에 먼저 알아봐 드려요."]; // 조인 이야기로 이어지는 글 링크는 뺀다(DU2)
 function courseDayCheck(course) {
   const checks = noJoinSlugs.has(course.slug) ? [noJoinCheck, ...DAY_CHECKS.slice(1)] : DAY_CHECKS;
-  if (deepFacts(course)) return `<section class="section shell day-check"><p>더 읽기: ${checks.map(([, , href, label]) => `<a class="text-link" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`).join(" · ")}</p></section>`;
-  return `<section class="section shell day-check" aria-labelledby="day-check-title"><p class="eyebrow">라운드 전에 확인</p><h2 id="day-check-title">${escapeHtml(course.shortName)} 가기 전 체크 4가지</h2><ul class="day-check-list">${checks.map(([t, d, href, label]) => `<li><strong>${t}</strong><p>${escapeHtml(d)}</p><a class="text-link" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${label} →</a></li>`).join("")}</ul></section>`;
+  if (deepFacts(course)) return `<section class="section shell day-check"><p>더 읽기: ${checks.filter(([, , href]) => href).map(([, , href, label]) => `<a class="text-link" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`).join(" · ")}</p></section>`;
+  return `<section class="section shell day-check" aria-labelledby="day-check-title"><p class="eyebrow">라운드 전에 확인</p><h2 id="day-check-title">${escapeHtml(course.shortName)} 가기 전 체크 4가지</h2><ul class="day-check-list">${checks.map(([t, d, href, label]) => `<li><strong>${t}</strong><p>${escapeHtml(d)}</p>${href ? `<a class="text-link" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${label} →</a>` : ""}</li>`).join("")}</ul></section>`;
 }
 
 // 12월 티타임 카톡(2026-11-23 대표님 "골프도 문의 더 늘리게 해"): 상세 첫 화면 바로 아래 큰 단추 + 성수기 한 줄(가격 숫자 없음).
