@@ -72,8 +72,8 @@ const reqCardVersion = await assetVersion("js/req-card.js");
 const legacyBlogPosts = [
   {
     file: "ho-chi-minh-4-room-pool-villa-guide.html",
-    title: "호치민 4룸 풀빌라 예약 전 확인사항",
-    description: "호치민 4룸 풀빌라를 알아볼 때 확인해야 할 임시 거주자 등록, 침실과 공용 공간 구조, 골프 일정에 맞춘 숙소 상담 방법을 정리했습니다.",
+    title: "호치민 4룸 풀빌라 실내 사진: 유리 엘리베이터와 방마다 욕실",
+    description: "마스터룸 1개와 방 5개를 4룸 기준으로 안내하던 호치민 신축 빌라를 사진 순서대로 봅니다. 원통형 유리 엘리베이터, 긴 유리 식탁과 바 카운터, 3층 마스터 욕실, 그리고 수영장처럼 사진에 없는 것은 무엇을 따로 물어볼지 정리했습니다.",
     category: "풀빌라",
     date: "2025-12-18",
     cover: "18_12_1/1 (1).webp",
