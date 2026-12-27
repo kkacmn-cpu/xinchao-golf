@@ -1538,7 +1538,7 @@ function relatedGuidesFor(guide) {
 // 공유 그림(og:image)은 글의 첫 사진으로(12-25 총괄). 사진이 없거나 AI 연출 대표 사진이면 기본 그림을 그대로 쓴다.
 const stagedImages = new Set(courses.filter((course) => course.aiStaged).map((course) => course.image));
 const guideShareImage = (guide) => {
-  const file = guide.body.match(/<img[^>]*?\ssrc="\/assets\/images\/([^"]+)"/)?.[1];
+  const file = guide.shareImage || guide.body.match(/<img[^>]*?\ssrc="\/assets\/images\/([^"]+)"/)?.[1];
   return file && !stagedImages.has(file) ? file : undefined;
 };
 // 글마다 그 지역 골프장 쪽으로 가는 링크 하나(12-26 총괄, 네이버 노출: 호치민 글 70편 가운데 66편에 없었다). 본문에 이미 있으면 넣지 않는다.
@@ -1652,7 +1652,7 @@ async function blogPostPage(post) {
       .replace(/<img\b(?![^>]*\bloading=)([^>]*?)>/gi, '<img loading="lazy" decoding="async" width="1200" height="800"$1>');
   }
 
-  const relatedUrl = post.category === "아파트" ? "/services/apartments.html" : "/services/villas.html";
+  const relatedUrl = post.category === "아파트" ? "/services/apartments.html" : post.category.includes("차량") ? "/services/vehicle.html" : post.category.includes("골프") ? "/golf-booking" : "/services/villas.html";
   const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><a href="/blog">골프·숙소 정보</a><span>›</span><span aria-current="page">${escapeHtml(post.title)}</span></nav><section class="article-hero shell"><p class="eyebrow">${post.category}</p><h1>${escapeHtml(post.title)}</h1><p>${escapeHtml(pageDescription)}</p><div><time datetime="${post.date}">${post.date}</time><span>신짜오골프 편집부</span></div></section><div class="article-layout shell"><div class="article-body">${article}${["아파트", "풀빌라"].includes(post.category) ? "" : postBoardLine({ title: post.title, slug: post.file }, article)}</div><aside class="side-consult"><strong>관련 상담</strong><p>골프 일정과 숙소·차량을 함께 확인해드립니다.</p><a class="side-link" href="${relatedUrl}">${post.category} 자료 보기 →</a>${hcmGolfPost(post) ? clubRentalSideLink : ""}<button class="button button-block js-consult" type="button" data-interest="${escapeHtml(post.title)} 관련 상담">상담하기</button></aside></div>`;
   // 12-03 21:3x 총괄(전체점검 1주차 1번): FAQ 스키마는 앞머리 faqNQuestion이 아니라 화면에 보이는 FAQ 문답에서 만든다(구글: 마크업=보이는 내용). 화면 FAQ가 없으면 FAQPage를 내지 않는다.
   const visibleFaq = faqFromArticle(article);
