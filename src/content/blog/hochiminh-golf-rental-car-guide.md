@@ -22,7 +22,7 @@ draft: false
 
 최근 검색 결과에서도 ‘호치민 골프 렌트카’, 골프장 예약과 차량을 함께 찾는 의도가 반복적으로 확인됩니다. 실제 상품 안내에는 롱탄·송베·탄손넛의 예약과 차량 이동이 함께 제시되지만, 시간과 금액은 날짜·교통·차량 종류에 따라 달라지므로 고정값으로 판단하지 않는 것이 안전합니다.
 
-![호치민 골프 차량과 골프백 이동](/assets/blog/hochiminh-golf-rental-car-guide/cover.webp)
+![자동차 그림(실제 차량 사진 아님): 산과 호수 옆 길에 선 검은 SUV와 여행 가방들, 골프백은 없음](/assets/blog/hochiminh-golf-rental-car-guide/cover.webp)
 
 ## 호치민 골프 차량 예약 전 확인할 다섯 가지
 
