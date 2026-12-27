@@ -242,7 +242,7 @@ function footer(pathname = "") {
   return `
     <footer class="site-footer">
       <div class="shell footer-grid">
-        <div><strong>${site.name}</strong><p>베트남 골프장·차량·숙소 한국어 상담</p><p>상담 채널: 카카오톡 「${site.name}」</p><p class="footer-company">운영: 베트남 현지 법인 NURIGO CO., LTD · 사업자번호(MST) 0319810922</p><p class="footer-sister">골프 숙소(자매 사이트): <a href="https://hochiminhpoolvilla.com/" target="_blank" rel="noopener">호치민 풀빌라</a> · <a href="https://hochiminhpoolvilla.com/collection/hochiminh-golf-group-pool-villa.html" target="_blank" rel="noopener">골프 단체 풀빌라</a> · <a href="https://hochiminhpoolvilla.com/collection/hochiminh-golf-near-pool-villa.html" target="_blank" rel="noopener">골프장 가까운 풀빌라</a> · <a href="https://hochiminhpoolvilla.com/collection/hochiminh-group-10-pool-villa.html" target="_blank" rel="noopener">10명 단체 풀빌라</a></p></div>
+        <div><strong>${site.name}</strong><p>베트남 골프장·차량·숙소 한국어 상담</p><p>상담 채널: 카카오톡 「신짜오베트남 골프예약」</p><p class="footer-company">운영: 베트남 현지 법인 NURIGO CO., LTD · 사업자번호(MST) 0319810922</p><p class="footer-sister">골프 숙소(자매 사이트): <a href="https://hochiminhpoolvilla.com/" target="_blank" rel="noopener">호치민 풀빌라</a> · <a href="https://hochiminhpoolvilla.com/collection/hochiminh-golf-group-pool-villa.html" target="_blank" rel="noopener">골프 단체 풀빌라</a> · <a href="https://hochiminhpoolvilla.com/collection/hochiminh-golf-near-pool-villa.html" target="_blank" rel="noopener">골프장 가까운 풀빌라</a> · <a href="https://hochiminhpoolvilla.com/collection/hochiminh-group-10-pool-villa.html" target="_blank" rel="noopener">10명 단체 풀빌라</a></p></div>
         <div><p>홈페이지에서는 상품을 판매하거나 결제받지 않습니다.</p><p><a href="/faq.html">자주 묻는 질문</a> · <a href="/about.html">브랜드 소개</a> · <a href="/editorial-policy.html">편집 원칙</a> · <a href="/source-policy.html">출처 원칙</a></p></div>
       </div>
       <div class="shell copyright">© ${new Date().getFullYear()} ${site.englishName}. All rights reserved.</div>
@@ -394,7 +394,7 @@ function homeFaqs() {
     ["티타임은 어떻게 정하나요?", "희망 시간대를 알려 주시면 골프장에 가능한 티타임을 확인해 안내합니다. 도착일 라운드라면 항공 도착 시각에 입국 심사·짐 찾기와 공항 이동시간을 더해 티오프를 잡으세요."],
     ["예약 확정은 언제 되나요?", "문의 접수만으로는 예약이 확정되지 않습니다. 날짜·인원·티오프를 확인한 뒤 골프장별 결제 방식에 따라 입금하시면 부킹을 진행하고, 부킹이 완료되면 바우처를 안내해 드립니다."],
     ["공항에서 골프장까지 이동시간은 어디서 보나요?", "골프장마다 가장 가까운 공항에서 차로 걸리는 시간을 표시해 두었고, 골프장 안내의 공항→골프장 시간표에서 한 번에 비교할 수 있습니다. 평소 교통 기준이라 출퇴근 시간·주말·비 오는 날에는 더 걸릴 수 있습니다."],
-    ["한국어로 상담할 수 있나요?", "네. 골프장·차량·숙소 상담을 모두 한국어로 진행합니다. 카카오톡 「신짜오골프」 채널에 희망 지역·날짜·인원을 보내 주시면 상담을 시작합니다."],
+    ["한국어로 상담할 수 있나요?", "네. 골프장·차량·숙소 상담을 모두 한국어로 진행합니다. 카카오톡 「신짜오베트남 골프예약」 채널에 희망 지역·날짜·인원을 보내 주시면 상담을 시작합니다."],
   ];
 }
 
@@ -719,7 +719,7 @@ const xmasWeekendLine = `<p class="dec-hot" data-hide-after="2027-02-01T00:00:00
 const decemberRainyAreas = ["danang", "nhatrang", "central"];
 function decemberCta(course) {
   const oneTap = escapeHtml(`[신짜오골프] ${course.name} 1월 티타임·견적 문의\n날짜·인원·티오프 희망 시간은 이어서 알려 드릴게요.`);
-  return `<section class="shell dec-cta" aria-label="1월 티타임 문의">${boardOf(course) === "hochiminh" ? xmasWeekendLine : ""}<p class="dec-cta-line">${decemberRainyAreas.includes(course.area) ? "1월 주말 티타임은" : "1월은 건기 성수기라 주말 티타임이"} 먼저 찹니다. 원하는 날짜가 있으면 빨리 알려 주세요.</p><a class="text-link dec-cta-link" href="#booking-steps-title">예약 순서와 견적 문의 보기 ↓</a></section>`;
+  return `<section class="shell dec-cta" aria-label="1월 티타임 문의"><p class="dec-cta-line">${decemberRainyAreas.includes(course.area) ? "1월 주말 티타임은" : "1월은 건기 성수기라 주말 티타임이"} 먼저 찹니다. 원하는 날짜가 있으면 빨리 알려 주세요.</p><a class="text-link dec-cta-link" href="#booking-steps-title">예약 순서와 견적 문의 보기 ↓</a></section>`;
 }
 
 // 12-10 대표님 "빼라"(총괄 10:2x): 골프 사이트 → 베트남밤(밤문화) 링크 전부 뺌. 골프장 저녁 칸·홈 칸·칩·렌트/가이드 목록 링크 삭제.
@@ -957,7 +957,7 @@ const hcmDecFaq = JSON.parse(readFileSync(new URL("./hcm-dec-faq.json", import.m
 function hcmDecSections() {
   return `<section class="guide-group course-guide" id="region-types"><h2>호치민 골프, 이렇게 골라 보세요</h2><ul class="guide-list"><li><a href="/golf-booking"><strong>골프장만 부킹하기</strong><span>날짜·인원·티타임만 보내면 가능한 골프장을 확인합니다.</span></a></li><li><a href="/#combo"><strong>골프·숙소·차량 한 번에 견적</strong><span>골프장과 풀빌라·차량을 견적서 한 장으로 받습니다.</span></a></li><li><a href="/airport"><strong>공항 픽업·패스트트랙</strong><span>탄손넛 공항 도착부터 골프장·숙소까지 이어서 잡습니다.</span></a></li><li><a href="/club-rental"><strong>골프채 대여</strong><span>골프백 없이 라운드할 수 있게 클럽 세트를 준비합니다.</span></a></li></ul></section>
     ${hcmPlanSection()}
-    <section class="guide-group course-guide" id="region-dec-faq"><h2>12월 호치민 골프 자주 묻는 질문</h2><dl class="home-faq-list">${hcmDecFaq.map(([q, a]) => `<div><dt>${escapeHtml(q)}</dt><dd>${escapeHtml(a)}</dd></div>`).join("")}</dl></section>`;
+    <section class="guide-group course-guide" id="region-dec-faq"><h2>호치민 골프 자주 묻는 질문</h2><dl class="home-faq-list">${hcmDecFaq.map(([q, a]) => `<div><dt>${escapeHtml(q)}</dt><dd>${escapeHtml(a)}</dd></div>`).join("")}</dl></section>`;
 }
 // 11-26 1위 차이(베트남골프투어스 2박4일·3박4일 묶음 일정, 베트남해피골프 3박5일 54홀·4박6일 72홀): 1위는 정해진 묶음 일정을 판다.
 // 우리는 일정 예시를 보여 주고, 출발일·인원만 고르면 라운드 전체가 '골프 일정 담기'에 한 번에 담긴다(날짜 자동). 가격·결제 없음.
@@ -1127,7 +1127,7 @@ function regionBoardPage(board) {
   // 12-04 검색노출 조사: "호치민 골프장 추천"·"호치민 골프장" 1위(wingolf "추천 7선 (2026): 이동시간·그린피")에 맞춰 추천·그린피를 제목 앞쪽에.
   const title = board.key === "hochiminh" ? `호치민 골프장 추천·예약·부킹 ${courseCount}곳 (2026) — 그린피·공항 이동시간 비교` : board.sections ? `${board.name} 골프 — 골프장 ${courseCount}곳 ${["hanoi", "vungtau", "dalat"].includes(board.key) ? "예약·이동시간·요금 구성" : "가격·예약·이동시간"}` : `${board.name} 골프 예약·일정 안내`;
   const description = board.sections
-    ? `${board.name} 골프장 ${courseCount}곳의 공항 이동시간과 요금 구성·예약 방법${board.key === "hochiminh" ? ", 12월 성수기 티타임·단체·결제 질문 10가지" : ""}, ${board.name} 골프 글을 모았습니다. 날짜·인원·희망 골프장을 알려주시면 숙소·차량까지 한국어로 상담합니다.`
+    ? `${board.name} 골프장 ${courseCount}곳의 공항 이동시간과 요금 구성·예약 방법${board.key === "hochiminh" ? ", 성수기 티타임·단체·결제 질문 10가지" : ""}, ${board.name} 골프 글을 모았습니다. 날짜·인원·희망 골프장을 알려주시면 숙소·차량까지 한국어로 상담합니다.`
     : `${board.lead} 날짜·인원·희망 골프장을 알려주시면 골프장 예약과 숙소·차량까지 한국어로 상담합니다.`;
   return layout({ title, description, pathname: `/regions/${board.key}.html`, active: "regions", content, schema: [breadcrumbSchema([["홈", "/"], ["지역별 골프", "/regions"], [board.name, `/regions/${board.key}.html`]]), ...(board.key === "hochiminh" ? [faqSchema(hcmDecFaq), { "@context": "https://schema.org", "@type": "ItemList", name: `${board.name} 골프장 ${courseCount}곳`, itemListElement: courses.filter((course) => boardOf(course) === board.key).map((course, i) => ({ "@type": "ListItem", position: i + 1, name: course.name, url: `${site.siteUrl}/golf/${course.slug}.html` })) }] : [])] });
 }
