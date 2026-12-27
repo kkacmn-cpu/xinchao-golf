@@ -20,7 +20,7 @@ draft: false
 
 **베트남 골프 복장은 ‘골프웨어면 모두 통과한다’고 생각하기보다 예약한 골프장의 현재 기준을 항목별로 확인하는 것이 안전합니다.** 같은 지역의 코스라도 칼라 있는 상의, 반바지 길이, 벨트, 양말과 골프화 규정이 다를 수 있고 클럽하우스와 코스의 기준이 따로 적용될 수 있습니다.
 
-![베트남 골프장의 코스 상태와 복장 준비를 확인하는 골퍼](/assets/blog/hochiminh-golf-clothing-guide/course-condition.webp)
+![연못 사이로 이어진 그린과 페어웨이, 나무다리를 하늘에서 본 맑은 날 코스](/assets/blog/hochiminh-golf-clothing-guide/course-condition.webp)
 
 ## 예약 확정서에서 골프장 이름부터 고정하세요
 
