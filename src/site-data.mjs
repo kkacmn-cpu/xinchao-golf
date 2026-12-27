@@ -1358,7 +1358,7 @@ export const poolvilla = {
 export const apartments = [
   { slug: "vinhomes-central-park", legacy: "apartment-detail_1.html", moved: `${poolvilla.siteUrl}/apartment/vinhomes-central-park.html`, name: "빈홈 센트럴 파크", englishName: "Vinhomes Central Park", area: "빈탄군", image: "stay-vinhomes.webp", text: "1군과 가까운 대형 주거단지로 골프 일정 전후 도심 이동을 함께 검토하기 좋습니다." },
   { slug: "lumiere-riverside", legacy: "apartment-detail_2.html", moved: `${poolvilla.siteUrl}/apartment/lumiere-riverside.html`, name: "루미에르 리버사이드", englishName: "Lumiere Riverside", area: "투득시", image: "stay-lumiere.webp", text: "호치민 동부와 투득 방면 골프장 이동을 고려할 때 상담할 수 있는 아파트입니다." },
-  { slug: "metropole-thu-thiem", legacy: "apartment-detail_3.html", moved: `${poolvilla.siteUrl}/apartment/metropole-thu-thiem.html`, name: "메트로폴 투티엠", englishName: "Metropole Thu Thiem", area: "투티엠", image: "stay-metropole.webp", text: "1군 접근성과 투티엠 신도시 환경을 함께 원하는 일정에 검토할 수 있습니다." },
+  { slug: "metropole-thu-thiem", legacy: "apartment-detail_3.html", moved: `${poolvilla.siteUrl}/apartment/metropole-thu-thiem.html`, name: "메트로폴 투티엠", englishName: "Metropole Thu Thiem", area: "투티엠", text: "1군 접근성과 투티엠 신도시 환경을 함께 원하는 일정에 검토할 수 있습니다." },
   { slug: "sunrise-city", legacy: "apartment-detail_4.html", moved: `${poolvilla.siteUrl}/apartment/sunrise-city.html`, name: "선라이즈 시티", englishName: "Sunrise City", area: "7군", image: "stay-sunrise.webp", text: "7군 체류와 남부 방면 이동을 고려하는 고객에게 안내할 수 있는 아파트입니다." },
 ];
 
