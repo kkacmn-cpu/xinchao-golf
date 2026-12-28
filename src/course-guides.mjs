@@ -15,10 +15,12 @@ export function courseFaqs(course) {
 export const courseGuides = {
   "thu-duc-country-club": {
     checkedAt: "2026-09-26",
-    sources: [["Vietnam Golf & Country Club 공식 소개", "https://www.vietnamgolfcc.com/vn/"]],
+    sources: [["Vietnam Golf & Country Club 공식 소개", "https://www.vietnamgolfcc.com/vn/"], ["동코스 공식 소개", "https://vietnamgolfcc.com/en/east-course"], ["공식 이용 예절", "https://vietnamgolfcc.com/en/club-etiquette.html"]],
     faqs: [
       ["투득CC 예약서에서 어떤 골프장 이름을 확인하나요?", "Vietnam Golf & Country Club을 확인하세요. 한국에서는 투득CC나 베트남CC 투득이라고도 부르는데 모두 같은 골프장입니다. 공식 소개의 전체 규모는 36홀입니다. ‘투득’이라는 지역명만 전달하지 말고 영문 상호와 이용할 홀 수를 함께 적어야 다른 코스와 혼동을 줄일 수 있습니다."],
-      ["투득 골프와 숙박을 함께 문의할 때 무엇을 나누나요?", "공식 사이트는 골프와 Lakeviews Villas를 따로 안내합니다. 골프 예약에 숙박이 자동 포함되는 것은 아닙니다. 라운드 날짜·인원·홀 수와 숙박 날짜·객실 수를 분리해서 요청하세요."]
+      ["동코스와 서코스는 무엇이 다른가요?", "공식 안내는 동코스(East)가 서코스(West)보다 페어웨이가 넓다고 적고 있습니다. 동코스는 자리를 잘 잡은 벙커와 물, 굴곡 있는 그린으로 지켜져 있습니다. 원하는 코스가 있으면 견적을 받을 때 함께 적어 주세요."],
+      ["티타임 몇 분 전에 도착해야 하나요?", "공식 이용 예절은 티타임 20분 전까지 도착하라고 하고, 30~40분 전이면 여유 있다고 안내합니다. 바깥 음식과 음료는 클럽하우스와 코스에 가져갈 수 없습니다."],
+      ["투득CC 안에서 숙박도 할 수 있나요?", "공식 사이트는 골프와 Lakeviews Villas를 따로 안내합니다. 골프 예약에 숙박이 자동 포함되는 것은 아닙니다. 라운드 날짜·인원·홀 수와 숙박 날짜·객실 수를 따로 적어 주세요."]
     ],
     related: ["hochiminh-thu-duc-golf-booking.html", "hochiminh-golf-36-hole-guide.html"]
   },
