@@ -1353,6 +1353,8 @@ export const services = [
 
 // 숙소(빌라·아파트) 안내는 자매 사이트 호치민풀빌라가 맡는다(2026-11-20 총괄 결정). 골프 상세 19쪽과 옛 주소는 moved로 308.
 // 대응표: 총괄 메모 골프숙소_301표_20261120.md. YOLO B·D·E는 풀빌라 기존 페이지(Y6·Y3·Y5)와 같은 숙소라 그쪽으로 보낸다.
+// 마사지 지도 주소. 정식 주소가 나오면 이 한 줄만 바꾼다.
+export const massageMapUrl = "https://vn-massage-map.vercel.app/?from=golf";
 export const poolvilla = {
   name: "호치민풀빌라",
   siteUrl: "https://hochiminhpoolvilla.com",
