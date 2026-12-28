@@ -138,6 +138,7 @@ export const courses = [
     board: "vungtau",
     drive: "2시간~2시간 30분",
     driveKm: "약 113~120km",
+    driveNote: "골프장 공식 안내는 호치민 시내에서 약 2시간 50분으로 더 넉넉하게 잡고 있으니, 라운드 날 출발 시각은 이 시간에 맞추세요.",
     province: "호치민시(구 바리아붕따우) 호짬",
     legacy: "golf-detail_hcm_6.html",
     name: "더 블러프스 그랜드 호짬",
