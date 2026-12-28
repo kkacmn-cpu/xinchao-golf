@@ -287,6 +287,9 @@ export const courseFacts = {
         "골프장 예약 양식의 티타임은 06:00~08:16, 11:00~13:16이고 15:32~16:04는 9홀용입니다. 비행기 도착 시간과 맞춰 볼 때 참고하세요.",
         "예약 양식에서 골프채 세트·골프화·우산 대여를 고를 수 있습니다. 필요한 것을 미리 알려 주세요.",
       ]],
+      ["숙소", [
+        "골프장 안 빌라는 공사 중이라 지금은 묵을 수 없습니다. 다시 여는 날은 아직 공지되지 않았습니다(2026년 12월 28일 공식 홈페이지 확인). 숙소는 나트랑 시내나 깜란 쪽으로 잡으시면 됩니다.",
+      ]],
     ],
     sources: [
       ["코스 소개", "https://diamondbaygolfvillas.com/en/diamond-bay-golf-villas.html"],
@@ -294,6 +297,7 @@ export const courseFacts = {
       ["연습장", "https://diamondbaygolfvillas.com/en/driving-range.html"],
       ["예약 양식", "https://diamondbaygolfvillas.com/en/booking.html"],
       ["운영 시간", "https://diamondbaygolfvillas.com/en/contact.html"],
+      ["빌라 공사 안내(2026년 12월 28일)", "https://diamondbaygolfvillas.com/en/coming-soon.html"],
     ],
   },
   "twin-doves-golf-club": {
