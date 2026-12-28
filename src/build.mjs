@@ -554,7 +554,7 @@ function courseGuideContent(course, guide) {
     ${deepFacts(course) ? "<p>문의 접수는 예약 확정이나 최종 요금 안내가 아닙니다.</p>" : `<h3>같은 조건으로 견적을 받으려면</h3><p>이용일·인원·홀 수·희망 티타임을 먼저 맞추고, 그린피·캐디·카트·팁·식사·차량·대여 장비·세금과 취소 조건을 나눠 확인하세요. 문의 접수는 예약 확정이나 최종 요금 안내가 아닙니다.</p>`}
     ${courseTopicGuides(course)}
     <h3>예약 준비에 이어서 읽기</h3><ul>${related}</ul><p>${topicHubs.map((hub) => `<a href="${hub.path}">${escapeHtml(hub.title)}</a>`).join(" · ")} · ${courseVehicleLink(course)} · ${boardLink(course)} · <a href="/golf#airport-times">공항→골프장 시간표</a></p>
-    <aside class="course-sources" aria-label="공식 출처"><h3>공식 출처</h3><p>자료 확인: <time datetime="${guide.checkedAt}">${guide.checkedAt}</time></p><ul>${guide.sources.map(([title, url]) => `<li><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a></li>`).join("")}</ul><p>${escapeHtml(guide.sourceNote || "공식 안내를 기준으로 골프장 이름과 코스 구성을 정리했습니다. 요금·티타임과 당일 운영·교통은 상담 때 그날 기준으로 확인해 드립니다.")}</p><a href="/source-policy.html">정보 출처 원칙</a></aside>
+    <aside class="course-sources" aria-label="공식 출처"><h3>공식 출처</h3><p>자료 확인: <time datetime="${guide.checkedAt}">${guide.checkedAt}</time></p><ul>${guide.sources.map(([title, url]) => `<li>${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a>` : escapeHtml(title)}</li>`).join("")}</ul><p>${escapeHtml(guide.sourceNote || "공식 안내를 기준으로 골프장 이름과 코스 구성을 정리했습니다. 요금·티타임과 당일 운영·교통은 상담 때 그날 기준으로 확인해 드립니다.")}</p><a href="/source-policy.html">정보 출처 원칙</a></aside>
   </section>`;
 }
 
@@ -777,13 +777,13 @@ const floorItems = decLive ? priceFloor.next.items : priceFloor.items;
 const floorOf = (course) => floorItems.find((x) => x.slug === course.slug);
 const nextOf = (course) => (decLive ? null : priceFloor.next.items.find((x) => x.slug === course.slug));
 const dec = (now, next) => (next == null || String(next) === String(now) ? String(now) : `<span data-dec="${escapeHtml(String(next))}" data-dec-from="${priceFloor.next.from}">${now}</span>`);
-const floorNoteOf = (month) => `견적기 평일 최저 요금(${month === priceFloor.next.validMonth ? `${priceFloor.next.label} 요금` : `${month} 요금표`})에 예약대행 수수료를 더해 1달러 ${priceFloor.rate.krwPerUsd.toLocaleString("ko-KR")}원으로 바꾼 값입니다. 날짜·시간대·카트 조건에 따라 달라집니다.`;
+const floorNoteOf = (month) => `평일 최저 요금(${month === priceFloor.next.validMonth ? `${priceFloor.next.label} 요금` : `${month} 요금표`}) 기준이고, 날짜·시간대·카트 조건에 따라 달라집니다.`;
 const floorNote = dec(escapeHtml(floorNoteOf(decLive ? priceFloor.next.validMonth : priceFloor.validMonth)), decLive ? null : floorNoteOf(priceFloor.next.validMonth));
 const decLabel = (tail) => (decLive ? `${priceFloor.next.label}${tail}` : dec("", `${priceFloor.next.label}${tail}`));
 const cardPrice = (course) => { const f = floorOf(course); const n = nextOf(course); return f ? `<p class="card-price">${decLabel(" ")}1인 1라운드 <strong>${dec(f.man, n?.man)}만 원~</strong> <small>($${dec(f.usd, n?.usd)}~)</small></p>` : ""; };
-const heroPrice = (course) => { const f = floorOf(course); const n = nextOf(course); return f ? `<p class="hero-price">${decLabel(" ")}1인 1라운드 <strong>${dec(f.man, n?.man)}만 원~</strong> <small>($${dec(f.usd, n?.usd)}~) 견적기 평일 최저 요금 기준 · 날짜·시간대·카트 조건에 따라 달라집니다</small></p>` : ""; };
+const heroPrice = (course) => { const f = floorOf(course); const n = nextOf(course); return f ? `<p class="hero-price">${decLabel(" ")}1인 1라운드 <strong>${dec(f.man, n?.man)}만 원~</strong> <small>($${dec(f.usd, n?.usd)}~) 평일 최저 요금 기준 · 날짜·시간대·카트 조건에 따라 달라집니다</small></p>` : ""; };
 // 12-03 전체점검 1주차 3번: 카드의 '○○만 원~' 아래(카드 묶음 끝)에 기준 한 줄. 가격 숫자는 그대로.
-const priceBasis = (list) => (list.some(floorOf) ? `<p class="price-basis">카드 가격 기준: 견적기 평일 최저 요금(${decLive ? priceFloor.next.label : `${priceFloor.validMonth} 요금표`}, 견적기 2026-11판)에 예약대행 수수료를 더해 원화로 바꾼 값입니다. 날짜·시간대·카트 조건에 따라 달라집니다.</p>` : "");
+const priceBasis = (list) => (list.some(floorOf) ? `<p class="price-basis">카드 가격 기준: 평일 최저 요금(${decLive ? priceFloor.next.label : `${priceFloor.validMonth} 요금표`})이고, 날짜·시간대·카트 조건에 따라 달라집니다.</p>` : "");
 const cardRating = (course) => { const r = googleRatings.items.find((x) => x.slug === course.slug); return r ? `<span class="card-rating" title="구글 지도 평점·후기 수(${googleRatings.checkedAt} 확인)"><b aria-hidden="true">★</b> ${r.rating.toFixed(1)} ${r.reviews ? `<small>후기 ${r.reviews.toLocaleString("ko-KR")}개</small>` : ""}</span>` : ""; };
 const ratingLine = (course) => { const r = googleRatings.items.find((x) => x.slug === course.slug); if (!r) return ""; const [y, m, d] = googleRatings.checkedAt.split("-"); return `<p class="g-rating"><a href="${escapeHtml(r.mapsUrl || "")}" target="_blank" rel="noopener"><span class="g-rating-star" aria-hidden="true">★</span> 구글 평점 <strong>${r.rating.toFixed(1)}</strong>${r.reviews ? ` · 후기 ${r.reviews.toLocaleString("ko-KR")}개` : ""}</a> <small>(${+y}.${+m}.${+d} 구글 지도 확인)</small></p>`; };
 // 12-21 총괄 검색 고침 4번(글계획 12-19): 탄손넛 쪽만 첫 화면 아래 '코스별 라운드 시간·공항 이동' 표 1개. 금액 없음.
@@ -808,10 +808,11 @@ function courseFactsSection(course) {
   if (!f) return "";
   const [y, m, d] = f.checkedAt.split("-").map(Number);
   const keep = (v) => (f.deep && v.length <= 5 ? ' style="white-space:nowrap"' : ""); // 휴대폰에서 3,616 같은 숫자가 두 줄로 갈라지지 않게
-  const table = f.table ? `<div class="table-scroll"><table class="airport-table rent-choose"><caption>${escapeHtml(f.table.caption)}</caption><thead><tr>${f.table.head.map((h) => `<th scope="col"${keep(h)}>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${f.table.rows.map(([a, ...rest]) => `<tr><th scope="row">${escapeHtml(a)}</th>${rest.map((v) => `<td${keep(v)}>${escapeHtml(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+  const table = f.table ? `<div class="table-scroll"><table class="airport-table rent-choose" style="overflow-wrap:break-word"><caption>${escapeHtml(f.table.caption)}</caption><thead><tr>${f.table.head.map((h) => `<th scope="col"${keep(h)}>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${f.table.rows.map(([a, ...rest]) => `<tr><th scope="row">${escapeHtml(a)}</th>${rest.map((v) => `<td${keep(v)}>${escapeHtml(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+  const paras = (list) => list.map((x) => `<p>${escapeHtml(x)}</p>`).join("");
   return `<section class="course-guide" id="course-facts" aria-labelledby="course-facts-title">
-    <h2 id="course-facts-title">${escapeHtml(f.title)}</h2><p>${escapeHtml(f.lead)}</p>${table}${f.ask ? teeAskBox(...f.ask) : ""}
-    ${f.groups.map(([title, items]) => `<h3>${escapeHtml(title)}</h3><ul>${items.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`).join("")}
+    <h2 id="course-facts-title">${escapeHtml(f.title)}</h2>${paras([].concat(f.lead))}${f.groups.some((g) => g[2]) ? "" : table}${paras(f.after || [])}${f.ask ? teeAskBox(...f.ask) : ""}
+    ${f.groups.map(([title, items, withTable]) => `<h3>${escapeHtml(title)}</h3>${withTable ? table : ""}${f.prose ? paras(items) : `<ul>${items.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>`}`).join("")}
     <p class="drive-note" style="margin-top:16px">출처: ${f.sources.map(([title, url]) => url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a>` : escapeHtml(title)).join(" · ")} (${y}년 ${m}월 ${d}일 확인). 운영 시간과 규정은 바뀔 수 있어 예약 때 다시 확인합니다.</p>
   </section>`;
 }
@@ -1004,7 +1005,7 @@ function hcmPlanSection() {
 const danangFaq = [
   ["다낭 도착한 날에도 골프를 칠 수 있나요?", "공항에서 가까운 몽고메리 링크스·레전드 다낭은 차로 20~30분 거리라 오전 도착이면 오후 라운드를 많이 묻습니다. 입국 심사와 골프백 찾는 시간을 더해 티오프를 잡아야 해서, 항공편 도착 시각을 같이 알려 주시면 가능한 시간대로 맞춰 드립니다."],
   ["풀빌라와 호텔 중 어디가 골프 일정에 맞나요?", "4명 넘는 일행이나 가족이 같이 오면 방이 여러 개인 풀빌라가 편하고, 2~4명이 골프 위주로 움직이면 미케 해변·시내 호텔이 이동이 가볍습니다. 인원과 방 수를 알려 주시면 두 가지를 함께 견적으로 비교해 드립니다."],
-  ["골프백이 많은데 차량은 어떻게 고르나요?", "사람 수만 보지 않고 골프백·캐리어 수로 차를 고릅니다. 2명이면 7인승, 3명 이상이면 16인승이 기본이고, 고급 차량을 원하시면 리무진 밴으로 바꿀 수 있습니다. 공항 픽업·골프장 왕복·호이안 저녁 이동을 한 차량 일정으로 묶어 안내합니다."],
+  ["골프백이 많은데 차량은 어떻게 고르나요?", "사람 수만 보지 않고 골프백·캐리어 수로 차를 고릅니다. 2명이면 7인승, 3명 이상이면 16인승이 기본이고, 고급 차량을 원하시면 리무진 밴으로 바꿀 수 있습니다. 공항 픽업과 골프장 왕복 차를 잡아 드리고, 호이안 저녁은 하루 차량으로 안내합니다."],
   ["다낭 비 오는 철에도 라운드가 되나요?", "다낭은 가을~초겨울(대략 9~12월)에 비가 잦습니다. 비가 와도 라운드는 대부분 진행되지만 폭우·번개 때는 골프장이 중단할 수 있어, 예약 전에 우천 취소·변경 규정을 골프장별로 확인해 드립니다."],
 ];
 
@@ -1054,7 +1055,7 @@ const regionHubs = {
       { img: "hotel-room.webp", alt: "다낭 시내 호텔 객실과 창밖 시내 전망", tag: "호텔", title: "해변·시내 호텔", text: "2~4명이 골프 위주로 움직이면 미케 해변·시내 4성 이하 호텔도 함께 비교합니다. 리조트 안 숙박은 골프장별로 확인합니다.", who: "2~4명 골프 위주" },
     ],
     stayMore: `골프장 안 리조트에 묵는 방법은 <a href="/guide/danang-golf-resort-stay-on-site.html">다낭 골프 리조트 숙박 글</a>에 정리했습니다.`,
-    carTitle: "다낭 차량 — 공항·골프장·호이안", carLead: "사람 수보다 골프백·캐리어 수로 차를 고릅니다. 공항 픽업, 골프장 왕복, 호이안 저녁·바나힐 이동을 한 차량 일정으로 묶습니다.",
+    carTitle: "다낭 차량 — 공항·골프장·호이안", carLead: "사람 수보다 골프백·캐리어 수로 차를 고릅니다. 공항 픽업과 골프장 왕복 차를 잡아 드리고, 호이안 저녁이나 바나힐은 하루 차량으로 안내합니다.",
     cars: hubCars("가족·접대 일정. 호이안·바나힐 하루 이동."),
     plans: [
       ["2박 4일 · 2라운드", ["1일차 밤 도착, 미케 해변 숙소", "2일차 몽고메리 링크스, 저녁 시내", "3일차 레전드 다낭, 저녁 호이안", "4일차 새벽 출국"]],
@@ -1077,7 +1078,7 @@ const regionHubs = {
       { img: "hotel-pool.webp", alt: "임페리얼 나트랑 호텔 옥상 수영장과 바다 전망", tag: "수영장", title: "수영장 있는 호텔", text: "라운드 안 하는 일행이 낮에 쉴 곳이 필요할 때 봅니다. 사진은 임페리얼 나트랑 옥상 수영장.", who: "골프 안 치는 일행이 있을 때" },
     ],
     stayMore: `숙소 위치를 고르는 기준은 <a href="/guide/nha-trang-golf-stay-area-cam-ranh-city-island.html">나트랑 골프 숙소 위치 글</a>에 정리했습니다.`,
-    carTitle: "나트랑 차량 — 공항·골프장·선착장", carLead: "깜란 공항과 나트랑 시내는 떨어져 있어 공항 픽업부터 정합니다. 공항·골프장·빈펄 선착장·시내 저녁 이동을 한 차량 일정으로 묶습니다.",
+    carTitle: "나트랑 차량 — 공항·골프장·선착장", carLead: "깜란 공항과 나트랑 시내는 떨어져 있어 공항 픽업부터 정합니다. 공항 픽업과 골프장·빈펄 선착장 가는 차를 잡아 드리고, 시내 저녁은 하루 차량으로 안내합니다.",
     cars: hubCars("가족·접대 일정. 공항 픽업과 시내 이동."),
     plans: [
       ["2박 4일 · 2라운드", ["1일차 밤 도착, 시내 숙소", "2일차 다이아몬드베이, 저녁 시내", "3일차 KN 골프 링크스, 라운드 뒤 공항 쪽", "4일차 새벽 출국"]],
@@ -1106,11 +1107,11 @@ const regionHubs = {
       { img: "hotel-pool.webp", alt: "푸꾸옥 오션펄 호텔 야외 수영장", tag: "즈엉동 수영장", title: "수영장 있는 호텔", text: "라운드 안 하는 일행이 낮에 쉴 곳이 필요할 때 봅니다. 사진은 푸꾸옥 오션펄 호텔.", who: "골프 안 치는 일행이 있을 때" },
     ],
     stayMore: `부모님과 함께라면 <a href="/guide/phu-quoc-parents-golf-stay.html">푸꾸옥 부모님 골프여행 숙소 글</a>에서 방 나누는 방법을 볼 수 있습니다.`,
-    carTitle: "푸꾸옥 차량 — 공항·골프장·즈엉동", carLead: "골프장 두 곳이 공항에서 섬 북쪽으로 올라간 곳에 있어 공항 픽업과 골프장 왕복부터 정합니다. 즈엉동 시내 저녁 식사·빈원더스 이동도 한 차량 일정으로 묶습니다.",
+    carTitle: "푸꾸옥 차량 — 공항·골프장·즈엉동", carLead: "골프장 두 곳이 공항에서 섬 북쪽으로 올라간 곳에 있어 공항 픽업과 골프장 왕복부터 정합니다. 즈엉동 시내 저녁 식사나 빈원더스는 하루 차량으로 안내합니다.",
     cars: hubCars("가족·접대 일정. 공항 픽업과 섬 안 이동."),
     plans: [
-      ["2박 4일 · 2라운드", ["1일차 밤 도착, 숙소 체크인", "2일차 오전 빈펄, 저녁 즈엉동 시내 식사", "3일차 오후 에스츄리 붕바우, 저녁 식사 뒤 밤에 공항으로", "4일차 새벽 비행기로 출국"]],
-      ["3박 5일 · 2라운드 + 쉬는 날", ["1일차 밤 도착, 숙소 체크인", "2일차 오전 빈펄, 오후 휴식", "3일차 빈원더스·사파리 또는 바다", "4일차 오후 에스츄리 붕바우, 저녁 식사 뒤 밤에 공항으로", "5일차 새벽 비행기로 출국"]],
+      ["2박 4일 · 2라운드", ["1일차 밤 도착, 숙소 체크인", "2일차 오전 빈펄, 저녁 즈엉동 시내 식사", "3일차 오후 에스츄리 붕바우, 저녁 식사 뒤 밤에 공항으로(하루 차량)", "4일차 새벽 비행기로 출국"]],
+      ["3박 5일 · 2라운드 + 쉬는 날", ["1일차 밤 도착, 숙소 체크인", "2일차 오전 빈펄, 오후 휴식", "3일차 빈원더스·사파리 또는 바다", "4일차 오후 에스츄리 붕바우, 저녁 식사 뒤 밤에 공항으로(하루 차량)", "5일차 새벽 비행기로 출국"]],
     ],
     faq: [
       ["푸꾸옥에 도착한 날에도 골프를 칠 수 있나요?", "빈펄은 공식 안내 티타임이 오전 6시부터 오후 3시까지이고 공항에서 차로 35~50분 걸립니다. 오전에 도착하는 항공편이면 오후 티오프를 알아볼 수 있습니다. 입국 심사와 골프백 찾는 시간을 더해야 하니 항공편 도착 시각을 같이 알려 주세요."],
@@ -1321,21 +1322,22 @@ function airportPage() {
   const faqs = [
     ["비행기가 늦게 도착하면 기사는 어떻게 하나요?", "편명을 함께 보내 주시면 실제 도착 시각에 맞춰 기사 일정을 잡습니다. 지연 때 대기 조건은 예약할 때 미리 안내해 드립니다."],
     ["밤늦게·새벽에 도착해도 픽업되나요?", "네. 늦은 밤·새벽 도착도 상담합니다. 시간대에 따라 요금이 달라질 수 있어 편명과 도착 시각을 보내 주시면 견적으로 안내합니다."],
-    ["패스트트랙은 무엇이고 언제까지 신청해야 하나요?", "공항 담당 직원이 이름 피켓으로 맞이해 입국(또는 출국) 심사를 전용 줄로 안내하는 서비스입니다. 여권 이름과 편명이 필요해 미리 신청할수록 확실합니다. 맞이하는 위치와 끝나는 지점은 예약 때 안내합니다."],
+    ["패스트트랙은 무엇이고 언제까지 신청해야 하나요?", "입국 심사나 출국 심사를 전용 줄로 안내하는 서비스입니다. 호치민 떤선녓 공항에 도착하시면 비행기에서 내려 입국심사장 쪽으로 오시는 곳에 LOVE VIETNAM 피켓을 든 공항 직원이 기다리고 있습니다. 손님 이름 피켓은 출구에서 만나는 기사가 듭니다. 여권 이름과 편명이 필요해 미리 신청할수록 확실합니다. 맞이하는 위치와 끝나는 지점은 예약 때 안내합니다."],
     ["골프백이 있으면 어떤 차가 맞나요?", "2명과 골프백 2개는 7인승, 3명 이상이면 16인승이 기본입니다(가장 경제적). 고급 차량을 원하면 카니발 7인승·9인승 리무진 밴을 안내합니다. 인원과 골프백·캐리어 수를 함께 알려 주세요."],
+    ["공항 픽업 때 환전이나 식사도 할 수 있나요?", "공항과 숙소 사이를 편하게 모셔다드려요. 차량은 중간에 들르지 않으니 환전이나 식사는 짐 푸신 뒤에 따로 다녀오시면 편하세요. 여러 곳을 들르고 싶으시면 하루 차량으로 견적을 드립니다."],
     ["공항에서 바로 골프장으로 갈 수 있나요?", "네. 도착일 라운드는 입국 심사·짐 찾기 시간과 공항→골프장 이동시간을 더해 티오프를 잡습니다. 골프장마다 공항 이동시간을 표로 정리해 두었습니다."],
   ];
   const services = [
-    ["공항 픽업", "도착", "출구에서 기사가 이름 피켓으로 맞이하고 숙소·골프장까지 모십니다.", "편명·도착 시각, 인원, 골프백·캐리어 수, 숙소 주소"],
-    ["공항 샌딩", "출국", "숙소·골프장에서 짐을 싣고 출국 시간에 맞춰 공항으로 모십니다.", "출국 편명·시각, 출발 장소, 인원·짐 수"],
+    ["공항 픽업", "도착", "출구에서 기사가 이름 피켓으로 맞이하고 숙소까지 바로 모십니다. 골프장으로 바로 가시는 차는 따로 견적에 넣어 드립니다.", "편명·도착 시각, 인원, 골프백·캐리어 수, 숙소 주소"],
+    ["공항 샌딩", "출국", "숙소에서 짐을 싣고 출국 시간에 맞춰 공항으로 바로 모십니다. 골프장에서 떠나시는 차는 따로 견적에 넣어 드립니다.", "출국 편명·시각, 출발 장소, 인원·짐 수"],
     ["입국 패스트트랙", "도착", "공항 직원이 맞이해 입국 심사를 전용 줄로 안내합니다. 부모님·아이 동반, 단체에 많이 씁니다.", "여권 영문 이름, 편명, 인원(성인·아동)"],
-    ["출국 패스트트랙", "출국", "체크인 뒤 출국 심사·보안 검색을 전용 줄로 안내합니다.", "여권 영문 이름, 출국 편명, 인원"],
+    ["출국 패스트트랙", "출국", "체크인 뒤 출국 심사를 전용 줄로 안내합니다.", "여권 영문 이름, 출국 편명, 인원"],
   ];
   const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><span aria-current="page">공항 픽업·패스트트랙</span></nav>
     <section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/service-vehicle.webp')"><div class="shell"><p class="eyebrow">공항 픽업·샌딩 · 패스트트랙</p><h1>호치민 공항 픽업·골프 픽업·패스트트랙, <span class="nowrap">카톡으로 예약 문의</span></h1><p>떤선녓 국제공항(탄손넛 공항)에서 숙소까지, 공항과 골프장을 오가는 호치민 골프 픽업까지. 편명·인원·짐만 보내 주시면 차량과 패스트트랙을 함께 잡아 드립니다.</p><div class="hero-x-actions"><a class="button button-kakao" href="#req">1분 요청서 쓰기</a><a class="button button-glass" href="${airportGo}">카톡 바로 문의</a></div><div class="airport-send-card"><p class="airport-send-title">픽업 문의 때 보낼 것</p><ul><li>편명</li><li>도착일과 현지 시각</li><li>인원</li><li>숙소명</li><li>캐리어와 골프백 개수</li></ul><p class="airport-send-ft">차량 없이 패스트트랙만이면 요청서에 기본 선택된 ‘공항 픽업’을 눌러 해제하고 보내 주세요.</p></div></div></section>
     ${airportReqCard()}
     <section class="section shell"><div class="section-heading"><div><p class="eyebrow">도착하는 날</p><h2>비행기에서 숙소까지 이렇게 진행됩니다</h2></div></div>
-      <ol class="airport-steps"><li><strong>예약 확정</strong><span>편명·인원·짐을 보내 주시면 차량과 패스트트랙을 확정하고 기사 정보를 카톡으로 보내 드립니다.</span></li><li><strong>입국 패스트트랙 <small>(신청 시)</small></strong><span>공항 직원이 이름 피켓으로 맞이해 입국 심사를 전용 줄로 안내합니다.</span></li><li><strong>짐 찾기</strong><span>골프백·캐리어를 모두 받은 뒤 출구로 나옵니다.</span></li><li><strong>기사 미팅</strong><span>출구에서 이름 피켓을 든 기사를 만납니다. 손님 단톡방에서 기사가 실시간 위치를 알려 드립니다.</span></li><li><strong>숙소·골프장 도착</strong><span>시내 숙소, 풀빌라, 또는 바로 골프장으로 이동합니다.</span></li></ol>
+      <ol class="airport-steps"><li><strong>예약 확정</strong><span>편명·인원·짐을 보내 주시면 차량과 패스트트랙을 확정하고 기사 정보를 카톡으로 보내 드립니다.</span></li><li><strong>입국 패스트트랙 <small>(신청 시)</small></strong><span>비행기에서 내려 입국심사장 쪽으로 오시면 LOVE VIETNAM 피켓을 든 공항 직원이 맞이해 입국 심사를 전용 줄로 안내합니다.</span></li><li><strong>짐 찾기</strong><span>골프백·캐리어를 모두 받은 뒤 출구로 나옵니다.</span></li><li><strong>기사 미팅</strong><span>출구에서 이름 피켓을 든 기사를 만납니다. 손님 단톡방에서 기사가 실시간 위치를 알려 드립니다.</span></li><li><strong>숙소 도착</strong><span>시내 숙소나 풀빌라까지 바로 모십니다. 골프장으로 바로 가시는 차는 따로 견적에 넣어 드립니다.</span></li></ol>
     </section>
     <section class="section section-tint"><div class="shell"><div class="section-heading"><div><p class="eyebrow">맡길 수 있는 것</p><h2>네 가지를 한 번에 또는 따로</h2></div></div>
       <div class="option-grid">${services.map(([name, tag, text, need]) => `<article><span>${tag}</span><h3>${name}</h3><p>${text}</p><p class="airport-need"><b>보내 주실 것</b> ${need}</p></article>`).join("")}</div>
@@ -1887,7 +1889,7 @@ async function build() {
     title: "출처 원칙: 골프장 요금 구성·규정 자료를 확인하는 기준",
     description: "신짜오골프가 골프장·차량·숙소 정보를 어디서 확인하고 어떻게 표시하는지, 정보가 바뀌었을 때 고치는 기준을 안내합니다.",
     pathname: "/source-policy.html",
-    content: "<h2>출처 우선순위</h2><p>골프장과 서비스 운영 주체가 제공하는 공식 안내처럼 원정보에 가까운 출처를 우선합니다. 제3자 자료는 비교와 발견을 돕는 보조 자료로 사용합니다.</p><h2>변동 정보</h2><p>가격, 티오프, 포함 항목, 휴장과 차량 가능 여부는 수시로 달라질 수 있습니다. 확인 시점이 오래됐거나 출처가 서로 다르면 확정 정보로 표시하지 않고 상담 시점에 다시 확인합니다.</p><h2>표시하지 않는 정보</h2><p>근거가 부족한 최저가, 보장되지 않은 예약 가능 여부, 검증되지 않은 평점과 후기는 구조화 데이터나 본문에 넣지 않습니다. 예외로 골프장 카드의 '○○만 원~'은 견적기 평일 최저 요금에 예약대행 수수료를 더해 원화로 바꾼 값이며, 그 기준을 카드 옆에 한 줄로 함께 적습니다.</p>",
+    content: "<h2>출처 우선순위</h2><p>골프장과 서비스 운영 주체가 제공하는 공식 안내처럼 원정보에 가까운 출처를 우선합니다. 제3자 자료는 비교와 발견을 돕는 보조 자료로 사용합니다.</p><h2>변동 정보</h2><p>가격, 티오프, 포함 항목, 휴장과 차량 가능 여부는 수시로 달라질 수 있습니다. 확인 시점이 오래됐거나 출처가 서로 다르면 확정 정보로 표시하지 않고 상담 시점에 다시 확인합니다.</p><h2>표시하지 않는 정보</h2><p>근거가 부족한 최저가, 보장되지 않은 예약 가능 여부, 검증되지 않은 평점과 후기는 구조화 데이터나 본문에 넣지 않습니다. 예외로 골프장 카드의 '○○만 원~'은 평일 최저 요금이며, 그 기준을 카드 옆에 한 줄로 함께 적습니다.</p>",
   }));
   await write("faq.html", faqPage());
   await write("404.html", notFoundPage());

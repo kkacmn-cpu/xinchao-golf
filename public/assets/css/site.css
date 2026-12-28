@@ -1375,7 +1375,7 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 @media (min-width:761px){
   .course-hero.is-lowres .course-hero-media{overflow:hidden;background:#0b120e;isolation:isolate}
   .course-hero.is-lowres .course-hero-media::before{content:"";position:absolute;inset:-40px;background:var(--hero-img) center/cover no-repeat;filter:blur(26px) brightness(.72)}
-  .course-hero.is-lowres .course-hero-media img{position:relative;width:min(100%,var(--hero-w));height:min(100%,var(--hero-h));object-fit:cover;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+  .course-hero.is-lowres .course-hero-media img{position:relative;width:min(100%,var(--hero-w));height:min(100%,var(--hero-h));object-fit:cover;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,#000 calc(var(--hero-h) - 90px),transparent var(--hero-h));mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,#000 calc(var(--hero-h) - 90px),transparent var(--hero-h));-webkit-mask-composite:source-in;mask-composite:intersect}
   .course-hero.is-lowres .course-hero-media::after{z-index:1}
 }
 /* 골프 일정 바로 짜기(2026-11-27) */
