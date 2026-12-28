@@ -444,7 +444,7 @@ document.querySelectorAll("[data-one-tap]").forEach((link) => {
       const again = seen.has(c.s); seen.add(c.s);
       const when = `${i + 1}일째`;
       lines.push(`${i + 1}. ${when} ${c.n}`);
-      return `<li><a href="/golf/${c.s}.html"><img src="/assets/images/${esc(c.i)}" width="120" height="80" loading="lazy" decoding="async" alt=""><span class="plan-text"><span class="plan-when">${i + 1}라운드 · ${esc(when)}</span><strong>${esc(c.n)}${again ? " <small>(한 번 더)</small>" : ""}</strong><small>${esc(c.h)} · ✈ ${esc(c.ap)} 공항 ${esc(c.d)}${c.r ? ` · ★ ${c.r.toFixed(1)}` : ""}</small></span></a></li>`;
+      return `<li><a href="/golf/${c.s}.html">${c.i ? `<img src="/assets/images/${esc(c.i)}" width="120" height="80" loading="lazy" decoding="async" alt="">` : ""}<span class="plan-text"><span class="plan-when">${i + 1}라운드 · ${esc(when)}</span><strong>${esc(c.n)}${again ? " <small>(한 번 더)</small>" : ""}</strong><small>${esc(c.h)} · ✈ ${esc(c.ap)} 공항 ${esc(c.d)}${c.r ? ` · ★ ${c.r.toFixed(1)}` : ""}</small></span></a></li>`;
     }).join("");
     const areaName = box.querySelector(`[data-plan="area"][data-value="${state.area}"]`)?.textContent || "";
     go.dataset.oneTap = `[신짜오골프] 골프 일정 견적 문의\n지역: ${areaName} / 라운드 ${state.rounds}번\n${lines.join("\n")}\n날짜: \n인원: \n이 일정으로 티타임·견적 부탁드려요.`;
