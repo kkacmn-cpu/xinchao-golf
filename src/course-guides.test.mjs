@@ -13,7 +13,7 @@ test("every course has its own source-bound questions and existing article links
   for (const g of Object.values(courseGuides)) {
     assert.match(g.checkedAt, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(g.sources.length > 0 && g.faqs.length >= 2 && g.related.length >= 2);
-    for (const [title, url] of g.sources) assert.ok(title && new URL(url).protocol === "https:");
+    for (const [title, url] of g.sources) assert.ok(title && (!url || new URL(url).protocol === "https:"));
     for (const [q, a] of g.faqs) assert.ok(q && a.length > 50);
   }
 });
@@ -30,7 +30,7 @@ for (const course of courses) test(`${course.slug}: HTML and FAQ agree; canonica
   const shown = deep ? [...deep.asks, ...courseFaqs(course).filter(([q]) => !/까지 얼마나 걸리나요\?$/.test(q))] : courseFaqs(course);
   assert.deepEqual(faq.mainEntity.map(q => [q.name, q.acceptedAnswer.text]), shown);
   for (const [q, a] of shown) { assert.ok(visible.includes(escaped(q))); assert.ok(visible.includes(escaped(a))); }
-  for (const [, url] of g.sources) assert.ok(visible.includes(`href="${url}"`));
+  for (const [, url] of g.sources) assert.ok(!url || visible.includes(`href="${url}"`));
   for (const file of g.related) {
     const href = file.startsWith("guide/") ? `/${file}` : `/blog/${file}`;
     assert.ok(visible.includes(`href="${href}"`));

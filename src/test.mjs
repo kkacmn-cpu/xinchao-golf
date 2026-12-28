@@ -574,7 +574,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
     const html = await readFile(path.join(dist, relative), "utf8");
     const guide = courseGuides[slug];
     if (!guide?.sources?.length) failures.push(`${relative}: 출처(sources) 없음`);
-    else for (const [, url] of guide.sources) if (!html.includes(`href="${url}"`)) failures.push(`${relative}: 출처 링크 누락 (${url})`);
+    else for (const [, url] of guide.sources) if (url && !html.includes(`href="${url}"`)) failures.push(`${relative}: 출처 링크 누락 (${url})`);
     if (!html.includes('<aside class="course-sources"') || !html.includes(guide?.sourceNote || "출처 문구 없음")) failures.push(`${relative}: 출처 상자·안내 문구 누락`);
     if (!html.includes('<details class="pay-guide-compact">')) failures.push(`${relative}: 요금 구성 접이식 안내 누락`);
     if (!html.includes('<ul class="detail-steps">')) failures.push(`${relative}: 예약 단계 누락`);

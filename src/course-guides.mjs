@@ -165,7 +165,7 @@ export const courseGuides = {
   },
   "tam-dao-golf": {
     checkedAt: "2026-11-14",
-    sources: [["땀다오 공식 예약 규정", "https://tamdaogolf.com/booking-regulations.html"], ["땀다오 공식 소개", "https://tamdaogolf.com/page/gioi-thieu.html"]],
+    sources: [["설계사 IMG 소개", "https://www.imgprestige.com/tam-dao-golf-resort"], ["땀다오 골프장 공식 안내(예약 규정, 골프장 소개)"]],
     faqs: [
       ["땀다오 골프장은 노이바이 공항에서 바로 갈 수 있나요?", "땀다오는 하노이 시내보다 노이바이 공항 쪽에 가까워 도착일이나 출국일에 라운드를 넣는 일정이 많습니다. 항공 도착 뒤 입국·짐 찾기 시간을 더해 티오프를 잡고, 골프백을 실을 차량을 미리 정하세요."],
       ["땀다오 여름에는 티오프 시간이 바뀌나요?", "땀다오는 계절에 따라 티오프 시간 변경을 공지한 적이 있습니다. 예전 일정표를 그대로 쓰지 말고 예약일 기준 운영 시간과 확정 티오프를 다시 확인하세요."]
