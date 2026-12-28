@@ -808,7 +808,7 @@ function courseFactsSection(course) {
   if (!f) return "";
   const [y, m, d] = f.checkedAt.split("-").map(Number);
   const keep = (v) => (f.deep && v.length <= 5 ? ' style="white-space:nowrap"' : ""); // 휴대폰에서 3,616 같은 숫자가 두 줄로 갈라지지 않게
-  const table = f.table ? `<div class="table-scroll"><table class="airport-table rent-choose"${f.prose ? ' style="overflow-wrap:break-word"' : ""}><caption>${escapeHtml(f.table.caption)}</caption><thead><tr>${f.table.head.map((h) => `<th scope="col"${keep(h)}>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${f.table.rows.map(([a, ...rest]) => `<tr><th scope="row">${escapeHtml(a)}</th>${rest.map((v) => `<td${keep(v)}>${escapeHtml(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+  const table = f.table ? `<div class="table-scroll"><table class="airport-table rent-choose" style="overflow-wrap:break-word"><caption>${escapeHtml(f.table.caption)}</caption><thead><tr>${f.table.head.map((h) => `<th scope="col"${keep(h)}>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${f.table.rows.map(([a, ...rest]) => `<tr><th scope="row">${escapeHtml(a)}</th>${rest.map((v) => `<td${keep(v)}>${escapeHtml(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
   const paras = (list) => list.map((x) => `<p>${escapeHtml(x)}</p>`).join("");
   return `<section class="course-guide" id="course-facts" aria-labelledby="course-facts-title">
     <h2 id="course-facts-title">${escapeHtml(f.title)}</h2>${paras([].concat(f.lead))}${f.groups.some((g) => g[2]) ? "" : table}${paras(f.after || [])}${f.ask ? teeAskBox(...f.ask) : ""}
