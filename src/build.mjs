@@ -1321,7 +1321,7 @@ function airportPage() {
   const faqs = [
     ["비행기가 늦게 도착하면 기사는 어떻게 하나요?", "편명을 함께 보내 주시면 실제 도착 시각에 맞춰 기사 일정을 잡습니다. 지연 때 대기 조건은 예약할 때 미리 안내해 드립니다."],
     ["밤늦게·새벽에 도착해도 픽업되나요?", "네. 늦은 밤·새벽 도착도 상담합니다. 시간대에 따라 요금이 달라질 수 있어 편명과 도착 시각을 보내 주시면 견적으로 안내합니다."],
-    ["패스트트랙은 무엇이고 언제까지 신청해야 하나요?", "공항 담당 직원이 이름 피켓으로 맞이해 입국(또는 출국) 심사를 전용 줄로 안내하는 서비스입니다. 여권 이름과 편명이 필요해 미리 신청할수록 확실합니다. 맞이하는 위치와 끝나는 지점은 예약 때 안내합니다."],
+    ["패스트트랙은 무엇이고 언제까지 신청해야 하나요?", "입국 심사나 출국 심사를 전용 줄로 안내하는 서비스입니다. 호치민 떤선녓 공항에 도착하시면 비행기에서 내려 입국심사장 쪽으로 오시는 곳에 LOVE VIETNAM 피켓을 든 공항 직원이 기다리고 있습니다. 손님 이름 피켓은 출구에서 만나는 기사가 듭니다. 여권 이름과 편명이 필요해 미리 신청할수록 확실합니다. 맞이하는 위치와 끝나는 지점은 예약 때 안내합니다."],
     ["골프백이 있으면 어떤 차가 맞나요?", "2명과 골프백 2개는 7인승, 3명 이상이면 16인승이 기본입니다(가장 경제적). 고급 차량을 원하면 카니발 7인승·9인승 리무진 밴을 안내합니다. 인원과 골프백·캐리어 수를 함께 알려 주세요."],
     ["공항 픽업 때 환전이나 식사도 할 수 있나요?", "공항과 숙소 사이를 편하게 모셔다드려요. 차량은 중간에 들르지 않으니 환전이나 식사는 짐 푸신 뒤에 따로 다녀오시면 편하세요. 여러 곳을 들르고 싶으시면 하루 차량으로 견적을 드립니다."],
     ["공항에서 바로 골프장으로 갈 수 있나요?", "네. 도착일 라운드는 입국 심사·짐 찾기 시간과 공항→골프장 이동시간을 더해 티오프를 잡습니다. 골프장마다 공항 이동시간을 표로 정리해 두었습니다."],
@@ -1336,7 +1336,7 @@ function airportPage() {
     <section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/service-vehicle.webp')"><div class="shell"><p class="eyebrow">공항 픽업·샌딩 · 패스트트랙</p><h1>호치민 공항 픽업·골프 픽업·패스트트랙, <span class="nowrap">카톡으로 예약 문의</span></h1><p>떤선녓 국제공항(탄손넛 공항)에서 숙소까지, 공항과 골프장을 오가는 호치민 골프 픽업까지. 편명·인원·짐만 보내 주시면 차량과 패스트트랙을 함께 잡아 드립니다.</p><div class="hero-x-actions"><a class="button button-kakao" href="#req">1분 요청서 쓰기</a><a class="button button-glass" href="${airportGo}">카톡 바로 문의</a></div><div class="airport-send-card"><p class="airport-send-title">픽업 문의 때 보낼 것</p><ul><li>편명</li><li>도착일과 현지 시각</li><li>인원</li><li>숙소명</li><li>캐리어와 골프백 개수</li></ul><p class="airport-send-ft">차량 없이 패스트트랙만이면 요청서에 기본 선택된 ‘공항 픽업’을 눌러 해제하고 보내 주세요.</p></div></div></section>
     ${airportReqCard()}
     <section class="section shell"><div class="section-heading"><div><p class="eyebrow">도착하는 날</p><h2>비행기에서 숙소까지 이렇게 진행됩니다</h2></div></div>
-      <ol class="airport-steps"><li><strong>예약 확정</strong><span>편명·인원·짐을 보내 주시면 차량과 패스트트랙을 확정하고 기사 정보를 카톡으로 보내 드립니다.</span></li><li><strong>입국 패스트트랙 <small>(신청 시)</small></strong><span>공항 직원이 이름 피켓으로 맞이해 입국 심사를 전용 줄로 안내합니다.</span></li><li><strong>짐 찾기</strong><span>골프백·캐리어를 모두 받은 뒤 출구로 나옵니다.</span></li><li><strong>기사 미팅</strong><span>출구에서 이름 피켓을 든 기사를 만납니다. 손님 단톡방에서 기사가 실시간 위치를 알려 드립니다.</span></li><li><strong>숙소·골프장 도착</strong><span>시내 숙소, 풀빌라, 또는 바로 골프장으로 이동합니다.</span></li></ol>
+      <ol class="airport-steps"><li><strong>예약 확정</strong><span>편명·인원·짐을 보내 주시면 차량과 패스트트랙을 확정하고 기사 정보를 카톡으로 보내 드립니다.</span></li><li><strong>입국 패스트트랙 <small>(신청 시)</small></strong><span>비행기에서 내려 입국심사장 쪽으로 오시면 LOVE VIETNAM 피켓을 든 공항 직원이 맞이해 입국 심사를 전용 줄로 안내합니다.</span></li><li><strong>짐 찾기</strong><span>골프백·캐리어를 모두 받은 뒤 출구로 나옵니다.</span></li><li><strong>기사 미팅</strong><span>출구에서 이름 피켓을 든 기사를 만납니다. 손님 단톡방에서 기사가 실시간 위치를 알려 드립니다.</span></li><li><strong>숙소·골프장 도착</strong><span>시내 숙소, 풀빌라, 또는 바로 골프장으로 이동합니다.</span></li></ol>
     </section>
     <section class="section section-tint"><div class="shell"><div class="section-heading"><div><p class="eyebrow">맡길 수 있는 것</p><h2>네 가지를 한 번에 또는 따로</h2></div></div>
       <div class="option-grid">${services.map(([name, tag, text, need]) => `<article><span>${tag}</span><h3>${name}</h3><p>${text}</p><p class="airport-need"><b>보내 주실 것</b> ${need}</p></article>`).join("")}</div>
