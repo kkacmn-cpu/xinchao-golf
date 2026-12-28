@@ -302,7 +302,7 @@ export const courses = [
     drive: "40~60분",
     driveKm: "약 30~35km",
     image: "courses/golf-long-bien-golf-course.webp",
-    gallery: ["courses/golf-long-bien-golf-course-1.webp", "courses/golf-long-bien-golf-course-2.webp", "courses/golf-long-bien-golf-course-3.webp"],
+    gallery: ["courses/golf-long-bien-golf-course-1.webp", "courses/golf-long-bien-golf-course-3.webp"],
     summary: "하노이 시내 안에 있는 27홀 골프장입니다. 조명 시설이 있어 야간 라운드 문의가 많습니다.",
     points: ["하노이 시내", "27홀 A·B·C", "야간 라운드 상담"],
   },
