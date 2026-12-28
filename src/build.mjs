@@ -777,13 +777,13 @@ const floorItems = decLive ? priceFloor.next.items : priceFloor.items;
 const floorOf = (course) => floorItems.find((x) => x.slug === course.slug);
 const nextOf = (course) => (decLive ? null : priceFloor.next.items.find((x) => x.slug === course.slug));
 const dec = (now, next) => (next == null || String(next) === String(now) ? String(now) : `<span data-dec="${escapeHtml(String(next))}" data-dec-from="${priceFloor.next.from}">${now}</span>`);
-const floorNoteOf = (month) => `견적기 평일 최저 요금(${month === priceFloor.next.validMonth ? `${priceFloor.next.label} 요금` : `${month} 요금표`})에 예약대행 수수료를 더해 1달러 ${priceFloor.rate.krwPerUsd.toLocaleString("ko-KR")}원으로 바꾼 값입니다. 날짜·시간대·카트 조건에 따라 달라집니다.`;
+const floorNoteOf = (month) => `평일 최저 요금(${month === priceFloor.next.validMonth ? `${priceFloor.next.label} 요금` : `${month} 요금표`})에 예약대행 수수료를 더해 1달러 ${priceFloor.rate.krwPerUsd.toLocaleString("ko-KR")}원으로 바꾼 값입니다. 날짜·시간대·카트 조건에 따라 달라집니다.`;
 const floorNote = dec(escapeHtml(floorNoteOf(decLive ? priceFloor.next.validMonth : priceFloor.validMonth)), decLive ? null : floorNoteOf(priceFloor.next.validMonth));
 const decLabel = (tail) => (decLive ? `${priceFloor.next.label}${tail}` : dec("", `${priceFloor.next.label}${tail}`));
 const cardPrice = (course) => { const f = floorOf(course); const n = nextOf(course); return f ? `<p class="card-price">${decLabel(" ")}1인 1라운드 <strong>${dec(f.man, n?.man)}만 원~</strong> <small>($${dec(f.usd, n?.usd)}~)</small></p>` : ""; };
-const heroPrice = (course) => { const f = floorOf(course); const n = nextOf(course); return f ? `<p class="hero-price">${decLabel(" ")}1인 1라운드 <strong>${dec(f.man, n?.man)}만 원~</strong> <small>($${dec(f.usd, n?.usd)}~) 견적기 평일 최저 요금 기준 · 날짜·시간대·카트 조건에 따라 달라집니다</small></p>` : ""; };
+const heroPrice = (course) => { const f = floorOf(course); const n = nextOf(course); return f ? `<p class="hero-price">${decLabel(" ")}1인 1라운드 <strong>${dec(f.man, n?.man)}만 원~</strong> <small>($${dec(f.usd, n?.usd)}~) 평일 최저 요금 기준 · 날짜·시간대·카트 조건에 따라 달라집니다</small></p>` : ""; };
 // 12-03 전체점검 1주차 3번: 카드의 '○○만 원~' 아래(카드 묶음 끝)에 기준 한 줄. 가격 숫자는 그대로.
-const priceBasis = (list) => (list.some(floorOf) ? `<p class="price-basis">카드 가격 기준: 견적기 평일 최저 요금(${decLive ? priceFloor.next.label : `${priceFloor.validMonth} 요금표`}, 견적기 2026-11판)에 예약대행 수수료를 더해 원화로 바꾼 값입니다. 날짜·시간대·카트 조건에 따라 달라집니다.</p>` : "");
+const priceBasis = (list) => (list.some(floorOf) ? `<p class="price-basis">카드 가격 기준: 평일 최저 요금(${decLive ? priceFloor.next.label : `${priceFloor.validMonth} 요금표`})에 예약대행 수수료를 더해 원화로 바꾼 값입니다. 날짜·시간대·카트 조건에 따라 달라집니다.</p>` : "");
 const cardRating = (course) => { const r = googleRatings.items.find((x) => x.slug === course.slug); return r ? `<span class="card-rating" title="구글 지도 평점·후기 수(${googleRatings.checkedAt} 확인)"><b aria-hidden="true">★</b> ${r.rating.toFixed(1)} ${r.reviews ? `<small>후기 ${r.reviews.toLocaleString("ko-KR")}개</small>` : ""}</span>` : ""; };
 const ratingLine = (course) => { const r = googleRatings.items.find((x) => x.slug === course.slug); if (!r) return ""; const [y, m, d] = googleRatings.checkedAt.split("-"); return `<p class="g-rating"><a href="${escapeHtml(r.mapsUrl || "")}" target="_blank" rel="noopener"><span class="g-rating-star" aria-hidden="true">★</span> 구글 평점 <strong>${r.rating.toFixed(1)}</strong>${r.reviews ? ` · 후기 ${r.reviews.toLocaleString("ko-KR")}개` : ""}</a> <small>(${+y}.${+m}.${+d} 구글 지도 확인)</small></p>`; };
 // 12-21 총괄 검색 고침 4번(글계획 12-19): 탄손넛 쪽만 첫 화면 아래 '코스별 라운드 시간·공항 이동' 표 1개. 금액 없음.
@@ -1887,7 +1887,7 @@ async function build() {
     title: "출처 원칙: 골프장 요금 구성·규정 자료를 확인하는 기준",
     description: "신짜오골프가 골프장·차량·숙소 정보를 어디서 확인하고 어떻게 표시하는지, 정보가 바뀌었을 때 고치는 기준을 안내합니다.",
     pathname: "/source-policy.html",
-    content: "<h2>출처 우선순위</h2><p>골프장과 서비스 운영 주체가 제공하는 공식 안내처럼 원정보에 가까운 출처를 우선합니다. 제3자 자료는 비교와 발견을 돕는 보조 자료로 사용합니다.</p><h2>변동 정보</h2><p>가격, 티오프, 포함 항목, 휴장과 차량 가능 여부는 수시로 달라질 수 있습니다. 확인 시점이 오래됐거나 출처가 서로 다르면 확정 정보로 표시하지 않고 상담 시점에 다시 확인합니다.</p><h2>표시하지 않는 정보</h2><p>근거가 부족한 최저가, 보장되지 않은 예약 가능 여부, 검증되지 않은 평점과 후기는 구조화 데이터나 본문에 넣지 않습니다. 예외로 골프장 카드의 '○○만 원~'은 견적기 평일 최저 요금에 예약대행 수수료를 더해 원화로 바꾼 값이며, 그 기준을 카드 옆에 한 줄로 함께 적습니다.</p>",
+    content: "<h2>출처 우선순위</h2><p>골프장과 서비스 운영 주체가 제공하는 공식 안내처럼 원정보에 가까운 출처를 우선합니다. 제3자 자료는 비교와 발견을 돕는 보조 자료로 사용합니다.</p><h2>변동 정보</h2><p>가격, 티오프, 포함 항목, 휴장과 차량 가능 여부는 수시로 달라질 수 있습니다. 확인 시점이 오래됐거나 출처가 서로 다르면 확정 정보로 표시하지 않고 상담 시점에 다시 확인합니다.</p><h2>표시하지 않는 정보</h2><p>근거가 부족한 최저가, 보장되지 않은 예약 가능 여부, 검증되지 않은 평점과 후기는 구조화 데이터나 본문에 넣지 않습니다. 예외로 골프장 카드의 '○○만 원~'은 평일 최저 요금에 예약대행 수수료를 더해 원화로 바꾼 값이며, 그 기준을 카드 옆에 한 줄로 함께 적습니다.</p>",
   }));
   await write("faq.html", faqPage());
   await write("404.html", notFoundPage());
