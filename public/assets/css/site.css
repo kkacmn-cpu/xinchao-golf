@@ -875,8 +875,8 @@ h3{font-size:1.15rem;line-height:1.4}
 .detail-gallery{grid-template-columns:1fr 1fr;margin-top:0}
 .detail-gallery a:first-child:nth-last-child(2n+1){grid-column:span 2}
 .detail-gallery img{aspect-ratio:3/2}
-/* 12-28 롱비엔: 사진첩이 두 장이면 넓은 화면에서 옆 정보 칸보다 낮아 위아래가 빈다 → 두 장을 크게 위아래로 */
-@media (min-width:761px){.detail-gallery a[href*="golf-long-bien"]:first-child:nth-last-child(2),.detail-gallery a[href*="golf-long-bien"]:first-child:nth-last-child(2)+a{grid-column:span 2}.detail-gallery a[href*="golf-long-bien"]:first-child:nth-last-child(2) img,.detail-gallery a[href*="golf-long-bien"]:first-child:nth-last-child(2)+a img{aspect-ratio:2/1}}
+/* 12-28: 골프장 사진첩이 두 장이면 넓은 화면에서 옆 정보 칸보다 낮아 위아래가 빈다 → 두 장을 크게 위아래로 */
+@media (min-width:761px){.detail-gallery a:first-child:nth-last-child(2),.detail-gallery a:first-child:nth-last-child(2)+a{grid-column:span 2}.detail-gallery a:first-child:nth-last-child(2) img,.detail-gallery a:first-child:nth-last-child(2)+a img{aspect-ratio:2/1}}
 .detail-summary .eyebrow{margin-bottom:12px}
 @media (min-width:761px){
   .course-hero{min-height:min(74vh,640px);display:flex;align-items:flex-end;color:#fff;background:#0b120e}
