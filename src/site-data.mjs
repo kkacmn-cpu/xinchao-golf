@@ -52,7 +52,7 @@ export const courses = [
     access: "호치민 도심에서 이동하기 편한 편",
     image: "courses/golf-thu-duc-country-club-1.webp",
     gallery: ["courses/golf-thu-duc-country-club-2.webp", "courses/golf-thu-duc-country-club-3.webp", "course-thu-duc.webp"],
-    summary: "투득CC는 떤선녓 공항에서 차로 40~60분 걸리는 36홀 골프장입니다. 동코스(East)는 서코스(West)보다 페어웨이가 넓고, 벙커와 물, 굴곡 있는 그린으로 지켜져 있습니다.",
+    summary: "투득CC는 떤선녓 공항에서 차로 40~60분 걸리는 36홀 골프장입니다. 동코스(East)는 서코스(West)보다 페어웨이가 넓고, 벙커와 물, 굴곡 있는 그린이 곳곳에 있습니다.",
     points: ["36홀 규모", "도심 접근성", "첫 호치민 골프여행에 적합"],
   },
   {
