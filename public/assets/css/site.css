@@ -1524,3 +1524,7 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 .blog-sources{margin-top:40px;padding-top:18px;border-top:1px solid var(--line)}
 .blog-sources h2{font-size:18px;margin:0 0 10px}
 .blog-sources li{font-size:15px;color:var(--muted)}
+/* 12-28 설명 글 휴대폰: 제목 위아래 빈자리와 길 안내, 날짜 줄 간격을 줄여 첫 문단과 카톡 단추가 첫 화면에 들어오게 */
+@media (max-width:760px){main:has(.guide-article) .breadcrumb{padding-top:12px;row-gap:0}main:has(.guide-article) .article-hero{padding-top:22px;padding-bottom:18px}main:has(.guide-article) .article-hero .eyebrow{margin-bottom:4px}main:has(.guide-article) .article-hero h1{margin-bottom:10px;font-size:2rem}main:has(.guide-article) .article-hero>p:not(.eyebrow){margin-bottom:8px}}
+/* 12-28 설명 글 휴대폰: 글 속 카톡 단추가 다 보이는 동안만 아래 띠를 숨김(site.js 맨 끝). 단추가 조금이라도 가려지면 띠가 다시 나옴 */
+@media (max-width:760px){.cta-seen .mobile-cta-bar{visibility:hidden;opacity:0;pointer-events:none}}

@@ -444,7 +444,7 @@ document.querySelectorAll("[data-one-tap]").forEach((link) => {
       const again = seen.has(c.s); seen.add(c.s);
       const when = `${i + 1}일째`;
       lines.push(`${i + 1}. ${when} ${c.n}`);
-      return `<li><a href="/golf/${c.s}.html"><img src="/assets/images/${esc(c.i)}" width="120" height="80" loading="lazy" decoding="async" alt=""><span class="plan-text"><span class="plan-when">${i + 1}라운드 · ${esc(when)}</span><strong>${esc(c.n)}${again ? " <small>(한 번 더)</small>" : ""}</strong><small>${esc(c.h)} · ✈ ${esc(c.ap)} 공항 ${esc(c.d)}${c.r ? ` · ★ ${c.r.toFixed(1)}` : ""}</small></span></a></li>`;
+      return `<li><a href="/golf/${c.s}.html">${c.i ? `<img src="/assets/images/${esc(c.i)}" width="120" height="80" loading="lazy" decoding="async" alt="">` : ""}<span class="plan-text"><span class="plan-when">${i + 1}라운드 · ${esc(when)}</span><strong>${esc(c.n)}${again ? " <small>(한 번 더)</small>" : ""}</strong><small>${esc(c.h)} · ✈ ${esc(c.ap)} 공항 ${esc(c.d)}${c.r ? ` · ★ ${c.r.toFixed(1)}` : ""}</small></span></a></li>`;
     }).join("");
     const areaName = box.querySelector(`[data-plan="area"][data-value="${state.area}"]`)?.textContent || "";
     go.dataset.oneTap = `[신짜오골프] 골프 일정 견적 문의\n지역: ${areaName} / 라운드 ${state.rounds}번\n${lines.join("\n")}\n날짜: \n인원: \n이 일정으로 티타임·견적 부탁드려요.`;
@@ -467,3 +467,6 @@ document.querySelectorAll("[data-one-tap]").forEach((link) => {
 
 // 12-06 첫 화면 단추 2개(회사 지침 12번): 첫 화면 사진이 보이는 동안 body.hero-on → 머리말·떠 있는 상담·하단 바 숨김. 사진을 지나면 풀린다.
 (() => { const hero = document.querySelector(".hero-x"); if (!hero || !document.body.classList.contains("hero-on")) return; const update = () => { const r = hero.getBoundingClientRect(); const seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); document.body.classList.toggle("hero-on", r.height > 0 && seen / r.height > 0.35); }; /* 12-06 보조: 관찰자 반응이 늦는 브라우저도 스크롤마다 한 번 더 잰다 */ let queued = false; addEventListener("scroll", () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; update(); }); }, { passive: true }); addEventListener("resize", update, { passive: true }); if ("IntersectionObserver" in window) new IntersectionObserver(update, { threshold: [0, 0.35, 1] }).observe(hero); update(); })();
+
+// 12-28 설명 글: 글 속 카톡 단추가 다 보이는 동안만 body.cta-seen → 휴대폰 아래 띠 숨김. 띠가 숨은 때는 늘 카톡 단추 하나가 온전히 보인다. 스크립트가 안 돌면 띠는 그대로 있다.
+(() => { const buttons = [...document.querySelectorAll(".guide-article .button-kakao")]; if (!buttons.length) return; const header = document.querySelector(".site-header"); const update = () => { const top = header ? header.getBoundingClientRect().bottom : 0; document.body.classList.toggle("cta-seen", buttons.some((button) => { const r = button.getBoundingClientRect(); return r.height > 0 && r.top >= top && r.bottom <= innerHeight - 12; })); }; let queued = false; addEventListener("scroll", () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; update(); }); }, { passive: true }); addEventListener("resize", update, { passive: true }); addEventListener("load", update); update(); })();
