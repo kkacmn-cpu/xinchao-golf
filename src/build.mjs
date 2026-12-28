@@ -1330,7 +1330,7 @@ function airportPage() {
     ["공항 픽업", "도착", "출구에서 기사가 이름 피켓으로 맞이하고 숙소까지 바로 모십니다. 골프장으로 바로 가시는 차는 따로 견적에 넣어 드립니다.", "편명·도착 시각, 인원, 골프백·캐리어 수, 숙소 주소"],
     ["공항 샌딩", "출국", "숙소에서 짐을 싣고 출국 시간에 맞춰 공항으로 바로 모십니다. 골프장에서 떠나시는 차는 따로 견적에 넣어 드립니다.", "출국 편명·시각, 출발 장소, 인원·짐 수"],
     ["입국 패스트트랙", "도착", "공항 직원이 맞이해 입국 심사를 전용 줄로 안내합니다. 부모님·아이 동반, 단체에 많이 씁니다.", "여권 영문 이름, 편명, 인원(성인·아동)"],
-    ["출국 패스트트랙", "출국", "체크인 뒤 출국 심사·보안 검색을 전용 줄로 안내합니다.", "여권 영문 이름, 출국 편명, 인원"],
+    ["출국 패스트트랙", "출국", "체크인 뒤 출국 심사를 전용 줄로 안내합니다.", "여권 영문 이름, 출국 편명, 인원"],
   ];
   const content = `<nav class="breadcrumb shell" aria-label="현재 위치"><a href="/">홈</a><span>›</span><span aria-current="page">공항 픽업·패스트트랙</span></nav>
     <section class="page-hero page-hero-photo" style="--hero-img:url('/assets/images/service-vehicle.webp')"><div class="shell"><p class="eyebrow">공항 픽업·샌딩 · 패스트트랙</p><h1>호치민 공항 픽업·골프 픽업·패스트트랙, <span class="nowrap">카톡으로 예약 문의</span></h1><p>떤선녓 국제공항(탄손넛 공항)에서 숙소까지, 공항과 골프장을 오가는 호치민 골프 픽업까지. 편명·인원·짐만 보내 주시면 차량과 패스트트랙을 함께 잡아 드립니다.</p><div class="hero-x-actions"><a class="button button-kakao" href="#req">1분 요청서 쓰기</a><a class="button button-glass" href="${airportGo}">카톡 바로 문의</a></div><div class="airport-send-card"><p class="airport-send-title">픽업 문의 때 보낼 것</p><ul><li>편명</li><li>도착일과 현지 시각</li><li>인원</li><li>숙소명</li><li>캐리어와 골프백 개수</li></ul><p class="airport-send-ft">차량 없이 패스트트랙만이면 요청서에 기본 선택된 ‘공항 픽업’을 눌러 해제하고 보내 주세요.</p></div></div></section>
