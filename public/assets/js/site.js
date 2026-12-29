@@ -1,6 +1,6 @@
 // 12-01 0시(베트남) 골프 하한 12월 전환·기한 지난 안내 숨김(11-26): 빌드가 그 시각 전이면 [data-dec]에 다음 값이 있다. 빌드가 뒤면 이 속성이 없어 할 일 없음.
 (() => { const now = Date.now(); document.querySelectorAll("[data-dec]").forEach((el) => { if (now >= Date.parse(el.dataset.decFrom)) el.textContent = el.dataset.dec; }); document.querySelectorAll("[data-hide-after]").forEach((el) => { if (now >= Date.parse(el.dataset.hideAfter)) el.hidden = true; }); })();
-// 골프 일정 담기(2026-11-24, 1위 '장바구니' 따라잡기): 골프장 상세의 빠른 견적에서 날짜·인원·홀을 고른 라운드를
+// 골프 일정 담기(2026-11-24): 골프장 상세의 빠른 견적에서 날짜·인원·홀을 고른 라운드를
 // 여러 골프장에 걸쳐 담고, 아래 막대에서 한 번에 카톡 견적 요약으로 보낸다. 가격·결제 없음. 3일 지나면 비운다.
 window.golfTrip = (() => {
   const KEY = "golfTrip", MAX = 6, TTL = 3 * 864e5;
@@ -48,8 +48,8 @@ window.golfTrip = (() => {
     const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
     let ok = false; try { ok = document.execCommand("copy"); } catch {} ta.remove(); return ok;
   };
-  // 일행에게 보내기(2026-11-25, 1위 'URL 복사' 따라잡기 + 우리만: 링크를 연 일행에게 같은 일정이 담긴다).
-  const shareUrl = (rounds) => `${location.origin}/go/trip-share?to=${rounds[0].slug}&trip=${encodeURIComponent(JSON.stringify(rounds.map((r) => [r.slug, r.name, r.date, r.people, r.holes || ""])))}`; // 중간 쪽 /go/trip-share 열림 = 관제판 '링크 열림'(2026-11-25);
+  // 일행에게 보내기(2026-11-25): 링크를 연 일행에게 같은 일정이 담긴다.
+  const shareUrl = (rounds) => `${location.origin}/go/trip-share?to=${rounds[0].slug}&trip=${encodeURIComponent(JSON.stringify(rounds.map((r) => [r.slug, r.name, r.date, r.people, r.holes || ""])))}`; // 중간 쪽은 /go/trip-share(2026-11-25);
   const share = async () => {
     const rounds = read();
     if (!rounds.length) return;
@@ -390,7 +390,7 @@ document.querySelectorAll("[data-one-tap]").forEach((link) => {
   });
 })();
 
-// 카톡 단추 위치 이름(data-cta) — 관제판 '단추별 클릭'용(11-24). HTML에 data-cta가 이미 있으면 그대로 둔다.
+// 카톡 단추 위치 이름(data-cta, 11-24). HTML에 data-cta가 이미 있으면 그대로 둔다.
 // 누르는 순간 위치를 보고 붙인다: header·float(고정 막대)·footer·form(요청서)·card·hero(첫 화면)·page-end(아래 30%)·mid.
 (function () {
   var KAKAO = /^https?:\/\/(pf|open)\.kakao\.com\//;
@@ -422,7 +422,7 @@ document.querySelectorAll("[data-one-tap]").forEach((link) => {
   if (!box || !raw) return;
   let all = [];
   try { all = JSON.parse(raw.textContent); } catch { return; }
-  const state = { area: "hcm", rounds: 2, sort: "pop", shift: 0 }; // 12-27 ㉤: 날짜·인원은 맨 위 #combo 한 곳에서만 고른다
+  const state = { area: "hcm", rounds: 2, sort: "pop", shift: 0 }; // 12-27: 날짜·인원은 맨 위 #combo 한 곳에서만 고른다
   const list = box.querySelector("#plan-list");
   const go = box.querySelector("#plan-go");
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -465,7 +465,7 @@ document.querySelectorAll("[data-one-tap]").forEach((link) => {
   draw();
 })();
 
-// 12-06 첫 화면 단추 2개(회사 지침 12번): 첫 화면 사진이 보이는 동안 body.hero-on → 머리말·떠 있는 상담·하단 바 숨김. 사진을 지나면 풀린다.
+// 12-06 첫 화면 단추 2개: 첫 화면 사진이 보이는 동안 body.hero-on → 머리말·떠 있는 상담·하단 바 숨김. 사진을 지나면 풀린다.
 (() => { const hero = document.querySelector(".hero-x"); if (!hero || !document.body.classList.contains("hero-on")) return; const update = () => { const r = hero.getBoundingClientRect(); const seen = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); document.body.classList.toggle("hero-on", r.height > 0 && seen / r.height > 0.35); }; /* 12-06 보조: 관찰자 반응이 늦는 브라우저도 스크롤마다 한 번 더 잰다 */ let queued = false; addEventListener("scroll", () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; update(); }); }, { passive: true }); addEventListener("resize", update, { passive: true }); if ("IntersectionObserver" in window) new IntersectionObserver(update, { threshold: [0, 0.35, 1] }).observe(hero); update(); })();
 
 // 12-28 설명 글: 글 속 카톡 단추가 다 보이는 동안만 body.cta-seen → 휴대폰 아래 띠 숨김. 띠가 숨은 때는 늘 카톡 단추 하나가 온전히 보인다. 스크립트가 안 돌면 띠는 그대로 있다.

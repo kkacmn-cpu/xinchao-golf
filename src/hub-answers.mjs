@@ -1,4 +1,4 @@
-// /regions·/rent·/services에 손님이 찾는 답을 먼저 싣는다(2026-12-26 총괄: 네이버에 이미 들어간 세 쪽).
+// /regions·/rent·/services에 손님이 찾는 답을 먼저 싣는다(2026-12-26).
 // {{slug|이름}}은 골프장 링크, {{t:slug}}는 site-data.mjs의 공항 이동시간이다. 시간은 여기에 손으로 적지 않는다.
 export const regionAnswers = [
   {

@@ -1,5 +1,4 @@
 {
-  "source": "견적기 골프 요금표 견적기_골프_2026-11판_본체.json + publicQuoteCatalog.json 예약수수료",
   "validMonth": "2026-11",
   "rate": {
     "vndPerUsd": 26960,
@@ -107,7 +106,6 @@
     "validMonth": "2026-12",
     "from": "2026-12-01T00:00:00+07:00",
     "label": "12월 예상",
-    "rule": "견적기 2026-11판 + 1인 1라운드 300,000동",
     "items": [
       {
         "slug": "thu-duc-country-club",

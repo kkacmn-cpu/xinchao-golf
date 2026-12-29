@@ -13,7 +13,7 @@ export const site = {
   englishName: "XIN CHAO GOLF",
   siteUrl,
   kakaoUrl: "https://pf.kakao.com/_xdBALn/chat",
-  // 12-27 SITE-FIX-1227-GOLF ㉦: 답장 시간 자리. 숫자는 대표님이 정하면 넣는다(예: "30분"). 비어 있으면 화면에 안 나온다.
+  // 12-27: 답장 시간 자리. 비어 있으면 화면에 안 나온다.
   replyTime: "",
   lastUpdated: "2026-07-17",
   description: "호치민·하노이·다낭·하롱·나트랑·달랏·푸꾸옥 베트남 전역 골프장과 차량, 아파트와 풀빌라 상담을 연결하는 한국어 골프 전문 안내 사이트",
@@ -43,7 +43,7 @@ export const courses = [
     province: "호치민시 투득",
     legacy: "golf-detail_hcm_1.html",
     name: "투득 컨트리클럽",
-    h1: "투득CC <span class=\"nowrap\">(투득 컨트리클럽·베트남CC)</span>", // 손님이 찾는 말 "투득cc"로 시작(12-26 총괄)
+    h1: "투득CC <span class=\"nowrap\">(투득 컨트리클럽·베트남CC)</span>", // 손님이 찾는 말 "투득cc"로 시작(12-26)
     englishName: "Vietnam Golf & Country Club",
     shortName: "투득CC",
     region: "호치민",
@@ -186,7 +186,7 @@ export const courses = [
     location: "동나이 롱탄",
     holes: "36홀",
     access: "호치민에서 당일 이동하기 좋은 편",
-    // 12-27 총괄 5칸(G3): 검색어 "롱탄 골프장 예약"에 맞춘 h1·첫 문장(카드·스키마의 summary는 그대로).
+    // 12-27: "롱탄 골프장 예약"에 맞춘 h1·첫 문장(카드·스키마의 summary는 그대로).
     h1: "롱탄 골프장 예약: 힐·레이크 36홀",
     heroLead: "롱탄 골프장은 힐 18홀과 레이크 18홀, 모두 36홀이고 떤선녓 공항에서 차로 약 45~70분입니다. 예약은 날짜, 인원, 원하는 코스를 카톡으로 보내 주시면 티오프를 확인해 드려요.",
     image: "courses/golf-long-thanh-golf-club-1.webp",
@@ -337,7 +337,7 @@ export const courses = [
     access: "호수 건너 코스는 보트로 이동",
     drive: "60~80분",
     driveKm: "약 55~60km",
-    // 사진 hq: 회사 공유폴더 보유 사진, 원 출처 미확인(요청 시 즉시 내림). 2026-11-21 반영.
+    // 사진 hq: 2026-11-21 반영.
     image: "courses/golf-brg-kings-island-2.webp",
     gallery: ["courses/golf-brg-kings-island-1.webp", "courses/golf-brg-kings-island-3.webp"],
     summary: "동모 호수에 레이크사이드·마운틴뷰·킹스 세 코스, 55홀을 갖춘 하노이 대표 골프장입니다.",
@@ -579,11 +579,11 @@ export const courses = [
     access: "나트랑 선착장에서 케이블카나 배로 섬에 들어감",
     drive: "70~90분",
     driveKm: "차량 약 35~40km + 바다 건너기",
-    // 12-27 총괄PC(매뉴얼 1:1 찾음): 선착장 안내 가이드(빈펄 공식 안내 12-21)와 같은 깜란 공항 출발이라 그 값(45~60분)으로 맞춤.
+    // 12-27: 선착장 안내 가이드(빈펄 공식 안내 12-21)와 같은 깜란 공항 출발이라 그 값(45~60분)으로 맞춤.
     driveNote: "깜란 국제공항에서 차량으로 나트랑 빈펄 선착장(꺼우다 항)까지 45~60분, 케이블카나 배로 10~15분, 섬 안 셔틀까지 합친 시간입니다.",
-    // 첫 사진: 회사 골프 영상 캡처(구글 드라이브 GOLF_NEW G-48.mp4 24초, 대표님 확인: 회사 사용 가능, 【공통】 이미지 11-21). 이전 첫 사진은 갤러리 첫 장으로.
+    // 첫 사진: 회사 골프 영상 캡처(사용 권리 확인함). 이전 첫 사진은 갤러리 첫 장으로.
     image: "courses/golf-vinpearl-golf-nha-trang-video.webp",
-    photoSource: "회사 골프 영상 캡처(구글 드라이브 GOLF_NEW G-48.mp4 24초, 대표님 확인: 회사 사용 가능, 【공통】 이미지 11-21)",
+    photoSource: "회사 골프 영상 캡처(사용 권리 확인함)",
     gallery: ["courses/golf-vinpearl-golf-nha-trang.webp", "courses/golf-vinpearl-golf-nha-trang-1.webp", "courses/golf-vinpearl-golf-nha-trang-2.webp", "courses/golf-vinpearl-golf-nha-trang-3.webp"],
     summary: "나트랑 앞바다 혼쩨섬의 빈펄 리조트 안에 있는 18홀 골프장입니다. 섬으로 건너가는 시간까지 함께 계산합니다.",
     points: ["섬 안 골프장", "케이블카·배 이동", "리조트 숙박 연계"],
@@ -823,7 +823,7 @@ export const courses = [
     drive: "30~40분",
     driveKm: "약 25km",
     driveNote: "골프장 공식 안내는 깟비 공항에서 15km, 약 35분이라고 적지만, 도로로는 약 25km입니다.",
-    // 사진 hq: 회사 공유폴더 보유 사진, 원 출처 미확인(요청 시 즉시 내림). 2026-11-21 반영.
+    // 사진 hq: 2026-11-21 반영.
     image: "courses/golf-sono-felice-country-club-hq1.webp",
     gallery: ["courses/golf-sono-felice-country-club-hq2.webp", "courses/golf-sono-felice-country-club.webp", "courses/golf-sono-felice-country-club-1.webp"],
     summary: "예전 송지아·소노벨 하이퐁으로 불린 한국 소노 계열 골프장입니다. 18홀 챔피언 코스와 9홀 이그제큐티브 코스가 있습니다.",
@@ -863,9 +863,9 @@ export const courses = [
     drive: "45~60분",
     driveKm: "약 50km",
     driveNote: "깟비 공항에서는 50~70분 걸립니다.",
-    // 첫 사진: 회사 골프 영상 캡처(구글 드라이브 GOLF_NEW G-19.mp4 35초, 대표님 확인: 회사 사용 가능, 【공통】 이미지 11-21). 이전 첫 사진은 갤러리 첫 장으로.
+    // 첫 사진: 회사 골프 영상 캡처(사용 권리 확인함). 이전 첫 사진은 갤러리 첫 장으로.
     image: "courses/golf-flc-ha-long-golf-video.webp",
-    photoSource: "회사 골프 영상 캡처(구글 드라이브 GOLF_NEW G-19.mp4 35초, 대표님 확인: 회사 사용 가능, 【공통】 이미지 11-21)",
+    photoSource: "회사 골프 영상 캡처(사용 권리 확인함)",
     gallery: ["courses/golf-flc-ha-long-golf.webp", "courses/golf-flc-ha-long-golf-1.webp", "courses/golf-flc-ha-long-golf-2.webp"],
     summary: "하롱 시내 언덕 위에서 하롱베이를 내려다보는 18홀 골프장입니다. 2017년 문을 열었습니다.",
     points: ["하롱베이 전망", "언덕 코스", "리조트 숙박 연계"],
@@ -980,11 +980,11 @@ export const courses = [
     summary: "석회암 산 사이에 피닉스·드래곤·챔피언 세 코스, 54홀을 갖춘 골프 리조트입니다. 최근 새 클럽하우스와 코스 개보수를 마쳤습니다.",
     points: ["54홀 세 코스", "석회암 산 풍경", "2026년 재단장"],
   },
-  // 2026-11-20 새 상세 5곳(신짜오 사이트 성장 매일 1일차). 공식 사진이 없거나 저작권이 불분명해 image를 비워 안내 카드(courseVisual)로 보여 준다.
+  // 2026-11-20 새 상세 5곳. 공식 사진이 없거나 저작권이 불분명해 image를 비워 안내 카드(courseVisual)로 보여 준다.
   // 공항 시간은 공식 안내가 없어 OSRM 도로 경로로 잰 값에 평소 교통 여유를 더한 추정치("약"). 근거는 PR 본문에 적었다.
   {
     slug: "legend-valley-country-club",
-    // AI 연출 대표 사진(【공통】 이미지 11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
+    // AI 연출 대표 사진(11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
     image: "courses/ai-legend-valley-country-club.webp",
     aiStaged: true,
     area: "hanoi",
@@ -1004,9 +1004,9 @@ export const courses = [
   },
   {
     slug: "stone-valley-golf-resort",
-    // 실제 사진: 회사 골프 영상 캡처(구글 드라이브 GOLF_NEW G-35.mp4 35초, 대표님 확인: 회사 사용 가능, 【공통】 이미지 11-21). AI 연출 사진을 대신함(11-21).
+    // 실제 사진: 회사 골프 영상 캡처(사용 권리 확인함). AI 연출 사진을 대신함(11-21).
     image: "courses/golf-stone-valley-golf-resort-video.webp",
-    photoSource: "회사 골프 영상 캡처(구글 드라이브 GOLF_NEW G-35.mp4 35초, 대표님 확인: 회사 사용 가능, 【공통】 이미지 11-21)",
+    photoSource: "회사 골프 영상 캡처(사용 권리 확인함)",
     area: "hanoi",
     name: "스톤 밸리 골프 리조트",
     englishName: "Stone Valley Golf Resort",
@@ -1024,9 +1024,9 @@ export const courses = [
   },
   {
     slug: "trang-an-golf-resort",
-    // 실제 사진: 회사 골프 영상 캡처(구글 드라이브 GOLF_NEW G-32.mp4 43초, 대표님 확인: 회사 사용 가능, 【공통】 이미지 11-21). AI 연출 사진을 대신함(11-21).
+    // 실제 사진: 회사 골프 영상 캡처(사용 권리 확인함). AI 연출 사진을 대신함(11-21).
     image: "courses/golf-trang-an-golf-resort-video.webp",
-    photoSource: "회사 골프 영상 캡처(구글 드라이브 GOLF_NEW G-32.mp4 43초, 대표님 확인: 회사 사용 가능, 【공통】 이미지 11-21)",
+    photoSource: "회사 골프 영상 캡처(사용 권리 확인함)",
     area: "hanoi",
     name: "짱안 골프 앤 리조트",
     englishName: "Trang An Golf & Resort",
@@ -1044,7 +1044,7 @@ export const courses = [
   },
   {
     slug: "amber-hills-golf-resort",
-    // AI 연출 대표 사진(【공통】 이미지 11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
+    // AI 연출 대표 사진(11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
     image: "courses/ai-amber-hills-golf-resort.webp",
     aiStaged: true,
     area: "hanoi",
@@ -1064,7 +1064,7 @@ export const courses = [
   },
   {
     slug: "golden-sands-golf-resort",
-    // AI 연출 대표 사진(【공통】 이미지 11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
+    // AI 연출 대표 사진(11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
     image: "courses/ai-golden-sands-golf-resort.webp",
     aiStaged: true,
     area: "danang",
@@ -1083,11 +1083,11 @@ export const courses = [
     summary: "BRG 그룹이 2024년 9월 후에 동쪽 바닷가에 연 골프장입니다. 니클라우스 디자인의 노스 코스 18홀을 먼저 열었고, 전체 36홀로 계획돼 있습니다.",
     points: ["2024년 개장", "니클라우스 디자인 바닷가 코스", "숙소·차량 함께 상담"],
   },
-  // 2026-11-21 새 상세 3곳(신짜오 사이트 성장 매일 2일차). 사진은 저작권 확인 전이라 비워 안내 카드(courseVisual)로 보여 준다.
+  // 2026-11-21 새 상세 3곳. 사진은 저작권 확인 전이라 비워 안내 카드(courseVisual)로 보여 준다.
   // 공항 시간은 공식 안내가 없어 OSRM 도로 경로(골프장·행정구역 좌표 기준)로 잰 값에 평소 교통 여유를 더한 추정치("약"). 근거는 PR 본문에 적었다.
   {
     slug: "silk-path-dong-trieu-golf",
-    // AI 연출 대표 사진(【공통】 이미지 11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
+    // AI 연출 대표 사진(11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
     image: "courses/ai-silk-path-dong-trieu-golf.webp",
     aiStaged: true,
     area: "haiphong",
@@ -1107,7 +1107,7 @@ export const courses = [
   },
   {
     slug: "stone-highland-golf-resort",
-    // AI 연출 대표 사진(【공통】 이미지 11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
+    // AI 연출 대표 사진(11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
     image: "courses/ai-stone-highland-golf-resort.webp",
     aiStaged: true,
     area: "hanoi",
@@ -1127,9 +1127,9 @@ export const courses = [
   },
   {
     slug: "van-lang-empire-golf-club",
-    // 실제 사진: 회사 골프 영상 캡처(구글 드라이브 GOLF_NEW G-57.mp4 21초, 대표님 확인: 회사 사용 가능, 【공통】 이미지 11-21). AI 연출 사진을 대신함(11-21).
+    // 실제 사진: 회사 골프 영상 캡처(사용 권리 확인함). AI 연출 사진을 대신함(11-21).
     image: "courses/golf-van-lang-empire-golf-club-video.webp",
-    photoSource: "회사 골프 영상 캡처(구글 드라이브 GOLF_NEW G-57.mp4 21초, 대표님 확인: 회사 사용 가능, 【공통】 이미지 11-21)",
+    photoSource: "회사 골프 영상 캡처(사용 권리 확인함)",
     area: "hanoi",
     name: "반랑 엠파이어 T&T 골프클럽",
     englishName: "Văn Lang Empire T&T Golf Club",
@@ -1145,11 +1145,11 @@ export const courses = [
     summary: "그렉 노먼이 설계한 T&T 그룹의 푸토성 골프장입니다. 2024년 10월 첫 9홀을 열고 지금은 18홀로 운영하며, 전체 36홀로 계획돼 있습니다.",
     points: ["그렉 노먼 설계", "호수 8개 언덕 코스", "숙소·차량 함께 상담"],
   },
-  // 2026-11-21 새 상세 4곳(【신짜오】 사이트, 옛 경로에서 지역 목록으로 보내던 곳). 근거: 사업부/신짜오/사이트/조사/2026-11-21_골프장후보_근거조사.md
+  // 2026-11-21 새 상세 4곳(옛 경로에서 지역 목록으로 보내던 곳).
   // 공항 시간은 공식 안내가 없으면 OSRM 도로 경로(골프장·행정구역 좌표)로 잰 값에 평소 교통 여유를 더한 추정치("약").
   {
     slug: "corn-hill-golf-resort",
-    // AI 연출 대표 사진(【공통】 이미지 11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
+    // AI 연출 대표 사진(11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
     image: "courses/ai-corn-hill-golf-resort.webp",
     aiStaged: true,
     area: "hanoi",
@@ -1169,7 +1169,7 @@ export const courses = [
   },
   {
     slug: "royal-golf-club-ninh-binh",
-    // AI 연출 대표 사진(【공통】 이미지 11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
+    // AI 연출 대표 사진(11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
     image: "courses/ai-royal-golf-club-ninh-binh.webp",
     aiStaged: true,
     area: "hanoi",
@@ -1189,7 +1189,7 @@ export const courses = [
   },
   {
     slug: "flc-samson-golf-links",
-    // AI 연출 대표 사진(【공통】 이미지 11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
+    // AI 연출 대표 사진(11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
     image: "courses/ai-flc-samson-golf-links.webp",
     aiStaged: true,
     area: "hanoi",
@@ -1210,7 +1210,7 @@ export const courses = [
   },
   {
     slug: "royal-island-golf-villas",
-    // AI 연출 대표 사진(【공통】 이미지 11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
+    // AI 연출 대표 사진(11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
     image: "courses/ai-royal-island-golf-villas.webp",
     aiStaged: true,
     area: "hcm",
@@ -1228,10 +1228,10 @@ export const courses = [
     summary: "동나이강의 박당 섬 200ha 위에 만든 골프장입니다. 지금 18홀을 운영하고, 전체 54홀로 계획돼 있습니다.",
     points: ["강 섬 위 18홀", "호치민 당일 라운드", "숙소·차량 함께 상담"],
   },
-  // 2026-11-21 중부 구역 4곳. 근거: 사업부/신짜오/사이트/조사/2026-11-21_중부골프장_근거조사.md. 공항 시간은 OSRM 도로 경로 추정.
+  // 2026-11-21 중부 구역 4곳. 공항 시간은 OSRM 도로 경로 추정.
   {
     slug: "flc-quy-nhon-golf-links",
-    // AI 연출 대표 사진(【공통】 이미지 11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
+    // AI 연출 대표 사진(11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
     image: "courses/ai-flc-quy-nhon-golf-links.webp",
     aiStaged: true,
     area: "central",
@@ -1253,7 +1253,7 @@ export const courses = [
   },
   {
     slug: "flc-quang-tri-golf-links",
-    // AI 연출 대표 사진(【공통】 이미지 11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
+    // AI 연출 대표 사진(11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
     image: "courses/ai-flc-quang-tri-golf-links.webp",
     aiStaged: true,
     area: "central",
@@ -1275,7 +1275,7 @@ export const courses = [
   },
   {
     slug: "muong-thanh-dien-lam-golf",
-    // AI 연출 대표 사진(【공통】 이미지 11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
+    // AI 연출 대표 사진(11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
     image: "courses/ai-muong-thanh-dien-lam-golf.webp",
     aiStaged: true,
     area: "central",
@@ -1297,7 +1297,7 @@ export const courses = [
   },
   {
     slug: "muong-thanh-xuan-thanh-golf",
-    // AI 연출 대표 사진(【공통】 이미지 11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
+    // AI 연출 대표 사진(11-21, 실제 이 골프장 사진 아님). 실제 사진이 오면 image를 바꾸고 aiStaged를 지운다.
     image: "courses/ai-muong-thanh-xuan-thanh-golf.webp",
     aiStaged: true,
     area: "central",
@@ -1351,8 +1351,8 @@ export const services = [
   },
 ];
 
-// 숙소(빌라·아파트) 안내는 자매 사이트 호치민풀빌라가 맡는다(2026-11-20 총괄 결정). 골프 상세 19쪽과 옛 주소는 moved로 308.
-// 대응표: 총괄 메모 골프숙소_301표_20261120.md. YOLO B·D·E는 풀빌라 기존 페이지(Y6·Y3·Y5)와 같은 숙소라 그쪽으로 보낸다.
+// 숙소(빌라·아파트) 안내는 자매 사이트 호치민풀빌라가 맡는다(2026-11-20). 골프 상세 19쪽과 옛 주소는 moved로 308.
+// YOLO B·D·E는 풀빌라 기존 페이지(Y6·Y3·Y5)와 같은 숙소라 그쪽으로 보낸다.
 export const poolvilla = {
   name: "호치민풀빌라",
   siteUrl: "https://hochiminhpoolvilla.com",

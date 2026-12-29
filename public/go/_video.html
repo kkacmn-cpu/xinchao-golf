@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<!-- /go/<채널>-<월일><번호>(.html) 영상별 코드(예 /go/yt-1205a.html)를 vercel.json rewrites가 이 쪽으로 보낸다. 주소창은 원래 코드 그대로라 관제판이 코드별로 센다(2026-12-04). -->
+<!-- /go/<채널>-<월일><번호>(.html) 영상별 코드(예 /go/yt-1205a.html)를 vercel.json rewrites가 이 쪽으로 보낸다. 주소창은 원래 코드 그대로라 코드별로 센다(2026-12-04). -->
 <title>신짜오 골프 카카오톡 상담</title>
 <noscript><meta http-equiv="refresh" content="3;url=https://pf.kakao.com/_xdBALn/chat"></noscript>
 <script src="https://company-site-monitor.vercel.app/tracker.js?site=xinchao-golf" data-company-site-tracker="xinchao-golf" id="co-tracker" async onload="window.__coLoaded=1;if(window.__coCb)window.__coCb()" onerror="window.__coFail=1;if(window.__coCb)window.__coCb()"></script>
@@ -25,7 +25,7 @@ a.kakao{display:inline-block;background:#fee500;color:#191919;font-weight:700;te
 <script>
 (function(){
   var a=document.getElementById('go-kakao'),moved=false,started=Date.now();
-  // 관제판은 주소 뒤 ?from= 을 지우므로 단추 이름(data-cta)으로 넘긴다(2026-11-25): go-<from>
+  // 집계할 때 주소 뒤 ?from= 이 지워지므로 단추 이름(data-cta)으로 넘긴다(2026-11-25): go-<from>
   try{var f=(new URLSearchParams(location.search).get('from')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,27);if(f)a.setAttribute('data-cta','go-'+f);}catch(e){}
   function go(){if(moved)return;moved=true;location.href=a.href;}
   // tracker가 클릭(booking_kakao_open)을 기록할 틈을 주고 이동

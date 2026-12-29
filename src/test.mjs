@@ -1,6 +1,6 @@
 import { access, readFile as readRaw, readdir } from "node:fs/promises";
-// 11-26 총괄 결정: 골프장 1인 하한(견적기 값, card-price·hero-price·region-floor·floor-cell)만 금액 표시를 허용한다.
-// 아래 금액 금지 검사는 이 표시를 뺀 HTML로 하고, 하한 값 자체는 맨 아래 검사에서 견적기 자료와 맞춰 본다.
+// 11-26: 골프장 1인 하한(card-price·hero-price·region-floor·floor-cell)만 금액 표시를 허용한다.
+// 아래 금액 금지 검사는 이 표시를 뺀 HTML로 하고, 하한 값 자체는 맨 아래 검사에서 자료(golf-price-floor.json)와 맞춰 본다.
 const FLOOR_MARKUP = /<p class="(?:card-price|hero-price|region-floor)">[\s\S]*?<\/p>|<td class="floor-cell"[^>]*>[\s\S]*?<\/td>|<th scope="col">1인 1라운드<\/th>/g;
 const readFile = async (file, enc) => { const s = await readRaw(file, enc); return enc && String(file).endsWith(".html") ? s.replace(FLOOR_MARKUP, " ") : s; };
 import { createHash } from "node:crypto";
@@ -124,7 +124,7 @@ for (const file of htmlFiles) {
     }
     if (relative === "404.html" && schemaTypes.some((type) => ["WebPage", "CollectionPage", "Service"].includes(type))) failures.push(`${relative}: 오류 페이지를 공개 서비스로 표기`);
     if (relative === "index.html" && !schemaTypes.includes("Organization")) failures.push(`${relative}: Organization 구조화 데이터 누락`);
-    // 12-03 전체점검 1번: FAQPage 질문·답은 화면 본문(main)에 그대로 보여야 한다.
+    // 12-03: FAQPage 질문·답은 화면 본문(main)에 그대로 보여야 한다.
     const mainText = (html.match(/<main id="main"[^>]*>([\s\S]*?)<\/main>/)?.[1] || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/\s+/g, " ");
     const squash = (value) => String(value).replace(/\s+/g, " ").trim();
     for (const faqSchema of schemas.filter((schema) => schema["@type"] === "FAQPage")) {
@@ -157,16 +157,16 @@ for (const file of htmlFiles) {
 
 const script = await readFile(path.join(dist, "assets/js/site.js"), "utf8");
 try { new Function(script); } catch (error) { failures.push(`site.js 문법 오류: ${error.message}`); }
-// 옛 상담 대화상자(중간 입력 단계)는 없어야 한다. 클립보드 복사는 홈 상담 준비표 요약에만 쓴다(2026-11-20 손님 점검 #11).
+// 옛 상담 대화상자(중간 입력 단계)는 없어야 한다. 클립보드 복사는 홈 상담 준비표 요약에만 쓴다(2026-11-20).
 if (/consult-dialog|consult-form|js-consult/.test(script)) failures.push("상담 스크립트에 중간 입력 경로 잔존");
-// 11-21 총괄 승인: 상세 쪽 빠른 견적 카드(.quick-quote)도 요약 복사를 쓴다(기존 카톡 단추는 그대로, 중간 입력 단계 아님). 복사는 이 두 곳뿐.
+// 11-21: 상세 쪽 빠른 견적 카드(.quick-quote)도 요약 복사를 쓴다(기존 카톡 단추는 그대로, 중간 입력 단계 아님). 복사는 이 두 곳뿐.
 // + 상세 하단 "이 골프장으로 견적" 한 번 복사(data-one-tap, 2026-11-22)
-// + 골프장 비교 담기 '이 골프장들로 견적' 요약 복사(.cmp-quote, 2026-11-23 총괄 '우리만 있는 기능')
-// + 골프 일정 담기 '한 번에 견적' 요약 복사(window.golfTrip, 2026-11-24 총괄 '1위 장바구니 따라잡기')
-// + data-one-tap 클립보드가 막힌 브라우저용 대체 복사(execCommand, 2026-11-27 골프 일정 바로 짜기 독립 확인)
+// + 골프장 비교 담기 '이 골프장들로 견적' 요약 복사(.cmp-quote, 2026-11-23)
+// + 골프 일정 담기 '한 번에 견적' 요약 복사(window.golfTrip, 2026-11-24)
+// + data-one-tap 클립보드가 막힌 브라우저용 대체 복사(execCommand, 2026-11-27)
 if (count(script, /navigator\.clipboard\.writeText\(/g) !== 5 || !script.includes('querySelectorAll("[data-one-tap]")') || !script.includes("window.golfTrip") || count(script, /document\.execCommand\(/g) !== 3 || count(script, /copyPrepSummary\(/g) !== 1 || !script.includes('document.querySelector(".quick-quote")')) failures.push("클립보드 복사는 상담 준비표 요약과 빠른 견적 카드 두 곳에서만 써야 함");
 const home = await readFile(path.join(dist, "index.html"), "utf8");
-// 12-27 SITE-FIX-1227-GOLF ㉤(대표님 18:38 '사이트 효과 없음'): 홈 날짜·인원 칸은 맨 위 묶음 견적(#combo) 하나, 일정 짜기 단추는 카톡으로 바로.
+// 12-27: 홈 날짜·인원 칸은 맨 위 묶음 견적(#combo) 하나, 일정 짜기 단추는 카톡으로 바로.
 if (home.includes('id="home-prep-form"')) failures.push("홈 1분 상담 준비표가 남음(날짜·인원 칸은 #combo 하나)");
 if ((home.match(/type="date"/g) || []).length !== 1 || !home.includes('id="combo"')) failures.push("홈 날짜 칸이 하나가 아님");
 if (!home.includes('id="plan-go" href="/go/quick-golf?from=plan"')) failures.push("홈 일정 짜기 단추가 카톡으로 바로 가지 않음");
@@ -195,7 +195,7 @@ for (const icon of ["xinchao-golf-logo-192.webp", "xinchao-golf-logo-512.webp"])
 const vercel = JSON.parse(await readFile(path.join(root, "vercel.json"), "utf8"));
 if (vercel.buildCommand !== "npm run build && (node scripts/indexnow.mjs --build || true)") failures.push("Vercel 빌드 명령 오류(빌드 + IndexNow 운영 제출)");
 if (vercel.outputDirectory !== "dist") failures.push("Vercel 결과 폴더 오류");
-// 영상별 /go/ 코드(2026-12-04, SNS 업로드 지침 v1 4절): /go/<채널>-<월일><번호>(.html)는 처음 보는 코드도 /go/_video.html로 받는다.
+// 영상별 /go/ 코드(2026-12-04): /go/<채널>-<월일><번호>(.html)는 처음 보는 코드도 /go/_video.html로 받는다.
 // 숫자로 시작하는 코드만 받으므로 기존 채널 코드 파일(yt-golf 등)과 겹치지 않아야 하고, 이 규칙이 /go/:code보다 앞에 있어야 한다.
 {
   const rw = vercel.rewrites ?? [];
@@ -209,14 +209,14 @@ if (vercel.outputDirectory !== "dist") failures.push("Vercel 결과 폴더 오�
   if (!vercel.redirects?.some((r) => r.source === videoGo && r.destination === "/go/:code.html")) failures.push("확장자 없는 영상 코드 → .html redirect 누락");
   if (!await exists(path.join(dist, "go/_video.html"))) failures.push("영상별 /go/ 공용 쪽 없음: go/_video.html");
   const videoRe = /^(?:yt|tt|ig|th|nc|fb|xhs)-[0-9][a-z0-9-]{0,29}$/i;
-  // 영상 코드 모양의 고정 파일은 도착지를 일부러 바꾼 사이트행 쪽(s-yt-golf 꼴, 12-05 실험 fb-1205a 등)만 허용한다.
+  // 영상 코드 모양의 고정 파일은 도착지를 일부러 바꾼 사이트행 쪽(s-yt-golf 꼴)만 허용한다.
   for (const name of await readdir(path.join(root, "public/go"))) {
     if (!videoRe.test(name.replace(/\.html$/, ""))) continue;
     const fixed = await readFile(path.join(root, "public/go", name), "utf8");
     if (!fixed.includes("location.replace(safe)") || !fixed.includes('data-company-site-tracker="xinchao-golf"')) failures.push(`영상 코드 모양의 고정 /go/ 파일이 사이트행 쪽이 아님: ${name}`);
   }
 }
-// 가이드 글의 공유 그림은 글의 첫 사진(12-25 총괄). 글에 shareImage를 적으면 그 사진, 사진이 없는 글은 기본 그림. AI 연출 사진은 쓰지 않고, 파일이 실제로 있어야 한다.
+// 가이드 글의 공유 그림은 글의 첫 사진(12-25). 글에 shareImage를 적으면 그 사진, 사진이 없는 글은 기본 그림. AI 연출 사진은 쓰지 않고, 파일이 실제로 있어야 한다.
 for (const guide of JSON.parse(await readFile(path.join(root, "src/content/guides.json"), "utf8"))) {
   const html = await readFile(path.join(dist, "guide", `${guide.slug}.html`), "utf8");
   const share = html.match(/property="og:image" content="([^"]+)"/)?.[1] ?? "";
@@ -319,7 +319,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
   if (!sampleHtml.includes(`<a href="${hubPath}">${label}</a>`)) failures.push(`${hubPath}: 가이드 글 위치 표시에 주제 모음 링크 없음 (${sample})`);
 }
 
-// 요금 구성·결제·변경/취소 안내(2026-11-20 손님 점검 #2·#3): 넣을 곳에 견적기 문장이 한 번씩, 금액 숫자는 없음(예약대행 수수료도 견적서 표시로만 안내, 총괄 11-20).
+// 요금 구성·결제·변경/취소 안내(2026-11-20): 넣을 곳에 정해진 문장이 한 번씩, 금액 숫자는 없음(예약대행 수수료도 견적서 표시로만 안내).
 {
   const visibleText = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<head>[\s\S]*?<\/head>/i, "");
   const pages = {
@@ -344,7 +344,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
   }
 }
 
-// 홈 자주 묻는 질문: 보이는 문답 = FAQPage JSON-LD(구글 규칙), 5~12문항(12-27 SITE-FINAL 최종 글 12문답), 금액·답변 시간 숫자 없음, 다른 페이지 FAQ와 같은 질문 없음.
+// 홈 자주 묻는 질문: 보이는 문답 = FAQPage JSON-LD(구글 규칙), 5~12문항, 금액·답변 시간 숫자 없음, 다른 페이지 FAQ와 같은 질문 없음.
 {
   const decode = (value) => value.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/&amp;/g, "&");
   const section = home.match(/<section\b[^>]*\bid="faq"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
@@ -428,7 +428,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
   }
 }
 
-// 키워드 지도(07) "글 안 섹션" 보강(2026-11-20): 지역 게시판 5곳(붕따우 신설)과 골프장 10곳.
+// "글 안 섹션" 보강(2026-11-20): 지역 게시판 5곳(붕따우 신설)과 골프장 10곳.
 // 섹션이 있고, 그 지역 골프장 카드가 다 있고, 새 문구에 금액 숫자·후기 섹션이 없고, 요금 문장은 한 번씩만.
 {
   const visibleText = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<head>[\s\S]*?<\/head>/i, "");
@@ -444,7 +444,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
   }
   const regionsIndex = await readFile(path.join(dist, "regions/index.html"), "utf8");
   if (!regionsIndex.includes('href="/regions/vungtau.html"')) failures.push("지역 목록에 붕따우 링크 누락");
-  // 하노이·푸꾸옥은 2026-11-20 보류 해제로 섹션을 켰다(7곳 모두).
+  // 하노이·푸꾸옥도 섹션을 켰다(7곳 모두, 2026-11-20).
   for (const key of ["hochiminh", "vungtau", "nhatrang", "danang", "dalat", "hanoi", "phuquoc"]) {
     const relative = `regions/${key}.html`;
     const html = await readFile(path.join(dist, relative), "utf8");
@@ -490,7 +490,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
   }
 }
 
-// 골프 + 숙소 + 차량 묶음 견적(2026-11-20 차별화 ③): 호치민권 골프장 상세마다 블록 1개, 다른 지역에는 없음.
+// 골프 + 숙소 + 차량 묶음 견적(2026-11-20): 호치민권 골프장 상세마다 블록 1개, 다른 지역에는 없음.
 // 숙소는 호치민풀빌라 목록(새 탭), 이동은 그 골프장 공항 이동시간, 버튼은 /go/golf-combo. 금액 숫자 없음.
 {
   const comboPath = "/go/golf-combo";
@@ -525,16 +525,16 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
     const go = await readFile(goFile, "utf8");
     if (!go.includes('<meta name="robots" content="noindex,nofollow">')) failures.push("/go/golf-combo noindex 누락");
     if (!go.includes('href="https://pf.kakao.com/_xdBALn/chat"') || go.includes("_FXwxkG")) failures.push("/go/golf-combo 골프 카카오 채널(_xdBALn) 아님");
-    if (!go.includes('data-company-site-tracker="xinchao-golf"')) failures.push("/go/golf-combo 관제판 tracker 누락");
+    if (!go.includes('data-company-site-tracker="xinchao-golf"')) failures.push("/go/golf-combo tracker 누락");
     const hit = go.replace(/<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").match(PRICE);
     if (hit) failures.push(`/go/golf-combo 금액 표기(${hit[0]})`);
   }
   if (/\/go\//.test(sitemap)) failures.push("사이트맵에 /go/ 주소 포함");
-  // /zh/price(11-21 【중국】 부킹 요청·총괄 승인): noindex, 관제판 tracker, 위챗 ID 복사, 10곳, 사이트맵·llms 제외, 카톡·전화 없음, 금지어(最·第一) 없음.
+  // /zh/price(11-21): noindex, tracker, 위챗 ID 복사, 10곳, 사이트맵·llms 제외, 카톡·전화 없음, 금지어(最·第一) 없음.
   {
     const zh = await readFile(path.join(dist, "zh/price.html"), "utf8");
     if (!zh.includes('<meta name="robots" content="noindex,nofollow">')) failures.push("/zh/price noindex 누락");
-    if (!zh.includes('tracker.js?site=xinchao-golf')) failures.push("/zh/price 관제판 tracker 누락");
+    if (!zh.includes('tracker.js?site=xinchao-golf')) failures.push("/zh/price tracker 누락");
     if (!zh.includes('data-copy="kkacmnvn"')) failures.push("/zh/price 위챗 ID 복사 단추 누락");
     // 11-24: 달마다 표 하나(11월·12월 두 표, 베트남 12-01 00:00에 자동 전환) → 표마다 10곳.
     const zhLists = [...zh.matchAll(/<ul class="list" data-month="(\d+)"[\s\S]*?<\/ul>/g)];
@@ -549,7 +549,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
       const html = await readFile(path.join(dist, `golf/${course.slug}.html`), "utf8");
       const card = html.match(/<section class="quick-quote[\s\S]*?<\/section>/)?.[0] || "";
       if (!card.includes(`data-slug="${course.slug}"`) || !/data-drive-max="[1-9]\d*"/.test(card)) failures.push(`golf/${course.slug}.html: 빠른 견적 카드 누락·자료 없음`);
-      // 12-06 대표님 '카톡 3개': 상세 연락 링크는 머리말·예약 순서 끝·하단 바 3개까지
+      // 12-06: 상세 연락 링크는 머리말·예약 순서 끝·하단 바 3개까지
       const contact = (html.match(/href="(?:https:\/\/pf\.kakao\.com[^"]*|\/go\/[^"]*)"/g) || []).length;
       if (contact < 1 || contact > 3) failures.push(`golf/${course.slug}.html: 카톡 연락 링크 ${contact}개(1~3개여야 함)`);
     }
@@ -559,7 +559,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
   if (/\/go\//.test(llms)) failures.push("llms.txt에 /go/ 주소 포함");
 }
 
-// 새 골프장 상세(2026-11-20 1일차 5곳): 상세 쪽·목록·지역 쪽·sitemap·llms.txt 반영, 금액 0, 출처 상자, 카톡 버튼, 사진 대신 안내 카드.
+// 새 골프장 상세(2026-11-20, 5곳): 상세 쪽·목록·지역 쪽·sitemap·llms.txt 반영, 금액 0, 출처 상자, 카톡 버튼, 사진 대신 안내 카드.
 {
   const { courseGuides } = await import("./course-guides.mjs");
   const added = ["legend-valley-country-club", "stone-valley-golf-resort", "trang-an-golf-resort", "amber-hills-golf-resort", "golden-sands-golf-resort", "silk-path-dong-trieu-golf", "stone-highland-golf-resort", "van-lang-empire-golf-club", "corn-hill-golf-resort", "royal-golf-club-ninh-binh", "flc-samson-golf-links", "royal-island-golf-villas", "flc-quy-nhon-golf-links", "flc-quang-tri-golf-links", "muong-thanh-dien-lam-golf", "muong-thanh-xuan-thanh-golf"];
@@ -579,8 +579,8 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
     if (!html.includes('<details class="pay-guide-compact">')) failures.push(`${relative}: 요금 구성 접이식 안내 누락`);
     if (!html.includes('<ul class="detail-steps">')) failures.push(`${relative}: 예약 단계 누락`);
     if (!html.includes(`href="${site.kakaoUrl}"`)) failures.push(`${relative}: 카카오톡 버튼 누락`);
-    // 실제 사진이 없는 곳: 안내 카드, 또는 AI 연출 대표 사진(aiStaged, 11-21 총괄 지시) — 그때는 "AI 연출 이미지" 표시·alt "골프 연출 이미지", 갤러리·구조화 데이터 사진 없음.
-    // 회사 영상 캡처처럼 사용 권리를 확인한 실제 사진은 photoSource에 출처를 적고 쓴다(11-21).
+    // 실제 사진이 없는 곳: 안내 카드, 또는 AI 연출 대표 사진(aiStaged, 11-21) — 그때는 "AI 연출 이미지" 표시·alt "골프 연출 이미지", 갤러리·구조화 데이터 사진 없음.
+    // 사용 권리를 확인한 실제 사진은 photoSource에 출처를 적고 쓴다(11-21).
     if (course.gallery?.length && !course.photoSource) failures.push(`${relative}: 저작권 확인 전 사진 사용`);
     if (course.image && !course.aiStaged && !course.photoSource) failures.push(`${relative}: 저작권 확인 전 사진 사용`);
     if (course.photoSource) {
@@ -673,7 +673,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
     if (!rent.includes(`href="/golf/${course.slug}.html"`)) failures.push(`${golfRentPath(course)}: 골프장 상세 링크 누락`);
     if (!rent.includes(`약 ${course.drive}`) || !rent.includes("공항 기준")) failures.push(`${golfRentPath(course)}: 공항 기준 이동시간(${course.drive}) 누락`);
   }
-  // 12-10 대표님 "빼라"(총괄 10:2x): 골프 사이트 안 베트남밤(밤문화) 링크 0. 링크 문구도 남기지 않는다.
+  // 12-10: 골프 사이트 안 베트남밤 링크 0. 링크 문구도 남기지 않는다.
   for (const file of htmlFiles) {
     const html = await readFile(file, "utf8");
     if (/vietnambam\.com/.test(html)) failures.push(`${path.relative(dist, file).split(path.sep).join("/")}: 베트남밤 링크·주소가 남음`);
@@ -685,7 +685,7 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
     const go = await readFile(goFile, "utf8");
     if (!go.includes('<meta name="robots" content="noindex,nofollow">')) failures.push(`/go/rent-${code} noindex 누락`);
     if (!go.includes('href="https://pf.kakao.com/_xdBALn/chat"') || go.includes("_FXwxkG")) failures.push(`/go/rent-${code} 골프 카카오 채널(_xdBALn) 아님`);
-    if (!go.includes('data-company-site-tracker="xinchao-golf"')) failures.push(`/go/rent-${code} 관제판 tracker 누락`);
+    if (!go.includes('data-company-site-tracker="xinchao-golf"')) failures.push(`/go/rent-${code} tracker 누락`);
     const hit = plain(go).match(PRICE);
     if (hit) failures.push(`/go/rent-${code} 금액 표기(${hit[0]})`);
   }
@@ -736,7 +736,7 @@ if (failures.length) {
 
 console.log(`검수 통과: 콘텐츠 ${contentPages.length}페이지, 전체 HTML ${htmlFiles.length}개, 내부 경로·SEO 기본값 정상`);
 
-// 11-26 골프장 1인 하한: 표시 값 = src/golf-price-floor.json(견적기 값) 그대로
+// 11-26 골프장 1인 하한: 표시 값 = src/golf-price-floor.json 그대로
 {
   const floor = JSON.parse(await readRaw(new URL("./golf-price-floor.json", import.meta.url), "utf8"));
   const bad = [];
