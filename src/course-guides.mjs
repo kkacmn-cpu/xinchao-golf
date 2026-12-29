@@ -291,7 +291,7 @@ export const courseGuides = {
   },
   "sam-tuyen-lam-golf": {
     checkedAt: "2026-11-14",
-    sources: [["SAM 뚜옌럼 골프클럽 공식 소개", "https://samtuyenlamgolf.com.vn/about-us/?lang=en"]],
+    sources: [["SAM 뚜옌럼 골프클럽 공식 소개"]],
     faqs: [
       ["SAM 뚜옌럼은 공항과 시내 중 어디에 가깝나요?", "달랏 시내에 더 가깝습니다. 리엔크엉 공항에서 골프장까지는 도로로 약 25~28km(차로 30~40분), 달랏 시내에서는 출발하는 곳에 따라 약 15~19km입니다. 공항과 시내 사이에 있어 도착일이나 출국일 동선에 넣기 좋습니다."],
       ["SAM 뚜옌럼을 기사에게 어떻게 알려주나요?", "뚜옌럼 호수 관광지구 안에 여러 시설이 있어 달랏 골프장이라고만 하면 혼동될 수 있습니다. SAM Tuyen Lam Golf라는 정확한 이름과 지도 위치를 함께 보내세요."]
