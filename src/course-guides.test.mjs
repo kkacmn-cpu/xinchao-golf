@@ -10,10 +10,12 @@ test("every course has its own source-bound questions and existing article links
   assert.deepEqual(Object.keys(courseGuides).sort(), courses.map(c => c.slug).sort());
   const questions = courses.flatMap(c => courseFaqs(c).map(([q]) => q));
   assert.equal(new Set(questions).size, questions.length);
-  for (const g of Object.values(courseGuides)) {
+  // 출처에 주소가 없어도 되는 골프장(공식 사이트로 링크하지 않는 곳)
+  const urlLess = new Set(["tam-dao-golf", "sam-tuyen-lam-golf"]);
+  for (const [slug, g] of Object.entries(courseGuides)) {
     assert.match(g.checkedAt, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(g.sources.length > 0 && g.faqs.length >= 2 && g.related.length >= 2);
-    for (const [title, url] of g.sources) assert.ok(title && (!url || new URL(url).protocol === "https:"));
+    for (const [title, url] of g.sources) assert.ok(title && (url ? new URL(url).protocol === "https:" : urlLess.has(slug)), `${slug}: 출처 주소 없음`);
     for (const [q, a] of g.faqs) assert.ok(q && a.length > 50);
   }
 });

@@ -37,7 +37,7 @@ function parseFrontMatter(source, filename) {
   return { metadata, body: match[2].trim() };
 }
 
-// 12-27 SEO-FILL(듀엣 00_표읽기_고침): 글 속 | 표를 표로 읽는다. 칸 수가 다르면 빌드를 멈춘다.
+// 12-27: 글 속 | 표를 표로 읽는다. 칸 수가 다르면 빌드를 멈춘다.
 function readTable(lines, start, inline) {
   const cells = (line) => line.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
   const isRow = (line) => /^\|.*\|$/.test((line || "").trim());

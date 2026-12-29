@@ -1,4 +1,4 @@
-// 2026-12-21 총괄: rss.xml 항목에 요약이 아니라 쪽 본문 전체를 싣는다(네이버 서치어드바이저가 권하는 방식).
+// 2026-12-21: rss.xml 항목에 요약이 아니라 쪽 본문 전체를 싣는다(네이버 서치어드바이저가 권하는 방식).
 // 쪽 HTML의 <main>에서 글·표·사진만 남긴다. 화면 부품(스크립트·입력 칸·단추·길잡이)은 빼고, 주소는 모두 https로 시작하게 바꾼다.
 const DROP = new Set(["script", "style", "svg", "noscript", "template", "iframe", "button", "form", "fieldset", "select", "textarea", "nav"]);
 const KEEP = new Set(["h1", "h2", "h3", "h4", "p", "ul", "ol", "li", "dl", "dt", "dd", "table", "caption", "thead", "tbody", "tr", "th", "td", "strong", "b", "em", "a", "br", "figure", "figcaption", "blockquote", "img"]);
