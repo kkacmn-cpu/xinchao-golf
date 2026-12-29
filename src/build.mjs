@@ -1044,6 +1044,7 @@ const regionHubs = {
       "숙소를 함께 잡은 팀은 대부분 시내 4성급 호텔에 묵었습니다.",
     ],
     short: "다낭", scope: "다낭·호이안·후에", range: "다낭·호이안·후에 골프장", kicker: "다낭·호이안 골프 · 한국어 상담", stayWord: "풀빌라·호텔",
+    tight: true, // 사진 원본 세로가 1080이라 휴대폰 첫 화면 틀을 720 아래로
     hero: { file: "hero-hoiana", m: [864, 1080], alt: "다낭 남쪽 호이아나 쇼어스 골프클럽 바닷가 코스" },
     near: ["공항 20~30분", "몽고메리·레전드 다낭"],
     coursesLead: "다낭 시내 해안 링크스부터 바나힐 산악 코스, 호이안 남쪽 리조트 코스, 후에 쪽 랑꼬·골든샌즈까지. 카드를 누르면 코스·이동시간·확인할 점을 볼 수 있습니다.",
@@ -1130,7 +1131,7 @@ function regionHubPage(board) {
   const items = regionBoardItems(board);
   const others = regionBoards.filter((item) => item.key !== board.key).map((item) => `<a class="button button-quiet" href="/regions/${item.key}.html">${item.name}</a>`).join("");
   const rows = list.map((course) => `<tr><th scope="row"><a href="/golf/${course.slug}.html">${escapeHtml(course.name)}</a></th><td>${escapeHtml(course.region)}</td><td>${escapeHtml(course.holes)}</td><td>${escapeHtml(airportShort(course))}에서 <strong>${escapeHtml(course.drive)}</strong>${course.driveKm ? ` <small>(${escapeHtml(course.driveKm)})</small>` : ""}</td>${hub.fit ? `<td>${escapeHtml(hub.fit[course.slug] ?? (() => { throw new Error(`이런 일정에 칸 없음: ${course.slug}`); })())}</td>` : ""}</tr>`).join("");
-  const content = `<section class="hero-x dn-hero${hub.dim ? " dn-dim" : ""}" aria-labelledby="dn-title">
+  const content = `<section class="hero-x dn-hero${hub.dim ? " dn-dim" : ""}${hub.tight ? " dn-tight" : ""}" aria-labelledby="dn-title">
       <picture class="hero-photo"><source media="(max-width: 760px)" srcset="${photos}/${file}-m.webp" width="${m[0]}" height="${m[1]}"><source media="(min-width: 761px)" srcset="${photos}/${file}-1920.webp" width="1920" height="1080"><img src="${photos}/${file}-1920.webp" width="1920" height="1080" fetchpriority="high" alt="${alt}"></picture>
       <div class="shell hero-x-inner">
         <p class="hero-x-kicker">${hub.kicker}</p>
