@@ -374,12 +374,12 @@ export const courseFacts = {
       ]],
     ],
     sources: [
-      ["골프장 소개", "https://samtuyenlamgolf.com.vn/about-us/?lang=en"],
-      ["18홀 거리", "https://samtuyenlamgolf.com.vn/holes/18-hole/?lang=en"],
-      ["연습장과 레슨", "https://samtuyenlamgolf.com.vn/golf-coaching/?lang=en"],
-      ["프로숍", "https://samtuyenlamgolf.com.vn/pro-shop/?lang=en"],
-      ["라커와 둘러보기", "https://samtuyenlamgolf.com.vn/other-service/?lang=en"],
-      ["식당", "https://samtuyenlamgolf.com.vn/restaurant/?lang=en"],
+      ["골프장 소개"],
+      ["18홀 거리"],
+      ["연습장과 레슨"],
+      ["프로숍"],
+      ["라커와 둘러보기"],
+      ["식당"],
     ],
   },
   "tuan-chau-golf": {
