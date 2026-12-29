@@ -564,7 +564,7 @@ const priceTitleA = new Set(["montgomerie-links-vietnam", "ba-na-hills-golf-club
 const keywordTitles = {
   // 12-26: "투득CC·베트남CC 투득"을 함께.
   "thu-duc-country-club": "투득 골프장 가격·예약 — 투득CC(베트남CC 투득) 위치·공항 이동 안내",
-  "tan-son-nhat-golf-course": "탄손넛 골프장 가격·예약·코스 안내 (탄손녓 골프코스, 공항에서 10~20분)", // 12-03: '가는 법'은 /guide/tan-son-nhat-golf-course-how-to-get-there.html 몫으로 나눔
+  "tan-son-nhat-golf-course": "탄손넛 골프장 가격·예약·코스 안내 (탄손녓 골프코스, 공항에서 10~20분)",
   // 11-28: 손님이 치는 영문 표기를 제목 앞에 둔다.
   "dalat-at-1200": "달랏 AT 1200 골프장 예약 — 리엔크엉 공항에서 가장 가까운 18홀", // 11-30: 검색결과 잘림(68자) → 영문 괄호 뺌
   // 11-29: 손님이 찾는 말을 제목 앞에 둔다.
@@ -665,11 +665,12 @@ function quickQuoteCard(course) {
     </section>`;
 }
 
+const courseWayTo = (way) => !way ? "" : `<h3 id="way-to">${escapeHtml(way.title)}</h3><div class="table-scroll"><table class="airport-table"><caption>${escapeHtml(way.caption)}</caption><thead><tr><th scope="col">출발</th><th scope="col">직선거리</th></tr></thead><tbody>${way.rows.map(([from, km]) => `<tr><th scope="row">${escapeHtml(from)}</th><td>${escapeHtml(km)}</td></tr>`).join("")}</tbody></table></div><p>${escapeHtml(way.tableNote)}</p><ul class="way-cars">${way.cars.map(([car, text]) => `<li><strong>${escapeHtml(car)}</strong>: ${escapeHtml(text)}</li>`).join("")}</ul><p>${escapeHtml(way.lastDay)}</p><p class="stay-combo-links"><a href="${way.more[0]}">${escapeHtml(way.more[1])}</a></p>`;
 function courseStayCombo(course) {
   if (!golfComboAreas.includes(course.area)) return "";
   const airport = course.airport || areaOf(course).airport;
   const deep = deepFacts(course);
-  if (deep) return `<section class="section shell stay-combo" id="stay-combo" aria-labelledby="stay-combo-title"><div class="stay-combo-box"><p class="eyebrow">골프 + 숙소 + 차량</p><h2 id="stay-combo-title">${escapeHtml(course.shortName)} 일정에 숙소와 차량 맞추기</h2><p>${escapeHtml(deep.stay)}</p><p>공항에서 차량 약 ${escapeHtml(course.drive)}. 차량은 기본으로 넣어 드리고 필요 없으면 빼 드립니다. ${pricing.reply}</p><p class="stay-combo-links"><a href="${poolvilla.villaList}" target="_blank" rel="noopener">${poolvilla.villaRooms} 풀빌라 목록 →</a><a href="${poolvilla.apartmentList}" target="_blank" rel="noopener">아파트 목록 →</a><a href="${golfRentPath(course)}">이 골프장까지 차량 →</a></p></div></section>`;
+  if (deep) return `<section class="section shell stay-combo" id="stay-combo" aria-labelledby="stay-combo-title"><div class="stay-combo-box"><p class="eyebrow">골프 + 숙소 + 차량</p><h2 id="stay-combo-title">${escapeHtml(course.shortName)} 일정에 숙소와 차량 맞추기</h2><p>${escapeHtml(deep.stay)}</p><p>공항에서 차량 약 ${escapeHtml(course.drive)}. 차량은 기본으로 넣어 드리고 필요 없으면 빼 드립니다. ${pricing.reply}</p><p class="stay-combo-links"><a href="${poolvilla.villaList}" target="_blank" rel="noopener">${poolvilla.villaRooms} 풀빌라 목록 →</a><a href="${poolvilla.apartmentList}" target="_blank" rel="noopener">아파트 목록 →</a><a href="${golfRentPath(course)}">이 골프장까지 차량 →</a></p>${courseWayTo(deep.wayTo)}</div></section>`;
   return `<section class="section shell stay-combo" id="stay-combo" aria-labelledby="stay-combo-title"><div class="stay-combo-box"><p class="eyebrow">골프 + 숙소 + 차량</p><h2 id="stay-combo-title">${escapeHtml(course.shortName)} 일정, 숙소·차량까지 한 번에 견적</h2><p>골프·숙소·차량(공항·골프장 이동)을 함께 견적 드립니다. 차량은 기본으로 넣어 드리고 필요 없으면 빼 드립니다. 날짜와 인원을 보내 주시면 한 장의 견적으로 묶어 안내합니다.</p><dl class="stay-combo-list"><div><dt>숙소</dt><dd>자매 사이트 ${poolvilla.name}에서 ${poolvilla.villaRooms} 풀빌라를 룸 수로 골라 볼 수 있습니다.<span class="stay-combo-links"><a href="${poolvilla.villaList}" target="_blank" rel="noopener">룸 수별 풀빌라 목록 →</a><a href="https://hochiminhpoolvilla.com/collection/hochiminh-golf-near-pool-villa.html" target="_blank" rel="noopener">골프장 가까운 호치민 풀빌라 →</a><a href="${poolvilla.apartmentList}" target="_blank" rel="noopener">아파트 목록 →</a></span></dd></div><div><dt>이동</dt><dd>${escapeHtml(airport)}에서 ${escapeHtml(course.name)}까지 차량 약 ${escapeHtml(course.drive)}${course.driveKm ? ` (${escapeHtml(course.driveKm)})` : ""}, 평소 교통 기준입니다. 공항 픽업·샌딩과 숙소·골프장 왕복 차량을 인원과 골프백 수에 맞춰 함께 예약할 수 있습니다.<span class="stay-combo-links"><a href="${golfRentPath(course)}">이 골프장까지 차량 →</a><a href="/rent">상황별 차량 보기 →</a></span></dd></div><div><dt>견적</dt><dd>카카오톡에 날짜·인원·희망 룸 수를 보내 주세요. ${pricing.reply}</dd></div></dl></div></section>`;
 }
 
@@ -2053,7 +2054,7 @@ async function build() {
     // 닫힌 골프 사이트 3곳의 골프장 상세 /golf/<지역>/<옛slug> → 새 상세 또는 지역 골프장 목록(대응표: src/legacy-golf-paths.mjs). 끝 / 붙은 것은 맨 앞 규칙(12-10)이 한 번에 보낸다
     ...legacyGolfPaths.map((entry) => ({ source: `/golf/${entry.from}`, destination: legacyGolfDestination(entry), permanent: true })),
     // 같은 틀 안내글 42편 거둠(2026-11-27, src/retired-guides.mjs) → 가장 가까운 원래 글·모음·상세로 308
-    ...Object.entries(retiredGuides).map(([slug, item]) => ({ source: `/guide/${slug}.html`, destination: item.to, permanent: true })),
+    ...Object.entries(retiredGuides).map(([slug, item]) => ({ source: `/guide/${slug}.html`, destination: item.to, ...(item.statusCode ? { statusCode: item.statusCode } : { permanent: true }) })),
   ];
   // 12-10: 끝 / 붙은 옛 골프 주소(/golf/<지역>/<옛slug>/)가 / 떼기 308 → .html 308 두 번 이동하던 것을 한 번에.
   // Vercel trailingSlash:false는 우리 redirects보다 먼저 돌아(build-utils getTransformedRoutes) / 붙은 규칙이 안 걸린다 →

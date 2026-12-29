@@ -1477,6 +1477,11 @@
       "permanent": true
     },
     {
+      "source": "/guide/tan-son-nhat-golf-course-how-to-get-there.html",
+      "destination": "/golf/tan-son-nhat-golf-course.html",
+      "statusCode": 301
+    },
+    {
       "source": "/guide/included-items.html",
       "destination": "/guide/caddie-tip-onsite-cost-separation-check.html",
       "permanent": true

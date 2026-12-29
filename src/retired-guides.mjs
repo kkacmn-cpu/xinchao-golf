@@ -32,6 +32,8 @@ export const retiredGuides = {
   "fasttrack-golf-trip-total-cost": { to: "/golf-price" },
   "group-budget": { to: "/golf-price" },
   "group-quote-per-person-total-check": { to: "/golf-price" },
+  // 골프장 쪽에 합친 글
+  "tan-son-nhat-golf-course-how-to-get-there": { to: "/golf/tan-son-nhat-golf-course.html", statusCode: 301 },
   "included-items": { to: "/guide/caddie-tip-onsite-cost-separation-check.html" },
   "price-reading": { to: "/golf-price" },
   "quote-included-excluded-check": { to: "/guide/caddie-tip-onsite-cost-separation-check.html" },
