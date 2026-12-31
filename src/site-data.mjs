@@ -1386,3 +1386,6 @@ export const villas = [
   { slug: "grass-pool-villa-5room", legacy: "villa-detail_hcm_14.html", moved: `${poolvilla.siteUrl}/villa/villa-grass-5br.html`, name: "호치민 5룸 잔디 풀빌라", spec: "침실 5개", image: "villa-grass-5room.webp" },
   { slug: "mango-pool-villa-4room", legacy: "villa-detail_hcm_15.html", moved: `${poolvilla.siteUrl}/villa/villa-mango-4br.html`, name: "호치민 4룸 망고 풀빌라", spec: "침실 4개", image: "villa-mango-4room.webp" },
 ];
+
+// 베트남 마사지 지도(from=golf: 온 곳 표시)
+export const massageMapUrl = "https://masajimap.app/?from=golf";
