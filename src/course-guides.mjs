@@ -800,16 +800,17 @@ export const courseGuides = {
     related: ["guide/multi-course-consecutive-round-transfer-plan.html", "guide/multi-city-transfer-day-plan.html"]
   },
   "stone-highland-golf-resort": {
-    checkedAt: "2026-11-22",
-    sourceNote: "박장성(지금 박닌성) 신문의 1단계 개장 기사와 골프 설계 매체 기사를 기준으로 코스 구성을 정리했습니다. 두 번째 18홀 개장은 예약 대행사 소식만 있어 예약 때 확인합니다. 공항 이동시간은 공식 안내가 없어 지도 경로로 잰 추정치입니다. 요금·티타임과 당일 운영은 상담 때 그날 기준으로 확인해 드립니다.",
+    checkedAt: "2026-12-31",
+    sourceNote: "골프장 공식 사이트의 소개와 C·D 코스 개장 소식, 박장성(지금 박닌성) 신문의 1단계 개장 기사, 골프 설계 매체 기사를 기준으로 코스 구성을 정리했습니다. 그날 여는 코스는 예약 때 확인합니다. 공항 이동시간은 공식 안내가 없어 지도 경로로 잰 추정치입니다. 요금·티타임과 당일 운영은 상담 때 그날 기준으로 확인해 드립니다.",
     sources: [
       ["박닌성 신문 비엣옌(스톤 하이랜드) 골프장 1단계 개장 기사 (2023-10)", "https://en.baobacninhtv.vn/first-phase-of-viet-yen-golf-course-inaugurated.bbg"],
       ["Golf Course Architecture 스톤 하이랜드 브라이언 컬리 코스 개장 기사 (2023-12)", "https://www.golfcoursearchitecture.net/content/new-brian-curley-course-opens-at-stone-highland-in-vietnam"],
-      ["예약 대행사 Baygolf 소식: C·D 코스 18홀 운영 시작 (2026-08)", "https://tintuc.baygolf.vn/san-golf-stone-highland/"],
+      ["스톤 하이랜드 공식 소식: C·D 코스 새 18홀 개장 (2026-08-12)", "https://truongangolfvietyen.vn/chinh-thuc-ra-mat-18-ho-moi-san-c-d-tai-stone-highland.html"],
+      ["스톤 하이랜드 공식 소개(1단계 18홀, 2단계 18홀)", "https://truongangolfvietyen.vn/gioi-thieu"],
     ],
     faqs: [
       ["스톤 하이랜드와 스톤 밸리는 같은 골프장인가요?", "아닙니다. 같은 회사(쯔엉안 골프)가 만들고 둘 다 브라이언 컬리가 설계했지만, 스톤 하이랜드는 하노이 북동쪽 박닌성(구 박장성) 비엣옌, 스톤 밸리는 하노이 남쪽 닌빈성(구 하남성)에 있어 방향이 반대입니다. 예약서와 차량 요청에 Stone Highland라는 영문 이름을 꼭 적으세요."],
-      ["스톤 하이랜드는 몇 홀인가요?", "2023년 10월 1단계 18홀을 열었고, 전체는 36홀 계획입니다. 예약 대행사 소식에는 2026년 8월 두 번째 18홀(C·D 코스)이 운영을 시작했다고 나오지만 신문·공식 발표로는 아직 확인하지 못해, 예약 때 그날 운영 코스를 함께 확인합니다."],
+      ["스톤 하이랜드는 몇 홀인가요?", "모두 36홀입니다. 2023년 10월 1단계 18홀을 열었고, 2026년 8월 두 번째 18홀(C·D 코스)을 열었습니다. 그날 여는 코스는 예약 때 확인해 드립니다."],
     ],
     related: ["guide/multi-course-consecutive-round-transfer-plan.html", "guide/first-day-flight-tee-time-buffer.html"]
   },
