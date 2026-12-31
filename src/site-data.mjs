@@ -751,7 +751,7 @@ export const courses = [
     driveKm: "약 25km",
     image: "courses/golf-diamond-bay-golf.webp",
     gallery: ["courses/golf-diamond-bay-golf-1.webp", "courses/golf-diamond-bay-golf-2.webp", "courses/golf-diamond-bay-golf-3.webp"],
-    summary: "앤디 다이가 설계한 나트랑 남쪽 해안의 18홀 챔피언십 코스입니다. 골프장 안 빌라는 공사 중이라 지금은 묵을 수 없습니다.",
+    summary: "골프장 안 빌라는 공사 중이라 지금은 묵을 수 없습니다. 앤디 다이가 설계한 나트랑 남쪽 해안의 18홀 챔피언십 코스입니다.",
     points: ["앤디 다이 설계", "바다·산 전망", "2010년 개장"],
   },
   {
