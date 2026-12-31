@@ -844,15 +844,15 @@ export const courseGuides = {
     related: ["guide/multi-course-consecutive-round-transfer-plan.html", "guide/first-day-flight-tee-time-buffer.html"]
   },
   "royal-golf-club-ninh-binh": {
-    checkedAt: "2026-11-21",
-    sourceNote: "골프장 공식 사이트의 코스 소개·요금표와 닌빈성 관광 안내, 2025년 대회 기사를 기준으로 정리했습니다. 공식 요금표에는 27홀(킹+퀸) 항목이 있지만 같은 사이트 소개 쪽에는 36홀로 적혀 있어, 그날 운영 코스는 예약 때 확인합니다. 공항 시간은 지도 경로로 잰 추정치입니다.",
+    checkedAt: "2026-12-30",
+    sourceNote: "골프장 공식 사이트의 코스 소개·점수표와 닌빈성 관광 안내, 2025년 대회 기사를 기준으로 정리했습니다. 홀 수는 공식 점수표와 소개 글을 따랐고, 그날 운영 코스는 예약 때 확인합니다. 공항 시간은 지도 경로로 잰 추정치입니다.",
     sources: [
-      ["Royal Golf Club 공식 사이트(킹·퀸 코스, 27홀 요금 항목)", "https://royalgolf.com.vn/en/"],
+      ["Royal Golf Club 공식 소개(킹 18홀·퀸 18홀, 모두 36홀)", "https://royalgolf.com.vn/gioi-thieu/"],
       ["닌빈성 관광 안내 로얄 골프클럽 소개", "https://dulichninhbinh.com.vn/en/item/1840"],
       ["The Investor 2025년 골프 대회 기사(로얄 골프클럽 개최)", "https://theinvestor.vn/140-players-compete-at-investors-golden-heart-golf-tournament-d17562.html"],
     ],
     faqs: [
-      ["로얄 닌빈은 몇 홀인가요?", "공식 요금표 기준으로 킹 코스 18홀과 퀸 코스 9홀, 모두 27홀을 운영합니다. 일반 라운드는 킹 18홀 기준으로 견적을 받고, 27홀은 따로 요청하세요. 자료마다 36홀·54홀(계획)로 적힌 곳도 있어 예약 때 그날 운영 코스를 확인합니다."],
+      ["로얄 닌빈은 몇 홀인가요?", "골프장 공식 점수표 기준으로 킹 코스 18홀과 퀸 코스 18홀, 모두 36홀입니다. 퀸 코스는 2023년 4월에 문을 열었습니다. 견적을 받으실 때 원하시는 코스를 알려 주세요. 그날 치실 수 있는 코스는 예약 때 확인해 드립니다."],
       ["짱안·스톤 밸리와 같은 날 묶을 수 있나요?", "세 곳 모두 하노이 남쪽 방향이라, 닌빈에서 하루 묵으면서 이틀에 나눠 치는 일정이 편합니다. 하루 두 곳은 이동 시간이 길어 권하지 않습니다."],
     ],
     related: ["guide/multi-course-consecutive-round-transfer-plan.html", "guide/multi-city-transfer-day-plan.html"]

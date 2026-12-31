@@ -285,7 +285,7 @@ function layout({ title, description, pathname, active, content, image, schema =
       "https://www.threads.com/@xin.chaohcm",
       "https://cafe.naver.com/prpr12",
       "https://blog.naver.com/jjacmn",
-      "https://blog.naver.com/akkacmn",
+      "https://blog.naver.com/hochiminh-_",
     ],
   };
   const website = {
