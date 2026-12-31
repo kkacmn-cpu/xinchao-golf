@@ -21,7 +21,7 @@ export const topicHubs = [
     courseTitle: "골프장별 가격 확인 글",
     keywords: ["베트남 골프장 가격", "베트남 골프 그린피", "호치민 골프장 가격", "베트남 골프 견적"],
     faq: [
-      ["요금은 언제, 어떻게 결제하나요?", `${pricing.prepaid} ${pricing.onsite} ${pricing.split}`],
+      ["요금은 언제, 어떻게 결제하나요?", `${pricing.prepaid} ${pricing.split}`],
       ["예약을 바꾸거나 취소하면 수수료가 있나요?", pricing.change],
       ["견적을 비교할 때 무엇을 맞춰야 하나요?", "이용일·인원·홀 수·희망 티타임을 같게 두고 그린피·캐디·카트·팁·식사·차량·대여 장비·세금과 취소 조건을 나눠 비교하세요."],
     ],

@@ -323,17 +323,18 @@ for (const [hubPath, label] of [["/golf-price", "골프장별 가격"], ["/golf-
 {
   const visibleText = (html) => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "").replace(/<head>[\s\S]*?<\/head>/i, "");
   const pages = {
-    "index.html": ["greenFee", "prepaid", "onsite", "split", "change", "howTo", "reply"],
-    "about.html": ["greenFee", "prepaid", "onsite", "split", "change", "howTo", "reply"],
-    "golf-price/index.html": ["greenFee", "prepaid", "onsite", "split", "change"],
-    ...Object.fromEntries(courses.map((course) => [`golf/${course.slug}.html`, ["greenFee", "prepaid", "onsite", "split", "change"]])),
+    "index.html": ["greenFee", "prepaid", "split", "change", "howTo", "reply"],
+    "about.html": ["greenFee", "prepaid", "split", "change", "howTo", "reply"],
+    "golf-price/index.html": ["greenFee", "prepaid", "split", "change"],
+    ...Object.fromEntries(courses.map((course) => [`golf/${course.slug}.html`, ["greenFee", "prepaid", "split", "change"]])),
   };
   for (const [relative, keys] of Object.entries(pages)) {
     const text = visibleText(await readFile(path.join(dist, relative), "utf8"));
     for (const key of keys) {
       const sentence = key === "greenFee" ? pricing.greenFee.replace("그린피는 ", "") : pricing[key];
       const found = text.split(sentence).length - 1;
-      if (found !== 1) failures.push(`${relative}: 요금 안내 문장(${key}) ${found}번 (1번이어야 함)`);
+      const expected = relative === "index.html" && key === "split" ? 2 : 1; // 첫 화면은 결제 칸과 자주 묻는 질문에 같은 문장
+      if (found !== expected) failures.push(`${relative}: 요금 안내 문장(${key}) ${found}번 (${expected}번이어야 함)`);
     }
     if (!text.includes(pricing.fee)) failures.push(`${relative}: 예약대행 수수료 안내 누락`);
   }
