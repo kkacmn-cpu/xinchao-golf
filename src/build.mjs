@@ -774,14 +774,20 @@ const priceFloor = JSON.parse(readFileSync(new URL("./golf-price-floor.json", im
 // 12월 하한(11-26): 빌드 시각이 next.from(12-01 0시 베트남) 뒤면 12월 값을 그대로 쓰고, 그 전 빌드는 12월 값을 data-dec에 담아 site.js가 0시에 바꾼다.
 const decLive = Date.now() >= Date.parse(priceFloor.next.from);
 const floorItems = decLive ? priceFloor.next.items : priceFloor.items;
-const floorOf = (course) => floorItems.find((x) => x.slug === course.slug);
+// 하한 금액 감춤: 자료는 그대로 두고 floorShown을 true로 바꾸면 다시 보인다.
+// floorPages에 적은 지역 쪽만 금액을 그대로 보인다.
+const floorPages = new Set(["hochiminh"]);
+let floorShown = false;
+const withFloor = (key, render) => { const before = floorShown; floorShown = before || floorPages.has(key); try { return render(); } finally { floorShown = before; } };
+const hasFloorData = (course) => floorItems.some((x) => x.slug === course.slug);
+const floorOf = (course) => (floorShown ? floorItems.find((x) => x.slug === course.slug) : undefined);
 const nextOf = (course) => (decLive ? null : priceFloor.next.items.find((x) => x.slug === course.slug));
 const dec = (now, next) => (next == null || String(next) === String(now) ? String(now) : `<span data-dec="${escapeHtml(String(next))}" data-dec-from="${priceFloor.next.from}">${now}</span>`);
 const floorNoteOf = (month) => `평일 최저 요금(${month === priceFloor.next.validMonth ? `${priceFloor.next.label} 요금` : `${month} 요금표`}) 기준이고, 날짜·시간대·카트 조건에 따라 달라집니다.`;
 const floorNote = dec(escapeHtml(floorNoteOf(decLive ? priceFloor.next.validMonth : priceFloor.validMonth)), decLive ? null : floorNoteOf(priceFloor.next.validMonth));
 const decLabel = (tail) => (decLive ? `${priceFloor.next.label}${tail}` : dec("", `${priceFloor.next.label}${tail}`));
-const cardPrice = (course) => { const f = floorOf(course); const n = nextOf(course); return f ? `<p class="card-price">${decLabel(" ")}1인 1라운드 <strong>${dec(f.man, n?.man)}만 원~</strong> <small>($${dec(f.usd, n?.usd)}~)</small></p>` : ""; };
-const heroPrice = (course) => { const f = floorOf(course); const n = nextOf(course); return f ? `<p class="hero-price">${decLabel(" ")}1인 1라운드 <strong>${dec(f.man, n?.man)}만 원~</strong> <small>($${dec(f.usd, n?.usd)}~) 평일 최저 요금 기준 · 날짜·시간대·카트 조건에 따라 달라집니다</small></p>` : ""; };
+const cardPrice = (course) => { const f = floorOf(course); const n = nextOf(course); return f ? `<p class="card-price">${decLabel(" ")}1인 1라운드 <strong>${dec(f.man, n?.man)}만 원~</strong> <small>($${dec(f.usd, n?.usd)}~)</small></p>` : hasFloorData(course) ? `<p class="card-price">요금 카톡 안내</p>` : ""; };
+const heroPrice = (course) => { const f = floorOf(course); const n = nextOf(course); return f ? `<p class="hero-price">${decLabel(" ")}1인 1라운드 <strong>${dec(f.man, n?.man)}만 원~</strong> <small>($${dec(f.usd, n?.usd)}~) 평일 최저 요금 기준 · 날짜·시간대·카트 조건에 따라 달라집니다</small></p>` : hasFloorData(course) ? `<p class="hero-price">요금은 치시는 날 기준으로 카톡에서 안내해 드립니다.</p>` : ""; };
 // 12-03: 카드의 '○○만 원~' 아래(카드 묶음 끝)에 기준 한 줄. 가격 숫자는 그대로.
 const priceBasis = (list) => (list.some(floorOf) ? `<p class="price-basis">카드 가격 기준: 평일 최저 요금(${decLive ? priceFloor.next.label : `${priceFloor.validMonth} 요금표`})이고, 날짜·시간대·카트 조건에 따라 달라집니다.</p>` : "");
 const cardRating = (course) => { const r = googleRatings.items.find((x) => x.slug === course.slug); return r ? `<span class="card-rating" title="구글 지도 평점·후기 수(${googleRatings.checkedAt} 확인)"><b aria-hidden="true">★</b> ${r.rating.toFixed(1)} ${r.reviews ? `<small>후기 ${r.reviews.toLocaleString("ko-KR")}개</small>` : ""}</span>` : ""; };
@@ -860,7 +866,7 @@ function courseDetailPage(course) {
   }];
   return layout({
     // 이름에 괄호가 있으면(예: "쩌우득 골프장 (소나데지)") 괄호 안에서 다시 괄호가 겹치지 않게 "쩌우득 골프장·소나데지"로 쓴다.
-    title: keywordTitles[course.slug] || (keyword ? `${keyword} ${priceTitleA.has(course.slug) ? "예약·요금 구성·위치" : "가격·예약·위치"} 안내 (${keyword === flatName(course.name) ? course.englishName : flatName(course.name)})` : floorOf(course) ? `${flatName(course.name)} 가격·예약·위치·공항 이동시간 안내` : `${flatName(course.name)} 예약·위치·공항 이동시간 안내`), // 11-30: "예약"을 앞에(차량 쪽과 나눔). 12-04: 쪽에 1인 하한 가격이 실제로 보이는 곳은 '가격'을 제목에(6곳)
+    title: keywordTitles[course.slug] || (keyword ? `${keyword} ${priceTitleA.has(course.slug) ? "예약·요금 구성·위치" : "가격·예약·위치"} 안내 (${keyword === flatName(course.name) ? course.englishName : flatName(course.name)})` : hasFloorData(course) ? `${flatName(course.name)} 가격·예약·위치·공항 이동시간 안내` : `${flatName(course.name)} 예약·위치·공항 이동시간 안내`), // 11-30: "예약"을 앞에(차량 쪽과 나눔). 12-04: 쪽에 1인 하한 가격이 실제로 보이는 곳은 '가격'을 제목에(6곳)
     description: keywordDescriptions[course.slug] || (keyword
       ? `${keyword}(${keyword === flatName(course.name) ? course.englishName : `${flatName(course.name)}, ${course.englishName}`}) 위치·규모(${course.holes})와 ${airportShort(course)}에서 약 ${course.drive} 이동, 요금 구성(그린피+예약대행 수수료)과 예약 방법을 한국어로 안내합니다.`
       : `${course.name}(${course.englishName}) 위치·규모와 ${airportShort(course)}에서 차량 약 ${course.drive} 이동 정보, 한국어 골프 일정 상담 안내.`),
@@ -1858,7 +1864,7 @@ async function build() {
   for (const course of courses) await write(`golf/${course.slug}.html`, courseDetailPage(course));
   await write("regions/index.html", regionsPage());
   await write("map/index.html", mapPage());
-  for (const board of regionBoards) await write(`regions/${board.key}.html`, regionBoardPage(board));
+  for (const board of regionBoards) await write(`regions/${board.key}.html`, withFloor(board.key, () => regionBoardPage(board)));
   await write("services/index.html", servicesPage());
   await write("services/apartments.html", apartmentsPage());
   await write("services/villas.html", villasPage());
