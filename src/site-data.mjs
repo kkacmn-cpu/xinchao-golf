@@ -824,8 +824,8 @@ export const courses = [
     driveKm: "약 25km",
     driveNote: "골프장 공식 안내는 깟비 공항에서 15km, 약 35분이라고 적지만, 도로로는 약 25km입니다.",
     // 사진 hq: 2026-11-21 반영.
-    image: "courses/golf-sono-felice-country-club-hq1.webp",
-    gallery: ["courses/golf-sono-felice-country-club-hq2.webp", "courses/golf-sono-felice-country-club.webp", "courses/golf-sono-felice-country-club-1.webp"],
+    image: "courses/golf-sono-felice-country-club.webp",
+    gallery: ["courses/golf-sono-felice-country-club-1.webp", "courses/golf-sono-felice-country-club-hq2.webp", "courses/golf-sono-felice-country-club-hq1.webp"],
     summary: "예전 송지아·소노벨 하이퐁으로 불린 한국 소노 계열 골프장입니다. 18홀 챔피언 코스와 9홀 이그제큐티브 코스가 있습니다.",
     points: ["구 송지아·소노벨", "18홀+9홀", "하롱 관광 연계"],
   },
