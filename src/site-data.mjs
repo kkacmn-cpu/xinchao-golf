@@ -977,7 +977,7 @@ export const courses = [
     driveKm: "약 70km",
     image: "courses/golf-phoenix-golf-resort.webp",
     gallery: ["courses/golf-phoenix-golf-resort-1.webp", "courses/golf-phoenix-golf-resort-2.webp", "courses/golf-phoenix-golf-resort-3.webp"],
-    summary: "석회암 산 사이에 피닉스·드래곤·챔피언 세 코스, 54홀을 갖춘 골프 리조트입니다. 최근 새 클럽하우스와 코스 개보수를 마쳤습니다.",
+    summary: "석회암 산 사이에 피닉스(그린)·드래곤(리본)·챔피언(루멘) 세 코스, 54홀을 갖춘 골프 리조트입니다. 최근 새 클럽하우스와 코스 개보수를 마쳤습니다.",
     points: ["54홀 세 코스", "석회암 산 풍경", "2026년 재단장"],
   },
   // 2026-11-20 새 상세 5곳. 공식 사진이 없거나 저작권이 불분명해 image를 비워 안내 카드(courseVisual)로 보여 준다.

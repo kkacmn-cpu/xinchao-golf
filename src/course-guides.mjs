@@ -345,6 +345,10 @@ export const courseGuides = {
       [
         "Sea Links 공식 골프 안내",
         "https://www.sealinkscity.com/golf/"
+      ],
+      [
+        "Sea Links 공식 코스 정보(설계·홀 수)",
+        "https://www.sealinkscity.com/golf/san-gon-120.html"
       ]
     ],
     "faqs": [
@@ -699,16 +703,20 @@ export const courseGuides = {
       [
         "VnEconomy 피닉스 CV 재단장 기사",
         "https://vneconomy.vn/phoenix-cv-golf-resort-dau-an-tai-dinh-vi-trong-chien-luoc-phat-trien-he-sinh-thai-toan-dien-cua-cv-resort.htm"
+      ],
+      [
+        "피닉스 공식 한국어 홈페이지 그린 코스 안내",
+        "https://phoenixgolf.kr/course/green"
       ]
     ],
     "faqs": [
       [
         "피닉스 코스가 몇 개인가요?",
-        "피닉스, 드래곤, 챔피언 세 코스로 각 18홀, 모두 54홀입니다. 코스마다 설계자가 다르며 피닉스 코스는 골프플랜의 로널드 프림이 설계했습니다."
+        "피닉스(그린), 드래곤(리본), 챔피언(루멘) 세 코스로 각 18홀, 모두 54홀입니다. 골프장 한국어 홈페이지에는 그린, 리본, 루멘으로 적혀 있습니다. 코스마다 설계자가 다르며 피닉스 코스는 로널드 프림이 설계했습니다."
       ],
       [
         "피닉스 최근에 바뀐 점이 있나요?",
-        "한국 CV그룹이 Phoenix CV Golf & Resort로 이름을 새로 하고 새 클럽하우스를 열었으며 코스 전체를 개보수했습니다. 2026년 2~3월에는 재개장 기념 대회를 열었습니다."
+        "지금 이름은 Phoenix CV Golf & Resort입니다. 새 클럽하우스를 열었고 코스 전체를 개보수했습니다. 2026년 2월 27일부터 3월 1일까지 Phoenix Reborn Golf Tournament 대회를 열었습니다."
       ]
     ],
     "related": [
