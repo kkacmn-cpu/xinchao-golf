@@ -737,14 +737,18 @@ if (failures.length) {
 
 console.log(`검수 통과: 콘텐츠 ${contentPages.length}페이지, 전체 HTML ${htmlFiles.length}개, 내부 경로·SEO 기본값 정상`);
 
-// 11-26 골프장 1인 하한: 표시 값 = src/golf-price-floor.json 그대로
+// 골프장 1인 하한은 감춰 두었다(12-31). 자료에 있는 골프장 쪽과 목록에 금액이 남지 않고, 대신 카톡 안내가 있는지 본다. 다시 켜면 이 검사도 함께 바꾼다.
 {
   const floor = JSON.parse(await readRaw(new URL("./golf-price-floor.json", import.meta.url), "utf8"));
+  const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), "../dist");
   const bad = [];
-  for (const f of floor.items) {
-    const html = await readRaw(path.join(path.dirname(fileURLToPath(import.meta.url)), "../dist/golf", `${f.slug}.html`), "utf8");
-    const live = Date.now() >= Date.parse(floor.next.from); const n = floor.next.items.find((x) => x.slug === f.slug); const now = live ? n : f; const hero = (html.match(/<p class="hero-price">[\s\S]*?<\/p>/) || [""])[0]; const want = !live && n.man !== f.man ? `<span data-dec="${n.man}" data-dec-from="${floor.next.from}">${f.man}</span>만 원~` : `${now.man}만 원~`; if (!hero.includes(want) || !hero.includes(floor.next.label)) bad.push(`${f.slug}: 상세 하한 표시 없음/다름`);
+  for (const f of floor.next.items) {
+    const html = await readRaw(path.join(dist, "golf", `${f.slug}.html`), "utf8");
+    if (/\d만 원~/.test(html)) bad.push(`${f.slug}: 하한 금액이 남음`);
+    if (!html.includes('<p class="hero-price">요금은 치시는 날 기준으로 카톡에서 안내해 드립니다.</p>')) bad.push(`${f.slug}: 요금 안내 없음`);
   }
+  const list = await readRaw(path.join(dist, "golf/index.html"), "utf8");
+  if (/\d만 원~|평일 최저 요금/.test(list)) bad.push("/golf: 하한 금액이나 기준 글이 남음");
   if (bad.length) { console.error(bad.join(" / ")); process.exit(1); }
-  console.log(`골프장 1인 하한 ${floor.items.length}곳 확인(12월 값 ${floor.next.from}부터)`);
+  console.log(`골프장 1인 하한 감춤 ${floor.next.items.length}곳 확인`);
 }
