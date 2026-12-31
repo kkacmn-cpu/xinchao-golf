@@ -751,7 +751,7 @@ export const courses = [
     driveKm: "약 25km",
     image: "courses/golf-diamond-bay-golf.webp",
     gallery: ["courses/golf-diamond-bay-golf-1.webp", "courses/golf-diamond-bay-golf-2.webp", "courses/golf-diamond-bay-golf-3.webp"],
-    summary: "앤디 다이가 설계한 나트랑 남쪽 해안의 18홀 챔피언십 코스입니다. 골프장 안 빌라는 공사 중이라 지금은 묵을 수 없습니다.",
+    summary: "골프장 안 빌라는 공사 중이라 지금은 묵을 수 없습니다. 앤디 다이가 설계한 나트랑 남쪽 해안의 18홀 챔피언십 코스입니다.",
     points: ["앤디 다이 설계", "바다·산 전망", "2010년 개장"],
   },
   {
@@ -824,8 +824,8 @@ export const courses = [
     driveKm: "약 25km",
     driveNote: "골프장 공식 안내는 깟비 공항에서 15km, 약 35분이라고 적지만, 도로로는 약 25km입니다.",
     // 사진 hq: 2026-11-21 반영.
-    image: "courses/golf-sono-felice-country-club-hq1.webp",
-    gallery: ["courses/golf-sono-felice-country-club-hq2.webp", "courses/golf-sono-felice-country-club.webp", "courses/golf-sono-felice-country-club-1.webp"],
+    image: "courses/golf-sono-felice-country-club.webp",
+    gallery: ["courses/golf-sono-felice-country-club-1.webp", "courses/golf-sono-felice-country-club-hq2.webp", "courses/golf-sono-felice-country-club-hq1.webp"],
     summary: "예전 송지아·소노벨 하이퐁으로 불린 한국 소노 계열 골프장입니다. 18홀 챔피언 코스와 9홀 이그제큐티브 코스가 있습니다.",
     points: ["구 송지아·소노벨", "18홀+9홀", "하롱 관광 연계"],
   },
