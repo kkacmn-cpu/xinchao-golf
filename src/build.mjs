@@ -1611,7 +1611,9 @@ function guidePage(guide) {
   if (Array.isArray(guide.faq) && guide.faq.length) {
     schema.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: guide.faq.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) });
   }
-  return layout({ title: guide.title, description: guide.description, pathname: `/guide/${guide.slug}.html`, image: guideShareImage(guide), active: "guide", schema, content, pageType: "article", publishedTime: guide.date, modifiedTime: guide.date });
+  const html = layout({ title: guide.title, description: guide.description, pathname: `/guide/${guide.slug}.html`, image: guideShareImage(guide), active: "guide", schema, content, pageType: "article", publishedTime: guide.date, modifiedTime: guide.date });
+  // guide.cta: 이 글의 카톡 단추를 모두 한 이름으로 센다. 비워 두면 site.js가 누를 때 단추 자리 이름을 붙인다.
+  return guide.cta ? html.replace(/<a (?![^>]*\bdata-cta=)(?=[^>]*\bhref="https:\/\/pf\.kakao\.com\/)/g, `<a data-cta="${escapeHtml(guide.cta)}" `) : html;
 }
 
 // 주제별 모음(골프장별 가격·예약 방법·일정 짜기). 그린피 금액은 적지 않는다(요금 구성은 src/pricing-guide.mjs).

@@ -53,4 +53,6 @@ test("설 연휴 글: 확인된 골프장이 없으면 그 칸이 보이지 않�
   const html = await readFile(new URL("../dist/guide/lunar-new-year-golf-booking.html", import.meta.url), "utf8");
   assert.ok(!html.includes(tetConfirmedMark));
   assert.equal(html.includes("설 기간에 확인된 골프장"), tetConfirmed.length > 0);
+  const kakao = [...html.matchAll(/<a [^>]*href="https:\/\/pf\.kakao\.com\/[^>]*>/g)].map(m => m[0]);
+  assert.ok(kakao.length >= 3 && kakao.every(tag => tag.includes('data-cta="go-tet-golf"')));
 });
