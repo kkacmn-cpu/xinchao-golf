@@ -14,6 +14,7 @@ import { pricing, pricingGuideHtml, pricingSummary } from "./pricing-guide.mjs";
 import { readFileSync } from "node:fs";
 import { blockFrequency, ownBlocks, ownHash } from "./own-text.mjs";
 import { rssBody } from "./rss-body.mjs";
+import { tetConfirmed, tetConfirmedHtml, tetConfirmedMark } from "./tet-confirmed.mjs";
 import { chooseRows, courseLabel, dayTripRoutes, directionOf, golfRentFacts, golfRentFaqs, golfRentPath, hcmCourses, longDistance, luggageNote, rentGo, rentPages, vehicleTypes } from "./rent-data.mjs";
 
 const flatName = (name) => name.replace(/\s*\(([^)]+)\)/g, "·$1");
@@ -118,7 +119,7 @@ const legacyBlogPosts = [
 ];
 
 const markdownBlogPosts = await loadMarkdownPosts(path.join(root, "src/content/blog"));
-const guides = JSON.parse(await readFile(path.join(root, "src/content/guides.json"), "utf8")).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, "ko"));
+const guides = JSON.parse(await readFile(path.join(root, "src/content/guides.json"), "utf8")).map((guide) => (guide.body.includes(tetConfirmedMark) ? { ...guide, body: guide.body.replace(tetConfirmedMark, tetConfirmedHtml(tetConfirmed, courses)) } : guide)).sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title, "ko"));
 const guideCategories = ["예약 준비", "일정 짜기", "비용 확인"];
 const blogPosts = [...legacyBlogPosts, ...markdownBlogPosts].sort((a, b) => b.date.localeCompare(a.date));
 const duplicatePostFiles = blogPosts.filter((post, index) => blogPosts.findIndex((item) => item.file === post.file) !== index);
@@ -1370,6 +1371,7 @@ const TOPIC_KAKAO = {
   "/golf/thu-duc-country-club.html": ["course-thu-duc", "투득CC 티타임·견적 카톡", "[신짜오골프] 투득 컨트리클럽 견적 문의\n날짜·인원·티오프 희망 시간은 이어서 알려 드릴게요."],
   "/golf/leman-golf-club.html": ["course-leman", "레만CC 티타임·견적 카톡", "[신짜오골프] 빈펄 레만 골프클럽 견적 문의\n날짜·인원·티오프 희망 시간은 이어서 알려 드릴게요."],
   "/club-rental": ["club-rental", "골프채 대여 카톡 문의", "[신짜오골프] 골프채 대여 문의\n세트 번호·날짜·라운드 수는 이어서 알려 드릴게요."],
+  "/guide/lunar-new-year-golf-booking.html": ["go-tet-golf", "설 연휴 골프 카톡 문의", "[신짜오골프] 설 연휴 골프 문의\n날짜·인원·도시는 이어서 알려 드릴게요."],
   "/blog/hochiminh-golf-clothing-guide.html": ["clothing-guide", "골프 준비물·예약 카톡", "[신짜오골프] 골프 라운드 준비·예약 문의\n날짜·인원·골프장은 이어서 알려 드릴게요."],
 };
 function topicKakao(pathname) {

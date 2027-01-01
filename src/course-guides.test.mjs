@@ -45,3 +45,12 @@ for (const course of courses) test(`${course.slug}: HTML and FAQ agree; canonica
   assert.ok(!visible.includes("_FXwxkG/chat"));
   assert.ok(visible.includes("예약 확정이나 최종 요금 안내가 아닙니다"));
 });
+
+test("설 연휴 글: 확인된 골프장이 없으면 그 칸이 보이지 않고, 있으면 제목과 함께 나온다", async () => {
+  const { tetConfirmed, tetConfirmedHtml, tetConfirmedMark } = await import("./tet-confirmed.mjs");
+  assert.equal(tetConfirmedHtml([], courses), "");
+  assert.match(tetConfirmedHtml([{ slug: courses[0].slug, text: "2월 7일부터 확인" }], courses), /<h2>.*<\/h2><ul><li>.*2월 7일부터 확인<\/li><\/ul>/);
+  const html = await readFile(new URL("../dist/guide/lunar-new-year-golf-booking.html", import.meta.url), "utf8");
+  assert.ok(!html.includes(tetConfirmedMark));
+  assert.equal(html.includes("설 기간에 확인된 골프장"), tetConfirmed.length > 0);
+});
