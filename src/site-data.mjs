@@ -394,7 +394,7 @@ export const courses = [
     drive: "40~50분",
     driveKm: "약 25~30km",
     image: "courses/golf-dai-lai-golf-1.webp",
-    gallery: ["courses/golf-dai-lai-golf-2.webp", "courses/golf-dai-lai-golf-3.webp"],
+    gallery: ["courses/golf-dai-lai-golf-4.webp", "courses/golf-dai-lai-golf-3.webp"],
     summary: "다이라이 호숫가의 27홀 골프장입니다. 같은 호수에 다른 골프장도 있어 정확한 이름으로 예약합니다.",
     points: ["A·B·C 27홀", "호숫가 코스", "공항과 가까움"],
   },
