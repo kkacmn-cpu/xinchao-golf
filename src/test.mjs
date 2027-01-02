@@ -204,6 +204,11 @@ if (vercel.outputDirectory !== "dist") failures.push("Vercel 결과 폴더 오�
   const iHtml = at(videoGo + "\\.html"), iCode = at("/go/:code");
   if (iHtml < 0 || rw[iHtml].destination !== "/go/_video.html") failures.push("영상별 /go/ 코드 rewrites 누락");
   else if (iCode >= 0 && iHtml > iCode) failures.push("영상별 /go/ 코드 rewrites가 /go/:code보다 뒤에 있음");
+  // 숙소 글의 영상 코드 네 개는 공용 쪽보다 먼저 숙소 상담 쪽으로 가야 한다.
+  const iStay = at("/go/:code((?:fb|th)-010[78]s)\\.html");
+  if (iStay < 0 || iStay > iHtml || rw[iStay].destination !== "/go/_stay.html") failures.push("숙소 /go/ 코드 rewrites 누락 또는 순서 오류");
+  const stayGo = await readFile(path.join(dist, "go/_stay.html"), "utf8").catch(() => "");
+  if (!stayGo.includes("pf.kakao.com/_FXwxkG/chat") || stayGo.includes("_xdBALn") || !stayGo.includes('data-company-site-tracker="xinchao-golf"')) failures.push("숙소 /go/ 쪽 카톡 채널 또는 집계 오류");
   // 확장자 없는 영상 코드는 rewrite가 아니라 .html로 넘기는 redirect여야 고정 파일(fb-1205a.html 등)이 먼저 쓰인다.
   if (rw.some((r) => r.source === videoGo)) failures.push("확장자 없는 영상 코드가 rewrite로 공용 쪽에 바로 감(고정 파일 건너뜀)");
   if (!vercel.redirects?.some((r) => r.source === videoGo && r.destination === "/go/:code.html")) failures.push("확장자 없는 영상 코드 → .html redirect 누락");
