@@ -940,7 +940,7 @@ export const courses = [
     drive: "30~45분",
     driveKm: "약 30km",
     image: "courses/golf-heron-lake-golf-1.webp",
-    gallery: ["courses/golf-heron-lake-golf-2.webp"],
+    gallery: ["courses/golf-heron-lake-golf-2.webp", "courses/golf-heron-lake-golf-4.webp"],
     summary: "빈옌 담박 호수를 끼고 있는 18홀 파72 골프장입니다. 호수와 연못이 많은 평지형 코스입니다.",
     points: ["호수 코스", "평지형 18홀", "하노이 당일 가능"],
   },
