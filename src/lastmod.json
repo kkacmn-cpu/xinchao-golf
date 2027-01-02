@@ -232,11 +232,11 @@
   "d": "2026-12-28"
  },
  "/golf": {
-  "h": "c8676a6dd94a",
-  "d": "2026-12-26"
+  "h": "59412a41c528",
+  "d": "2027-01-02"
  },
  "/golf-booking": {
-  "h": "2ceef726d451",
+  "h": "fbea223c11a6",
   "d": "2027-01-03"
  },
  "/golf-itinerary": {
@@ -272,8 +272,8 @@
   "d": "2026-12-26"
  },
  "/golf/dai-lai-golf.html": {
-  "h": "afed699e8dcd",
-  "d": "2026-12-26"
+  "h": "6c9c7c185c32",
+  "d": "2027-01-02"
  },
  "/golf/dalat-at-1200.html": {
   "h": "e387d333c3bd",
@@ -512,8 +512,8 @@
   "d": "2026-12-31"
  },
  "/guide": {
-  "h": "71e36954970e",
-  "d": "2027-01-01"
+  "h": "daca20c9a366",
+  "d": "2027-01-03"
  },
  "/guide/36-hole-day-transfer-meal-rest-plan.html": {
   "h": "065a609b835d",
@@ -620,7 +620,7 @@
   "d": "2026-12-28"
  },
  "/guide/hanoi-business-trip-golf-course.html": {
-  "h": "fab12daa1dd8",
+  "h": "75e0bfdd0b2f",
   "d": "2026-12-26"
  },
  "/guide/hanoi-golf-club-soc-son-27-holes-airport-guide.html": {
@@ -628,7 +628,7 @@
   "d": "2027-01-02"
  },
  "/guide/hanoi-golf-korean-speaking-caddie-request.html": {
-  "h": "ecad0ffa8f4e",
+  "h": "5c81589b0102",
   "d": "2026-12-26"
  },
  "/guide/hanoi-golf-three-player-join-booking.html": {
@@ -640,7 +640,7 @@
   "d": "2026-12-28"
  },
  "/guide/hanoi-kings-island-golf-boat-transfer.html": {
-  "h": "eacae14ad885",
+  "h": "768051f887a8",
   "d": "2026-12-26"
  },
  "/guide/hanoi-noi-bai-airport-nearby-golf-courses.html": {
@@ -648,7 +648,7 @@
   "d": "2026-12-28"
  },
  "/guide/hanoi-winter-golf-best-tee-time.html": {
-  "h": "63e983891f55",
+  "h": "68cd8cc610eb",
   "d": "2026-12-27"
  },
  "/guide/harmonie-golf-park-reservation-lani-dani-request.html": {
@@ -864,7 +864,7 @@
   "d": "2026-12-27"
  },
  "/guide/phu-quoc-golf-stay-north-south.html": {
-  "h": "61156213d1f3",
+  "h": "454f06465249",
   "d": "2026-12-28"
  },
  "/guide/phu-quoc-parents-golf-stay.html": {
@@ -876,7 +876,7 @@
   "d": "2026-12-28"
  },
  "/guide/phu-quoc-vinpearl-golf-non-resort-guests.html": {
-  "h": "76c19060085f",
+  "h": "4e8bbbca15e3",
   "d": "2026-12-28"
  },
  "/guide/phu-quoc-vinpearl-golf-vinwonders-schedule.html": {
@@ -1003,6 +1003,10 @@
   "h": "c43a490e7b87",
   "d": "2026-12-27"
  },
+ "/guide/vinh-phuc-dai-lai-thanh-lanh-tam-dao.html": {
+  "h": "c88b502f39ad",
+  "d": "2027-01-02"
+ },
  "/guide/vinpearl-golf-fit-deposit-payment-confirmation.html": {
   "h": "a62edcdbaef9",
   "d": "2026-12-04"
@@ -1064,20 +1068,20 @@
   "d": "2026-12-31"
  },
  "/regions/danang.html": {
-  "h": "59ec9e74dfd5",
-  "d": "2027-01-01"
+  "h": "e110cd3b72b9",
+  "d": "2027-01-03"
  },
  "/regions/hanoi.html": {
-  "h": "03e22b19c8f9",
-  "d": "2026-12-31"
+  "h": "e8919f7a7bc2",
+  "d": "2027-01-02"
  },
  "/regions/hochiminh.html": {
   "h": "313108812d8c",
   "d": "2027-01-02"
  },
  "/regions/nhatrang.html": {
-  "h": "0a9349b488d9",
-  "d": "2026-12-31"
+  "h": "c6068a310b06",
+  "d": "2027-01-03"
  },
  "/regions/phuquoc.html": {
   "h": "35713889bb04",
