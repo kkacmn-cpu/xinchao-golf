@@ -2102,7 +2102,7 @@ async function build() {
     // /go/<코드> 상담 링크(public/go/<코드>.html)
     // /zh/price: 위챗으로 보내는 중국어 가격 안내(public/zh/price.html, noindex·사이트맵 제외)
     // /go/<채널>-<월일><번호>(.html): 영상별 코드. 숫자로 시작해 기존 채널 코드(yt-golf 등)와 겹치지 않고, 처음 보는 코드도 public/go/_video.html로 받는다(2026-12-04).
-    rewrites: [{ source: VIDEO_GO + "\\.html", destination: "/go/_video.html" }, { source: "/go/:code", destination: "/go/:code.html" }, { source: "/zh/price", destination: "/zh/price.html" }],
+    rewrites: [{ source: "/go/:code((?:fb|th)-010[78]s)\\.html", destination: "/go/_stay.html" }, { source: VIDEO_GO + "\\.html", destination: "/go/_video.html" }, { source: "/go/:code", destination: "/go/:code.html" }, { source: "/zh/price", destination: "/zh/price.html" }],
     headers,
   };
   await writeFile(path.join(root, "vercel.json"), `${JSON.stringify(vercelConfig, null, 2)}\n`);
