@@ -236,8 +236,8 @@
   "d": "2026-12-26"
  },
  "/golf-booking": {
-  "h": "34e83ce6756b",
-  "d": "2027-01-01"
+  "h": "2ceef726d451",
+  "d": "2027-01-03"
  },
  "/golf-itinerary": {
   "h": "387a51ef8d0c",
@@ -512,7 +512,7 @@
   "d": "2026-12-31"
  },
  "/guide": {
-  "h": "f59800ad5676",
+  "h": "71e36954970e",
   "d": "2027-01-01"
  },
  "/guide/36-hole-day-transfer-meal-rest-plan.html": {
@@ -810,6 +810,10 @@
  "/guide/long-thanh-golf-club-price-lake-hill-check.html": {
   "h": "3f20afa8ad07",
   "d": "2026-12-28"
+ },
+ "/guide/lunar-new-year-golf-booking.html": {
+  "h": "f0fb7e5e5996",
+  "d": "2027-01-03"
  },
  "/guide/montgomerie-links-agent-voucher-checkin-visitor-rate.html": {
   "h": "6c7c599452ec",
