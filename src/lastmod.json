@@ -236,8 +236,8 @@
   "d": "2026-12-26"
  },
  "/golf-booking": {
-  "h": "b05dc2d81e39",
-  "d": "2026-12-28"
+  "h": "34e83ce6756b",
+  "d": "2027-01-01"
  },
  "/golf-itinerary": {
   "h": "387a51ef8d0c",
@@ -376,8 +376,8 @@
   "d": "2026-12-15"
  },
  "/golf/montgomerie-links-vietnam.html": {
-  "h": "8bbb1f582e22",
-  "d": "2026-12-27"
+  "h": "065fe72040d3",
+  "d": "2027-01-01"
  },
  "/golf/muong-thanh-dien-lam-golf.html": {
   "h": "659bdf1b3843",
@@ -456,8 +456,8 @@
   "d": "2026-12-27"
  },
  "/golf/tan-son-nhat-golf-course.html": {
-  "h": "4068e5918a4b",
-  "d": "2026-12-31"
+  "h": "9615a478fe58",
+  "d": "2027-01-01"
  },
  "/golf/thanh-lanh-valley-golf.html": {
   "h": "2ce63ffb0835",
@@ -512,8 +512,8 @@
   "d": "2026-12-31"
  },
  "/guide": {
-  "h": "945aa063ab3e",
-  "d": "2026-12-28"
+  "h": "f59800ad5676",
+  "d": "2027-01-01"
  },
  "/guide/36-hole-day-transfer-meal-rest-plan.html": {
   "h": "065a609b835d",
@@ -536,8 +536,12 @@
   "d": "2026-12-28"
  },
  "/guide/da-nang-arrival-day-golf-tee-time.html": {
-  "h": "9ea9c1eb660a",
-  "d": "2026-12-28"
+  "h": "a21961774853",
+  "d": "2027-01-01"
+ },
+ "/guide/da-nang-beginner-friendly-golf-course-guide.html": {
+  "h": "ea6a25386318",
+  "d": "2027-01-01"
  },
  "/guide/da-nang-golf-club-rental.html": {
   "h": "b40b53c3c770",
@@ -944,8 +948,8 @@
   "d": "2026-11-11"
  },
  "/guide/tee-time-confirmation-course-name-check.html": {
-  "h": "fc6d3e267a78",
-  "d": "2026-12-28"
+  "h": "f72d302a3919",
+  "d": "2027-01-01"
  },
  "/guide/thanh-lanh-hanoi-day-trip-address-route-check.html": {
   "h": "17a8e11d6def",
@@ -988,8 +992,8 @@
   "d": "2026-12-15"
  },
  "/guide/vietnam-golf-weather-contingency-plan.html": {
-  "h": "47232c4e4eb7",
-  "d": "2026-12-28"
+  "h": "52cb59a6e92f",
+  "d": "2027-01-01"
  },
  "/guide/vinclub-golf-october-2026-member-booking-check.html": {
   "h": "c43a490e7b87",
@@ -1044,8 +1048,8 @@
   "d": "2026-12-28"
  },
  "/map": {
-  "h": "8d0776277d15",
-  "d": "2026-12-31"
+  "h": "43d3afb12064",
+  "d": "2027-01-01"
  },
  "/regions": {
   "h": "e613251d743c",
@@ -1056,8 +1060,8 @@
   "d": "2026-12-31"
  },
  "/regions/danang.html": {
-  "h": "de574d9a334a",
-  "d": "2026-12-31"
+  "h": "59ec9e74dfd5",
+  "d": "2027-01-01"
  },
  "/regions/hanoi.html": {
   "h": "03e22b19c8f9",
@@ -1065,7 +1069,7 @@
  },
  "/regions/hochiminh.html": {
   "h": "313108812d8c",
-  "d": "2026-12-31"
+  "d": "2027-01-02"
  },
  "/regions/nhatrang.html": {
   "h": "0a9349b488d9",
@@ -1205,6 +1209,6 @@
  },
  "/source-policy.html": {
   "h": "cc502da9514e",
-  "d": "2026-12-31"
+  "d": "2027-01-02"
  }
 }
