@@ -1055,6 +1055,12 @@ const regionHubs = {
       "가장 많이 함께 묶는 곳은 레전드 다낭과 바나힐스, 그다음이 몽고메리와 바나힐스입니다. 바닷가 코스 하루, 산 코스 하루로 나누는 일정입니다.",
       "숙소를 함께 잡은 팀은 대부분 시내 4성급 호텔에 묵었습니다.",
     ],
+    // 설 연휴(2027-02-03~14)가 지나면 tet 칸을 뺀다.
+    tet: { title: "다낭 설날 골프장 4곳, 공항에서 20분부터 1시간까지", paras: [
+      "2027년 설날은 베트남이 2월 6일 토요일, 한국이 2월 7일 일요일입니다. 설날에 쉬는 골프장이 있을 수 있어 그날 여는지는 저희가 확인해 드립니다. 칠 날짜와 가고 싶은 두세 곳을 함께 적어 주세요.",
+      "다낭 공항에서 차로 몽고메리 링크스는 {{t:montgomerie-links-vietnam}}, 레전드 다낭은 {{t:legend-danang-golf-resort}}, 바나힐스는 {{t:ba-na-hills-golf-club}}, 호이아나 쇼어스는 {{t:hoiana-shores-golf-club}} 걸립니다. 평소 교통 기준입니다. 레전드 다낭은 코스가 둘이라 이틀이면 하루씩 나눠 치실 수 있습니다.",
+      "골프를 안 치는 가족이 있으면 치실 분과 안 치실 분 수를 보내 주세요. 골프장 가는 차와 가족이 타는 차를 나눠 견적에 넣어 드립니다.",
+    ] },
     short: "다낭", scope: "다낭·호이안·후에", range: "다낭·호이안·후에 골프장", kicker: "다낭·호이안 골프 · 한국어 상담", stayWord: "풀빌라·호텔",
     hero: { file: "hero-hoiana", m: [864, 1080], alt: "다낭 남쪽 호이아나 쇼어스 골프클럽 바닷가 코스" },
     near: ["공항 20~30분", "몽고메리·레전드 다낭"],
@@ -1078,6 +1084,11 @@ const regionHubs = {
   // 12-07: 나트랑 풀빌라 실사는 없어 풀빌라를 내세우지 않는다.
   nhatrang: {
     answer: "깜란 공항에서 20~25분인 KN 골프 링크스가 가깝고, 빈펄은 배나 케이블카로 섬에 건너갑니다.",
+    tet: { title: "나트랑 설날, 숙소를 잡으셨으면 골프와 차만", paras: [
+      "숙소를 직접 잡으셨어도 골프장과 차만 견적으로 받으실 수 있습니다. 호텔 이름이나 동네, 칠 날짜와 인원, 골프백 수를 보내 주세요. 2027년 설날은 베트남이 2월 6일, 한국이 2월 7일이고, 설날에 쉬는 골프장이 있을 수 있어 그날 여는지는 저희가 확인해 드립니다.",
+      "깜란 공항에서 KN 골프 링크스는 차로 {{t:kn-golf-links-cam-ranh}}, 섬에 있는 빈펄 나트랑은 섬 안 이동까지 {{t:vinpearl-golf-nha-trang}} 걸립니다. 평소 교통 기준입니다. KN만 치시면 깜란 쪽 숙소가 가깝고, 두 곳 이상 치시면 시내가 편합니다.",
+      "공항 픽업은 공항과 숙소 사이만 가고, 골프장 가는 날은 하루 차량으로 잡습니다. 골프백을 들고 두 분까지는 7인승, 세 분부터는 16인승이 맞습니다.",
+    ] },
     short: "나트랑", scope: "나트랑·깜란", range: "나트랑·깜란 골프장", kicker: "나트랑·깜란 골프 · 한국어 상담", stayWord: "호텔·리조트",
     hero: { file: "hero-anara", m: [1200, 1500], alt: "깜란 남쪽 아나라 빈띠엔 골프클럽 바닷가 그린" },
     near: ["공항 20~25분", "KN 골프 링크스 깜란"],
@@ -1156,6 +1167,7 @@ function regionHubPage(board) {
     <section class="section shell dn-page">
       <ul class="dn-facts" aria-label="${hub.short} 상담 범위"><li><strong>골프장 ${list.length}곳</strong><span>${hub.scope}</span></li><li><strong>${hub.near[0]}</strong><span>${hub.near[1]}</span></li><li><strong>숙소·차량</strong><span>${hub.stayWord}·공항 픽업</span></li></ul>
       <nav class="dn-jump" aria-label="이 쪽 차례"><a href="#region-courses">골프장</a><a href="#dn-stay">숙소</a><a href="#dn-car">차량</a><a href="#region-plans">일정 예시</a><a href="#region-booking">예약 순서</a></nav>
+      ${hub.tet ? `<section class="guide-group hub-answer" id="lunar-new-year"><h2>${hub.tet.title}</h2>${hub.tet.paras.map((text) => `<p>${answerText(text)}</p>`).join("")}<p><a href="/guide/lunar-new-year-golf-booking.html">설 연휴 골프 예약, 쉬는 날과 보내실 것</a></p></section>` : ""}
       <section class="guide-group" id="region-courses"><h2>${hub.range} <span>${list.length}곳</span></h2><p>${hub.coursesLead}</p><div class="course-grid${list.length === 4 ? " dn-grid-2x2" : list.length === 2 ? " dn-grid-2x2 dn-full-text" : ""}">${list.map((course) => courseCard(course, { price: false, compare: false })).join("")}</div>${rankingLine(board.key)}</section>
       <section class="guide-group course-guide" id="region-airport"><h2>${hub.airportTitle || `${hub.airport}에서 골프장까지`}</h2>${hub.airportLead ? `<p>${hub.airportLead}</p>` : ""}<div class="table-scroll"><table class="airport-table"><caption>평소 교통 기준 차량 이동 시간입니다. 출퇴근 시간·비 오는 날에는 더 걸릴 수 있습니다.</caption><thead><tr><th scope="col">골프장</th><th scope="col">지역</th><th scope="col">규모</th><th scope="col">공항에서 이동</th>${hub.fit ? '<th scope="col">이런 일정에</th>' : ""}</tr></thead><tbody>${rows}</tbody></table></div>${hub.ask ? teeAskBox(...hub.ask) : ""}</section>${hub.night ? `<section class="guide-group course-guide" id="region-night"><h2>${escapeHtml(hub.night[0])}</h2><p>${escapeHtml(hub.night[1])}</p></section>` : ""}
       <section class="guide-group dn-stay" id="dn-stay"><h2>${hub.stayTitle}</h2><p>${hub.stayLead}</p><div class="dn-cards">${hub.stays.map((s) => `<article class="dn-card"><img src="${photos}/${s.img}" width="900" height="600" loading="lazy" decoding="async" alt="${s.alt}"><div><p class="dn-tag">${s.tag}</p><h3>${s.title}</h3><p>${s.text}</p><p class="dn-who">이런 분께: ${s.who}</p></div></article>`).join("")}</div><p>${hub.stayMore}</p></section>
