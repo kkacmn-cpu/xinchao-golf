@@ -1528,3 +1528,5 @@ body .course-hero-copy p.hero-price strong{font-size:20px}
 @media (max-width:760px){main:has(.guide-article) .breadcrumb{padding-top:12px;row-gap:0}main:has(.guide-article) .article-hero{padding-top:22px;padding-bottom:18px}main:has(.guide-article) .article-hero .eyebrow{margin-bottom:4px}main:has(.guide-article) .article-hero h1{margin-bottom:10px;font-size:2rem}main:has(.guide-article) .article-hero>p:not(.eyebrow){margin-bottom:8px}}
 /* 12-28 설명 글 휴대폰: 글 속 카톡 단추가 다 보이는 동안만 아래 띠를 숨김(site.js 맨 끝). 단추가 조금이라도 가려지면 띠가 다시 나옴 */
 @media (max-width:760px){.cta-seen .mobile-cta-bar{visibility:hidden;opacity:0;pointer-events:none}}
+/* 01-02 홈 첫 화면 맨 아래 설 연휴 안내 띠 */
+.home-strip{position:absolute;z-index:2;bottom:0;left:0;right:0;padding:11px 16px;background:#0b3d2a;color:#fff;font-size:16px;font-weight:700;line-height:1.45;text-align:center;word-break:keep-all}.home-strip .nowrap{white-space:nowrap}
