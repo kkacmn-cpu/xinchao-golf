@@ -1022,10 +1022,10 @@ const hubCars = (limo) => [
   { img: "vehicle-limousine.webp", title: "리무진 밴", text: limo },
 ];
 // 호치민 밖 지역 쪽(다낭·나트랑·푸꾸옥): 같은 틀에 지역 자료만 넣는다.
-// 2027-01-02: 라운드 뒤 식사할 곳은 맛집 사이트의 그 도시 쪽으로 잇는다(다섯 도시). 주소가 바뀌면 여기 한 곳만 고친다.
+// 2027-01-02: 라운드 뒤 식사할 곳은 맛집 사이트의 그 도시 쪽으로 잇는다(다섯 도시). 주소가 바뀌면 여기 한 곳만 고친다. nav는 rss.xml 본문에 안 실린다.
 const foodSite = "https://matjipmap.vercel.app";
 const foodCities = { hochiminh: "호치민", danang: "다낭", hanoi: "하노이", nhatrang: "나트랑", phuquoc: "푸꾸옥" };
-const foodLink = (key) => (foodCities[key] ? `<p class="region-food"><a class="text-link" style="display:inline-block;padding:13px 0" href="${foodSite}/${key}/?from=xg-region" target="_blank" rel="noopener">라운드 마치고 갈 ${foodCities[key]} 맛집 보기 →</a></p>` : "");
+const foodLink = (key) => (foodCities[key] ? `<nav class="region-food" aria-label="${foodCities[key]} 맛집"><a class="text-link" style="display:inline-block;padding:13px 0" href="${foodSite}/${key}/?from=xg-region" target="_blank" rel="noopener">라운드 마치고 갈 ${foodCities[key]} 맛집 보기 →</a></nav>` : "");
 const regionHubs = {
   danang: {
     // 첫 문장은 답으로(12-26, 시간은 site-data의 drive와 같게). 12-27: "다낭 골프장 예약"에 맞춘 h1·첫 문장·묻는 소제목·표 칸.
