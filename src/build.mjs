@@ -776,7 +776,7 @@ const decLive = Date.now() >= Date.parse(priceFloor.next.from);
 const floorItems = decLive ? priceFloor.next.items : priceFloor.items;
 // 하한 금액 감춤: 자료는 그대로 두고 floorShown을 true로 바꾸면 다시 보인다.
 // floorPages에 적은 지역 쪽만 금액을 그대로 보인다.
-const floorPages = new Set(["hochiminh"]);
+const floorPages = new Set([]);
 let floorShown = false;
 const withFloor = (key, render) => { const before = floorShown; floorShown = before || floorPages.has(key); try { return render(); } finally { floorShown = before; } };
 const hasFloorData = (course) => floorItems.some((x) => x.slug === course.slug);
@@ -1895,7 +1895,7 @@ async function build() {
     title: "출처 원칙: 골프장 요금 구성·규정 자료를 확인하는 기준",
     description: "신짜오골프가 골프장·차량·숙소 정보를 어디서 확인하고 어떻게 표시하는지, 정보가 바뀌었을 때 고치는 기준을 안내합니다.",
     pathname: "/source-policy.html",
-    content: "<h2>출처 우선순위</h2><p>골프장과 서비스 운영 주체가 제공하는 공식 안내처럼 원정보에 가까운 출처를 우선합니다. 제3자 자료는 비교와 발견을 돕는 보조 자료로 사용합니다.</p><h2>변동 정보</h2><p>가격, 티오프, 포함 항목, 휴장과 차량 가능 여부는 수시로 달라질 수 있습니다. 확인 시점이 오래됐거나 출처가 서로 다르면 확정 정보로 표시하지 않고 상담 시점에 다시 확인합니다.</p><h2>표시하지 않는 정보</h2><p>근거가 부족한 최저가, 보장되지 않은 예약 가능 여부, 검증되지 않은 평점과 후기는 구조화 데이터나 본문에 넣지 않습니다. 예외로 골프장 카드의 '○○만 원~'은 평일 최저 요금이며, 그 기준을 카드 옆에 한 줄로 함께 적습니다.</p>",
+    content: "<h2>출처 우선순위</h2><p>골프장과 서비스 운영 주체가 제공하는 공식 안내처럼 원정보에 가까운 출처를 우선합니다. 제3자 자료는 비교와 발견을 돕는 보조 자료로 사용합니다.</p><h2>변동 정보</h2><p>가격, 티오프, 포함 항목, 휴장과 차량 가능 여부는 수시로 달라질 수 있습니다. 확인 시점이 오래됐거나 출처가 서로 다르면 확정 정보로 표시하지 않고 상담 시점에 다시 확인합니다.</p><h2>표시하지 않는 정보</h2><p>근거가 부족한 최저가, 보장되지 않은 예약 가능 여부, 검증되지 않은 평점과 후기는 구조화 데이터나 본문에 넣지 않습니다.</p>",
   }));
   await write("faq.html", faqPage());
   await write("404.html", notFoundPage());

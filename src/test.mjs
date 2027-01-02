@@ -749,6 +749,8 @@ console.log(`검수 통과: 콘텐츠 ${contentPages.length}페이지, 전체 HT
   }
   const list = await readRaw(path.join(dist, "golf/index.html"), "utf8");
   if (/\d만 원~|평일 최저 요금/.test(list)) bad.push("/golf: 하한 금액이나 기준 글이 남음");
+  const hcm = await readRaw(path.join(dist, "regions/hochiminh.html"), "utf8");
+  if (/class="floor-cell"|class="(?:card|hero)-price">[^<]*12월 예상|평일 최저 요금/.test(hcm)) bad.push("/regions/hochiminh: 하한 금액이나 기준 글이 남음");
   if (bad.length) { console.error(bad.join(" / ")); process.exit(1); }
   console.log(`골프장 1인 하한 감춤 ${floor.next.items.length}곳 확인`);
 }
